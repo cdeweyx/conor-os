@@ -19,7 +19,7 @@ Common mistakes the skill names, worth reading before the build: "Replacing `tra
 
 ## The token table, mapped onto ours
 
-Transitions.dev's scale carries a usage per row, and usage is what its polish add-on matches on: "match on usage, never on the nearest number". "A `300ms` modal close maps to `--duration-quick` (150ms) because both are 'modal close', even though the numbers differ." This system keeps three durations and one out curve; the rest of the scale maps onto them or has no equivalent.
+Transitions.dev's scale carries a usage per row, and usage is what its polish add-on matches on: "match on usage, never on the nearest number". "A `300ms` modal close maps to `--duration-quick` (150ms) because both are 'modal close', even though the numbers differ." The "Ours" column is one product's own tokens, which kept three durations and one out curve; the rest of the scale maps onto them or has no equivalent. A product on the rulebook's tokens (`--motion-fast`, `--motion-base`, `--motion-slow`, `--ease-out`) maps by usage the same way and keeps the rulebook's values.
 
 | Their token | Value | Their usage (verbatim) | Ours |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Transitions.dev's scale carries a usage per row, and usage is what its polish ad
 | `--ease-in-out` | `ease-in-out` | icon swap, text swap, text reveal, skeleton reveal | in-out |
 | `--ease-linear` | `linear` | shimmer, skeleton pulse, spinner | linear, tickers and loops only |
 | `--ease-bounce`, `--ease-bounce-strong` | `cubic-bezier(0.34, 1.36, 0.64, 1)`, `(0.34, 3.85, 0.64, 1)` | badge pop open, bouncy hover-out | none; the spring preset with damping near 1, and only on a spatial entrance |
-| `--scale-large` to `--scale-tiny` | 0.96, 0.97, 0.98, 0.99 | modal open, dropdown open, tooltip open, dropdown close | none as tokens; the rulebook floor is no scale under 0.95, so all four pass |
+| `--scale-large` to `--scale-tiny` | 0.96, 0.97, 0.98, 0.99 | modal open, dropdown open, tooltip open, dropdown close | none as tokens; the rulebook flags only `scale(0)` entrances, so all four pass |
 | `--blur-small` to `--blur-large` | 2px, 3px, 8px | swaps and reveals, page slide, success check | none as tokens; blur stays under 20px and off plain fades |
 
 `--duration-slow` at 400ms sits above the rulebook's 300ms ceiling for UI. It's reserved for a panel open and a skeleton reveal, review-animations will flag it, and each use needs its reason in the spec table. Transitions.dev's own `_root.css` ships literal values per snippet, so `transitions refine` is what maps them back to these names.

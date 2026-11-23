@@ -42,6 +42,7 @@ The template look, from taste-skill's measured gap between strong and weak sites
 - Centered headline over a framed screenshot (7% of top sites, 24% of weak ones).
 - A row of icon-plus-sentence feature cards (1% vs 28%).
 - A saturated gradient blob or glow behind centered text (gradients overall 22% vs 52%).
+- Generated art as the hero: classical statues, oil-painting fragments, torn-paper clouds or a fuzzy 3D creature composited behind product cards. This year's gradient blob; generated-page sets lean on it.
 - A pill badge above the headline; one word of the headline accented in italic, bold, color, or a gradient.
 - Every section a centered title, centered subhead, and a card grid at the same width.
 - A stock fade-up on every section (a tuned reveal per `motion.md` is fine); word-by-word reveals outside the signature moment; the blocklisted effects in `motion.md`.
@@ -55,6 +56,16 @@ What agents add unasked, from YC's Design Review of AI startup sites. As with th
 - Random words bolded in body copy.
 
 Banned phrases: revolutionize, supercharge, seamless, effortless, unlock, unleash, elevate, empower, harness the power, cutting-edge, next-generation, world-class, game-changer, transform your workflow, take it to the next level, all-in-one platform, built for the future.
+
+Copy tells that pass for good copy, from taste-skill's `copy-tells.md`. Each counts as one tell toward the cap above, so one proves little and a cluster caps the page. They're also scanned by `check.mjs` outside the live product (`data-ui`), but a critic reads the screenshot, so fix them there too. Each fix is a positive move, since a bare ban sends the copy to the nearest substitute.
+- A strip of three or four figures over one-word labels under the hero. Put each number in the sentence it proves.
+- Contrast frames, counting the swaps a ban breeds ("rather than," "instead of," "without the," "isn't just"). The deck states the positive fact alone (writing-style); the gate warns past two, since a buyer's question in the FAQ can honestly carry one.
+- A negation run ("No forms, no back-and-forth"), unless each item is a refusal the buyer can check.
+- The page calling itself honest, calm, quiet, thoughtful, intentional, or "genuinely" and "truly" anything. Show it with a fact or an admission.
+- Invented specifics as decoration ("Batch No. 047", "6:12 a.m.") and the default cast (Priya, Okafor, Kestrel, Halcyon, Acme, Northwind). Details and names come from MESSAGE.md or the user.
+- A dry quip or moral closing every paragraph, a footer sign-off line ("Made in Brooklyn, shipped on Fridays"), the origin-story template. End on information.
+- Process talk: "Below, you'll find", "Here are 3 reasons", "This section shows". The page never talks about itself.
+- A copyright year older than this year.
 
 ## Conversion evidence
 

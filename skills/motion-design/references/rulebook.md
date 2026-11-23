@@ -45,7 +45,7 @@ Forbidden: transition: all, layout properties, ease-in, bounce, anything on scro
 
 ## Flag on sight (from review-animations)
 
-`transition: all`, `scale(0)` entrances, `ease-in`, anything over 300ms in UI, motion on hover for non-interactive elements, a missing reduced-motion branch, animated `height`, stacked fade-ups, a spinner where a skeleton belongs. Also the component-library effects that read as a generated page: meteors, border beam, shine border, spotlight card, cursor follower, retro grid, globe, orbiting circles, sparkles text, typing animation, word rotate, scroll word reveal.
+`transition: all`, `scale(0)` entrances, `ease-in`, anything over 300ms in UI, motion on hover for non-interactive elements, a missing reduced-motion branch, animated `height`, stacked fade-ups, a spinner where a skeleton belongs. Also the component-library effects that read as a generated page: meteors, border beam, shine border, spotlight card, cursor follower, retro grid, globe, orbiting circles, sparkles text, typing animation, word rotate, scroll word reveal. The one exception is Libraries.dev's Border beam on the element doing the work after a three-second wait (`transitions-dev.md`).
 
 ## Budget
 

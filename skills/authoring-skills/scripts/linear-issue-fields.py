@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """PreToolUse hook: block a Linear issue create that's missing a required field.
 
-Registered in ~/.claude/settings.json on mcp__claude_ai_Linear__save_issue and
-reached through the ~/.claude/skills symlink. global CLAUDE.md says every issue
+Registered in Claude Code on mcp__claude_ai_Linear__save_issue and in Codex on
+mcp__linear__save_issue. Both send the arguments as a tool_input object. global CLAUDE.md says every issue
 gets an assignee, a project, a priority and a label in the creating call; this
 makes that a gate instead of a remembered rule.
 
 A call with an `id` is an update and passes. A create (no `id`) missing any of
 assignee, project, priority (1 to 4; 0 is Linear's "No priority") or labels
-(`labels` or `addLabels`, non-empty) exits 2, and Claude Code shows stderr to
+(`labels` or `addLabels`, non-empty) exits 2, and the client shows stderr to
 the model so it can fix the call. Input it can't read also exits 2, since a
 check that couldn't run is a failure, never a pass.
 
@@ -47,7 +47,7 @@ def main():
             raise ValueError("no tool_input object")
     except Exception as exc:  # noqa: BLE001, any unreadable input blocks
         print(f"linear-issue-fields hook couldn't read the tool input ({exc}), so the create is blocked. "
-              "Check ~/.claude/skills/authoring-skills/scripts/linear-issue-fields.py.", file=sys.stderr)
+              "Check the registered linear-issue-fields.py hook.", file=sys.stderr)
         return 2
 
     if filled(tool_input.get("id")):

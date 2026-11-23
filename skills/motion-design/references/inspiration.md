@@ -37,4 +37,5 @@ Synthesis: three principles with the clip that proves each, one reveal for the s
 - Rauno skips wireframes for motion and goes to code with a concrete visual in mind, sharing tiny clips for feedback. The HTML prototype is that clip.
 - Vercel's polish definition: no dropped frames, no cross-browser inconsistency, accessible. Some animations are unnecessary because they aren't the focus.
 - Josh Comeau: novelty is the ingredient of whimsy, so ration it; natural variation over robotic repetition; springs slow to a stop the way CSS curves can't.
+- joinariapp.com: rich motion reads calm when one variable drives every layer (scroll as the hour of the day) and reveals use the backdrop's own material (headlines resolve through the sky's dither).
 - Linear: structure should be felt, not seen. If most people don't notice what changed, that's a good sign.

@@ -10,6 +10,7 @@
       "license": "MIT",
       "notices": ["LICENSE"],
       "exclude": ["agents"],
+      "keep": ["agents/openai.yaml"],
       "frontmatter": {
         "description": "Polishes surfaces, icons and motion with exact values (radius, optical alignment, shadows, icon states, animation). Use when building UI components, reviewing frontend code, or working on hover states, shadows, borders, icons, micro-interactions, or enter and exit animations, or when the user says \"make it feel better\", \"feels off\", \"polish this\", \"design details\", \"stagger animations\", \"optical alignment\", \"image outlines\", \"icon stroke weight\". Do NOT use for accessibility (better-accessibility), a designed surface on the canvas (hifi-design), or judging motion code (review-animations)."
       }
@@ -34,7 +35,11 @@
       "commit": "f1090bec277140d02ed202440185ad9d02ac1490",
       "author": "Emil Kowalski",
       "license": "MIT",
-      "notices": ["LICENSE"]
+      "notices": ["LICENSE"],
+      "keep": ["agents/openai.yaml"],
+      "frontmatter": {
+        "disable-model-invocation": "false"
+      }
     },
     {
       "name": "apple-design",
@@ -71,7 +76,7 @@
       "author": "Paul Bakaus",
       "license": "Apache-2.0",
       "notices": ["LICENSE", "NOTICE.md"],
-      "keep": ["scripts/bin"]
+      "keep": ["scripts/bin", "agents/openai.yaml"]
     }
   ]
 }

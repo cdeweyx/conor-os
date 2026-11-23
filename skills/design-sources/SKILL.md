@@ -39,7 +39,7 @@ How to use it:
 | Inspora | A curated archive of recent visual and creative work; treatment ideas, not product context. | Public |
 | Awwwards | Agency-grade sites and WebGL; read for technique, discount for register. | Public |
 | Browse.cool, Hoverstat.es | Agency craft; anti-references for a working screen. | Public |
-| @uixhassan (X) | Weekly hero concepts: painted art in the page's own hue, prompt-box heroes. Concept shots, not live sites, so they show composition, never what ships. | Public; x.com blocks fetchers, read through api.fxtwitter.com |
+| @uixhassan, @uisabor (X) | Weekly hero concepts: painted art in the page's own hue, prompt-box heroes, quantized gradients. Concept shots, not live sites, so they show composition, never what ships. Statue and torn-cloud collages are the generated-hero tell (landing-page's rubric): anti-references. | Public; x.com blocks fetchers, read through api.fxtwitter.com |
 
 ### Brand and identity
 
@@ -181,7 +181,9 @@ Image models, illustration sets, and their licenses: visual-assets' `references/
 
 ### Launch and video
 
-HyperFrames (HTML and GSAP, deterministic frames, `lint`, `check`, and `snapshot`; Apache 2.0, eight agent skills) is the default for a launch video, since our HTML and tokens carry straight in. Remotion (React; source-available, free for individuals and companies up to three people) when the product is React or captions and 3D dominate. One engine per project.
+HyperFrames (HTML and GSAP, deterministic frames, `lint`, `check`, and `snapshot`; Apache 2.0, eight agent skills) is the default for a launch video, since our HTML and tokens carry straight in. Remotion (React; source-available, free for individuals and companies up to three people) when the product is React and 3D or captions dominate. One engine per project.
+
+Hiten Shah's [launch video playbook](https://docs.google.com/document/d/18jpuStgJUqbx-A5M_IGDLT98gNThoRh0D3C0k7sgRJs/edit) tears down 14 software launch films (Granola, Linear, Cursor, Notion, Framer, ElevenLabs and more), each with the timestamp of the moment that earns its claim and the revision he'd test. launch-kit's reference pass starts from the films whose viewer question fits the product.
 
 ### Builders
 

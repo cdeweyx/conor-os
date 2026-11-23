@@ -30,7 +30,7 @@ Centered, in this order: the mark or lockup (about 320 wide), one tagline under 
 
 ## GitHub mechanics
 
-- **Light and dark:** two `<img>` tags, `src` ending in `#gh-light-mode-only` and `#gh-dark-mode-only`. These follow GitHub's theme setting. `<picture>` with `prefers-color-scheme` follows the OS instead, so on ConorOS a light OS with GitHub set to dark showed the light lockup, black on near-black. When a mechanics rule like this lands, run `readme-check.py` on every repo whose README this skill made and file the misses the same session: one repo's README kept `<picture>` until the user caught it.
+- **Light and dark:** two `<img>` tags, `src` ending in `#gh-light-mode-only` and `#gh-dark-mode-only`. These follow GitHub's theme setting. `<picture>` with `prefers-color-scheme` follows the OS instead, so on ConorOS a light OS with GitHub set to dark showed the light lockup, black on near-black. When a mechanics rule like this lands, run `readme-check.py` on every repo whose README this skill made and file the misses the same session, since an older README keeps the old mechanics until someone looks.
 - **URLs:** absolute, `https://github.com/<owner>/<repo>/raw/main/<path>`.
 - **SVG:** GitHub loads no fonts in an SVG image, so outline all text to paths (`scripts/wordmark.py`).
 - **Stripped:** `style`, `class`, inline `<svg>`, `<video>`. `align`, `width`, `<details>` survive.

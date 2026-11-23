@@ -10,7 +10,7 @@ Sport and editorial: the Masters app (data depth, the course map), The Athletic 
 
 ## Lane plan for a specific visual
 
-Post the lanes, get a go, then run them in parallel. For an abstract backdrop on a data product's home screen:
+The skill runs two lanes (SKILL, Research before drawing): A below is the techniques lane, and B to E are where the inspiration lane looks. Post both, get a go, then run them in parallel. For an abstract backdrop on a data product's home screen:
 
 - A, technique canon: the essays and notebooks for this visual type (Hobbs on flow fields, Observable field notebooks, Codrops line and particle demos). Queries name the technique, not the feeling.
 - B, shipped backdrops: recent.design, Siteinspire, Land-book, Lapa, Awwwards websites; Dark Mode Design when the product is dark-first; 404s for an empty or error state. Screenshot the hero at 1440x900 and 390x844.

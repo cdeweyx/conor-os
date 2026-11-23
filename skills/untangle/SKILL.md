@@ -7,9 +7,7 @@ description: >
   the user names or the git hot spots. Proves a baseline can fail,
   writes a decision log with each fix above the problems it dissolves,
   reports the top five, the calls for the user, and what held up, then
-  stops. Fixes only on request, on one ticket and one reviewed PR. Use
-  when the user says "untangle", "clean up this codebase", "it's a
-  mess", "AI slop", "refactor this repo", "this code is spaghetti". Do
+  stops. Fixes only on request, on one ticket and one reviewed PR. Do
   NOT use to review one PR (pr-review), for bugs in a diff
   (/code-review), for the structure pass at a build's hardening close
   (pr-review's structure lens runs there), or for UI edge cases

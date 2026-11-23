@@ -33,7 +33,7 @@ The user shouldn't have to ask. A link or a screenshot shared as an example is t
 | The user shares an example mid-step in a design skill | Same read, then back to the step, with the read in that step's reference notes |
 | A design skill's reference step has live examples | The step calls this on the few it'll lean on |
 
-The steps that call it: design-shaping's competitive look (what's worth stealing), hifi-design's reference pass (including the product named in the taste interview), visual-assets' inspiration lane, motion-design's reference lane, landing-page's reference pass, and build's design loop when it researches references.
+The steps that call it: design-shaping's competitive look (what's worth stealing), hifi-design's reference pass (including the product named in the taste interview), visual-assets' inspiration lane, motion-design's reference lane, and landing-page's reference pass. A build's Design Needed loop is hifi-design's loop, so it comes through that reference pass.
 
 Keep it proportionate, since a read is minutes, not a project:
 

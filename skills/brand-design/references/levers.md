@@ -15,6 +15,7 @@ Spend on the top four first. In a data-dense app the brand is mostly here, not i
 | Icons | Medium | One set, shared corner radius, no tinted icon tiles. Stroke matches the text beside it in rendered pixels: 1.5px next to 400, 2px next to 500 to 600, 2.5px next to 700 (Lucide's `absoluteStrokeWidth`, or `vector-effect: non-scaling-stroke`, since a 24-grid icon at 16px otherwise paints 2 as 1.33). Use the set's 16, 20, or 24 grid that matches the render size; a 24 drawing scaled to 16 lands off the pixel grid and goes soft. (From jakubkrehel better-ui `icons.md`.) |
 | Radius, dividers, focus ring | Medium | The radius scale as personality; divider contrast; focus ring as a box-shadow that follows radius. |
 | Density and chrome | Medium | How much chrome recedes; the sidebar dimmer than content. |
+| Material (front door) | Medium | One way of drawing the world that the backdrop, the mark's treatment and the page's reveals all share (a dither, a line, a paper), so the brand's motion is made of it rather than a library's fade. joinariapp.com's headlines resolve through its sky's dither. Decided with shape and materials; motion's three principles name it. |
 | One signature interaction | Medium | One named moment that carries the brand; motion removed from anything used hundreds of times a day. |
 | Chart tone | Medium | Mark weight, the one highlighted series, gridline contrast, label face. dataviz rules still hold. |
 | Voice in microcopy | Low to medium | Empty states, errors, confirmations. Clear before clever. |

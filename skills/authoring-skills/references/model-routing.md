@@ -1,6 +1,6 @@
 # Model routing
 
-Which model does which job, and how the skills act on it. Last revised against Fable 5.2 and Opus 5.5. Revisit when a new model ships, when credit pricing changes, or when a step keeps failing in a way the table doesn't predict.
+Which model does which job, and how the skills act on it. Written against Fable 5.2 and Opus 5.5; the revision log at the end records each change. Revisit when a new model ships, when credit pricing changes, or when a step keeps failing in a way the table doesn't predict.
 
 Sweep filed for: claude-fable-5-2, claude-opus-5-5
 

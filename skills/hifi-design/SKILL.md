@@ -13,7 +13,7 @@ description: >
 
 # Hi-fi design
 
-Hi-fi polishes a solution that already works. The risk is the opposite of lo-fi's: not anchoring too early, but drifting into taste and clobbering what the user already approved. Every rule below is about locking what's decided, replacing the agent's defaults with the user's, and stopping on a signal instead of a feeling.
+Hi-fi polishes a solution that already works. Carry the user's approved choices through each round and use the review bar to decide when to stop.
 
 This is the one hi-fi loop. design-shaping calls it per surface, and build calls it for every Design Needed issue (build's `references/design-loop.md` adds only the session, tracker and built-surface rules). Both run it in the same order at one of two weights.
 
@@ -23,7 +23,7 @@ Read each reference at its step:
 - `references/paper-loop.md` before the first Paper call (dialect, tool sequences, etiquette).
 - `references/design-md-template.md` before the taste interview.
 - `references/brief-and-review.md` every surface, at its prep: the brief and reference templates, the steer-yourself list, the revision templates, and the things that go wrong.
-- `references/preferences.md` every surface, before its first pass. The first pass starts from the user's picks, and takes vary only what the surface gives a reason to vary. `references/preferences-archive.md` holds the dated product picks behind it; read it only when a surface repeats one of those objects.
+- `references/preferences.md` every surface, before its first pass. The first pass starts from the user's picks, and takes vary only what the surface gives a reason to vary. `references/preferences-archive.md` holds the dated product picks behind it, and `references/constraints-archive.md` the cases moved out of `constraints.md`; read either only when a surface repeats one of those objects.
 - `references/constraints.md` every surface, end to end, before the first write.
 - `references/checks.md` every surface, at each round's steer pass and at Lock: the revision checks, the table lens, the cross-surface pass, and the done checklist.
 - `references/rounds.md` at the direction round, the polish loop and the ready review: the planner's packet, the designer brief, the review page, long pages.
@@ -43,7 +43,7 @@ The lead names the weight when the surface opens, in one line with the reason, a
 ## Roles
 
 - **The lead** (the session running this skill) does prep, writes the planner's packet, sends takes to designers, runs the critics, turns critic findings into fixes between rounds, picks, and talks to the user. It doesn't draw and doesn't write a direction.
-- **The planner** (Model: planner role) frames direction rounds only: any round whose takes explore a direction not yet picked (the first round, a new direction the user asks for, a long page's next section pair), a small side asset included. Polish and feedback inside a picked direction are the lead's; it holds their context. The lead hands the planner a packet rather than letting it explore, and resumes the same planner for the surface's later direction rounds with only what changed (`references/rounds.md`). The user's notes are one strong input, not orders: the plan says follow, go further, or push back for each, with the reason.
+- **The planner** (Model: planner role) frames direction rounds only: any round whose takes explore a direction not yet picked (the first round, a new direction the user asks for, a long page's next section pair, ideas the user asks for on an open question inside a picked direction), a small side asset included. Polish and feedback inside a picked direction are the lead's; it holds their context. The lead hands the planner a packet rather than letting it explore, and resumes the same planner for the surface's later direction rounds with only what changed (`references/rounds.md`). The user's notes are one strong input, not orders: the plan says follow, go further, or push back for each, with the reason.
 - **Designers** (Model: worker role): two on Full, one on Quick, one take per artboard on the explorations page, resumed across rounds so they keep their canvas context.
 - **Critics** (Model: critic role): three per round, screenshot only, run by the lead since designers can't spawn them.
 - **The user:** the ideas ask, the direction pick, the ready review, and the done signal.
@@ -58,7 +58,7 @@ DESIGN.md is brand v0: brand-design comes after design-shaping's gate (zero-to-o
 
 ## Setting up the canvas
 
-Once per product, in its own session, by the setup section of `references/paper-loop.md`: Paper Pro, the three files, the Final and explorations pages, DESIGN.md compiled into Paper tokens, and a system artboard (swatches, type scale, a table row, a card, the controls, each chart form) that is the clone source for every surface, approved by the user before any screen exists.
+Once per product, in its own session, by the setup section of `references/paper-loop.md`: Paper Pro, the files, the Final and explorations pages, DESIGN.md compiled into Paper tokens, and a system artboard (swatches, type scale, a table row, a card, the controls, each chart form) that is the clone source for every surface, approved by the user before any screen exists.
 
 ## The per-surface loop
 
@@ -66,12 +66,12 @@ Every surface runs the same order, and the order is most of the skill:
 
 1. **Prep** (silent): metric sidebar, reference pass, brief.
 2. **Ideas ask** (Full): "Any ideas before I draw?", one question the user can skip.
-3. **Direction round** (Full): the planner frames the takes, the designers draw them, and the user picks and gives feedback.
+3. **Direction round** (Full): review the planner's ideas in chat. Resume that planner with the approved set and feedback for the drawing brief. The designers draw those takes, then the user picks on the canvas.
 4. **Polish loop** (silent): the lead frames the pick and feedback once, then treatment, states, subtract, expressive moments, critic rounds to the bar, the comparison pass, contrast and the table lens.
 5. **Ready review:** the user sees it all at once. A comment asking for a new direction goes back to the planner; other comments go to the polish loop; "good" is the done signal.
 6. **Lock:** done checklist, Final, spec, PR, skill pause.
 
-The user sees the work twice per pass, at the direction pick and the ready review; a front door adds a third, the treatment pick. Everything between is silent: never share a draft, one take, or a critic's interim score as it lands. Detail calls (a token, a copy line, a rest state) wait for the ready review. Skipping ahead costs a round.
+The user sees the planner's ideas before drawing, then sees the work at the direction pick and ready review. A front door adds a treatment pick. Everything between is silent: never share a draft, one take, or a critic's interim score as it lands. Detail calls (a token, a copy line, a rest state) wait for the ready review. Skipping ahead costs a round.
 
 ## Prep
 
@@ -87,7 +87,7 @@ The user sees the work twice per pass, at the direction pick and the ready revie
 - When the brief reuses a pattern, name its node and say "match it exactly"; where the brief and an existing pattern disagree, the pattern wins.
 - Don't paste the wireframe's HTML; its classes would be dropped. Point at the file and rewrite it in Paper's dialect.
 
-Post the brief in chat and start drawing the same turn; the direction pick catches a bad brief. When the project keeps a running direction page (a Notion page for the agent's findings), write the brief there in the same turn, beside the repo copy. That page takes briefs and big structural decisions only; round picks go to the tracker.
+Post the brief in chat. On Full, get the user's steer on the planner's ideas before drawing. When the project keeps a running direction page (a Notion page for the agent's findings), write the brief there in the same turn, beside the repo copy. That page takes briefs and big structural decisions only; round picks go to the tracker.
 
 Before the first artboard, write a token plan and check it four ways, in order:
 1. The collision test: plan a similar brief (same job, another product); wherever the two land close, change direction on that axis and say why.
@@ -97,14 +97,14 @@ Before the first artboard, write a token plan and check it four ways, in order:
 
 ## Direction round
 
-Ask for ideas first, then hand the planner the packet with the answer in it. The planner frames two or more takes that differ dramatically on the axis that matters most for this surface, and names that axis: often layout, sometimes density, the treatment, or what the screen leads with, never color alone. When lo-fi already settled the layout, the takes differ on something else. Each take carries one concrete aesthetic sentence and the assumption it tests ("hairline table, the monthly change at 28px in sign color, everything else at 13px gray; assumes the number is what earns trust"), never "unique" or "clean"; a take without its sentence is a layout shuffle. Crux surfaces get one or two wildcards when the user asks for range (usually), and when the user says a round is too incremental, the next adds four or five bold swings from outside references beside the safe set.
+Ask for ideas, then give the planner the user's input and all relevant inspiration. The planner synthesizes those inputs and develops ambitious ideas. Bring the takes and recommendation back to chat. Wait for the user's steer before designers draw. See `references/rounds.md` for the direction bar.
 
 - Draw at 1440 and 390 only (or the surface's own frame), in the picked theme; other widths and the second theme follow, since six versions of a losing take are waste.
 - A picked direction's 390 is finished in its own pass, art included, never stubbed for later. One that isn't a straight fold (a hero, art) runs the phone round in `references/rounds.md`.
 - An object (a glyph, an icon) is sourced or constructed before it appears, never freehand. When takes differ mostly in where a visual that doesn't exist yet sits, rough the visual into each first; a gray box can't be judged.
 - Walk the steer-yourself list, then lay the takes out on a review page (`references/rounds.md`) with a label card per row: the name, what it is, how it differs, the assumption, the weak spot, and the lead's lean. No critics yet: they polish a direction, and four rounds once polished a split layout the user didn't want.
 - A taste call (a ground, a color, a texture, a layout) goes to the user drawn both ways, even when the critics agree; their vote and the lead's lean are inputs, not the pick.
-- When the round is handed over, the surface's tracker issue moves to the waiting-on-the-user status in the same turn with a comment naming the call; it goes back to In Design the turn the reply arrives, with a comment saying what unblocked it, and so does every sub-issue parked with it.
+- Update the linked tracker issue and affected sub-issues at each checkpoint. Move them to In Design when work starts or resumes. Move them to the waiting-on-the-user status when presenting the planner's ideas, a drawn round, or a ready review. Comment with the decision, relevant links, or what unblocked the work.
 
 The user picks on the canvas and gives feedback; no more variants unless asked.
 
@@ -114,7 +114,7 @@ Before anything reaches the user (the direction round, the ready review), walk t
 
 ## Polish loop
 
-Silent, in this order, because each pass changes what the next one sees. It opens with the lead framing the pick and the user's feedback into one plan (on Quick, the planner's brief framing); after that the lead runs it. On a second surface onward, designers start from the approved surface's tree or a duplicate, and the first critic round adds a drift check against the approved screenshot and the token set (an oversized first pass, a new font treatment, glyph icons).
+Silent, in this order, because each pass changes what the next one sees. It opens with the lead framing the pick and the user's feedback into one plan (on Quick, the planner's brief framing); after that the lead runs it. A pick that merges takes or adds an undrawn piece gets a combined round first (the merged base plus one or two one-axis strips), which the user reviews before the silent loop, since critics polishing a bad merge waste rounds. On a second surface onward, designers start from the approved surface's tree or a duplicate, and the first critic round adds a drift check against the approved screenshot and the token set (an oversized first pass, a new font treatment, glyph icons).
 
 **Treatment.** A front door (a home screen, an empty state, an onboarding step) gets one, unasked, since "boring" is the first reaction to a plain one: read `references/treatment.md` and call visual-assets as a round inside the loop; its direction strip is the one look the polish loop shows the user, before any critic runs, and it hands back one named layer with its seed, parameters, and any new tokens. Empty and error states get it shrunk down; working screens skip it.
 
@@ -140,7 +140,7 @@ Silent, in this order, because each pass changes what the next one sees. It open
 One review page (`references/rounds.md`): the base with every state, the lead's pick first, a numbered callout per change the critics made (one line each on what moved and why, since the user can't overrule what they can't see), and the open decisions on duplicates beside it (structural findings, taste calls, the expressive strip). Show it as links to its artboards, never PNGs in chat; exports are for critics and the build. Before showing, read every open thread on every artboard of the surface, losers included, since the user comments mid-round.
 
 - **"Good" is the done signal,** and the surface goes to Lock. A pick that comes with comments ("couple comments, otherwise good") is a go: the lead applies them without the planner, runs a polish pass and the critics, and locks with no second review.
-- **Other comments:** one asking for a direction not yet drawn goes to the resumed planner as a direction round; the lead frames the rest into the next polish loop; the ready review comes back. These rounds have no cap; the user's done signal ends a surface, a critic's never does.
+- **Other comments:** one asking for a direction not yet drawn, or for ideas on an open question, goes to the resumed planner as a direction round; the lead frames the rest into the next polish loop; the ready review comes back. These rounds have no cap; the user's done signal ends a surface, a critic's never does.
 - **Read every thread** by the review intake in `references/paper-loop.md`. When a pin could mean two elements, name both and fix or show both.
 - **Learn per thread.** When a thread generalizes past this surface, write the rule into `references/constraints.md` or the pick into `references/preferences.md` in the same turn, before the next thread. A pick already in the file means the pass missed it: sharpen the line only if it's scoped too narrowly, and log the miss for the pause's "we covered this" trace.
 - **What a comment is.** It names the goal, the state, and the element; anything that can't be tagged with a goal is taste, noted and left. A question about a call ("do we need X?") is a prompt, not an instruction: take a position in chat and change nothing on the canvas until the user answers. A pin that names a defect ("weird gap here?") is a comment to fix. A note asking for exploration gets two or three variants on duplicates that differ in one thing. When the user is torn, render the failure case too (the sparsest data, the longest name).
@@ -157,13 +157,15 @@ Then read `references/final-and-handoff.md` and lock the surface: artboards to t
 
 ## Skill pause
 
-Then authoring-skills' Closing a skill update, after every checkpoint the user reviews (the direction pick and each ready review), not only per surface, and never batched to the end, since learnings decay if they wait; it reads every thread on the surface, resolved ones included. What goes where in this skill: picks into `references/preferences.md`, rules into `references/constraints.md` (a recurring critic finding becomes one), a check into `references/checks.md`, a steer into the steer-yourself list in `references/brief-and-review.md`, a round mechanic into `references/rounds.md`, and prompts behind a bad first pass into `references/failed-prompts.md`, to rerun on newer models.
+Then authoring-skills' Closing a skill update (merge its PR yourself), after every checkpoint the user reviews (the direction pick and each ready review), not only per surface, and never batched to the end, since learnings decay if they wait; it reads every thread on the surface, resolved ones included. What goes where in this skill: picks into `references/preferences.md`, rules into `references/constraints.md` (a recurring critic finding becomes one), a check into `references/checks.md`, a steer into the steer-yourself list in `references/brief-and-review.md`, a round mechanic into `references/rounds.md`, and prompts behind a bad first pass into `references/failed-prompts.md`, to rerun on newer models.
 
 ## Shared chrome
 
 Any bar every surface shares is its own small surface, designed once: right after the first surface when the tab set is fixed, otherwise after the main ones (shared chrome, `references/final-and-handoff.md`).
 
 ## After the last surface
+
+Next-step options offered while design is open stay inside design (the next surface, a spike, polish, motion, art); the build is never one of them until design-shaping's gate closes.
 
 Once every surface and the shared chrome are on Final: a cross-surface polish pass (`references/checks.md`: control language, radius, and expressive moments carried everywhere, plus every open polish comment), then motion-design for anything that moves, then design-shaping's open-questions pass and final review. No journey rewrite; the specs already read in journey order.
 
@@ -177,6 +179,7 @@ Only the steps that have actually been missed.
 
 - Round plans, critique logs and reference reads committed the turn they're written; a workspace archive keeps only `.context`.
 - The weight named in one line when the surface opened.
+- The tracker issue back to In Design the turn the user answers.
 - Metric sidebar set before the direction round on any card, row, or panel surface.
 - `references/constraints.md` read end to end and checked against the token plan before the first write.
 - Every thread on every artboard read before showing; rounds shown as canvas links on the explorations page, never PNGs.

@@ -10,7 +10,7 @@ When a new element's medium isn't settled (a popover, a modal, an inline callout
 
 ## The planner's packet
 
-The planner runs on Fable in a fresh context, and left to explore it spends most of a run re-reading the project (a median of 72 turns and about 8M cached tokens per design-round run). So the lead writes everything it needs into one file, `mockups/hifi/packet-<surface>.md`, and hands over the path. The planner reads the packet and the files it names; the only searching it does is live inspiration.
+The planner starts in a fresh context, and left to explore it spends most of a run re-reading the project. So the lead writes everything it needs into one file, `mockups/hifi/packet-<surface>.md`, and hands over the path. The planner reads the packet and the files it names; the only searching it does is live inspiration.
 
 ```
 Ask: direction round (first | a new direction the user asked for | next section pair), <surface>, <weight>
@@ -23,9 +23,13 @@ Current exports: <one path per artboard and state>
 Return: a diagnosis, the direction, the takes (two or more; one on Quick), the settled list, a finish checklist of at most ten lines a critic can score from stills, any token DESIGN.md lacks
 ```
 
-Resume, don't respawn. For each later direction round on the surface, the lead sends the same planner only what changed since its last plan (the new notes, the new exports, the critics since). A new planner starts only when the old one is gone (a new session); it gets the full packet.
+Resume, don't respawn. For each later direction round on the surface, the lead sends the same planner only what changed since its last plan (the new notes, the new exports, the critics since). After the ideas review, send the user's picks, feedback and any ideas added in chat back to the same planner. It turns the approved set into the designers' drawing brief before the lead hands it over. A replacement planner gets the full packet.
 
-The lead rules on each plan before designers draw, in a rulings file they read first: a plan call that contradicts the user's brief or the issue's done criteria is overruled (one planner cut the pager the brief asked for), and a value the plan says the data lacks is cut from real data by the lead, never left for a designer to fill. Before the rulings file goes to the planner, the lead checks each claim it makes about Final (an artboard "exists", a button's label, a token's value) against the canvas and the tokens; one rulings file named a Final artboard that didn't exist, a button label and a text size, and the planner found all three false.
+A direction round on existing art (how it meets the page, its treatment) draws each take rough: the generator in a scratch copy, or a scripted repaint of its stills, enough to judge the direction and no more; the craft passes wait for the pick.
+
+Frame two or more takes that differ on the surface's biggest open question, such as layout, density, or what the page leads with. Keep a settled layout and vary the treatment. Give each take a concrete aesthetic sentence and the assumption it tests. Crux surfaces get one or two wildcards when the user asks for range. If a round was too incremental, bring four or five bold swings from outside references beside the safe set. When the user picks the safe take and names sections that need work, the next round isn't new whole pages: each named section gets its own strip of three or four variants on duplicates of the base, one axis each, and the losing takes' parts come back only as variants inside a section.
+
+On Full, review the planner's ideas and recommendation with the user in chat before starting the canvas. The lead rules on the reviewed plan before designers draw, in a rulings file they read first: a plan call that contradicts the user's brief or the issue's done criteria is overruled, and a value the plan says the data lacks is cut from real data by the lead, never left for a designer to fill. Before the rulings file goes to the planner, the lead checks each claim it makes about Final (an artboard "exists", a button's label, a token's value) against the canvas and the tokens, since rulings written from memory get them wrong. The packet's own claims about Final get the same check before the planner gets it: one packet named the wrong body for a 390 artboard, a pattern on the wrong artboard, data Final doesn't draw and a DESIGN.md rule that wasn't written, and the planner spent its first pass correcting them. The lead's own rulings get checked against `preferences.md` the same way, since a ruling that breaks a standing pick costs the user a round to catch.
 
 A placement the user described ("right after the last word") goes into DESIGN.md as the user said it. A plan that adds an edge case changing that placement ("alone under a list") is asked, not ruled, because the critics enforce the doc and a later round reverses it.
 
@@ -38,19 +42,24 @@ Each designer gets the brief, DESIGN.md, its take from the planner's plan, and t
 - A state still must differ from rest: self-review compares every state still (hover, pressed, error) against the rest still and fails one that's identical.
 - A generated mark (a pixel glyph, a small piece of the art) ships with its dark-theme render and its contrast on the dark page from its first draw, so a mark that vanishes in dark is a take's weak spot on the review page, not a surprise after the pick.
 - Read every export before reporting, and walk the steer-yourself list in `brief-and-review.md`.
-- The second theme and 768 are duplicates, not redraws: duplicate each finished artboard and recolor it to the other theme's values (find_nodes by each value), or refold the 1440 for 768; a fresh draw of the same screen costs several times the tokens and drifts. Moving a pick to Final copies across files with get_jsx and write_html (duplicate_nodes stays inside one file), then a pixel compare of each pair. The cheap path: the Paper MCP server is plain HTTP on 127.0.0.1 (port 29979 and path /mcp as of November 2026), so a worker's script pulls the source board's JSX, converts it to HTML and rebuilds it on the target one group per call, with nothing passing through the worker's context. 37 boards moved at 0 differing pixels in three parallel workers of about 100k tokens each. Inner layer names may arrive as Frames; nothing renders differently.
+- The second theme and 768 are duplicates, not redraws (recolor each node by its token, read from the dark twin, never by hex: tokens that share a dark value split in light, and four tokens sharing one dark hex once all mapped to white, so a tint vanished): duplicate each finished artboard and recolor it to the other theme's values (find_nodes by each value), or refold the 1440 for 768; a fresh draw of the same screen costs several times the tokens and drifts. Moving a pick to Final copies across files with get_jsx and write_html (duplicate_nodes stays inside one file), then a pixel compare of each pair. The cheap path: the Paper MCP server is plain HTTP on 127.0.0.1 (port 29979 and path /mcp as of November 2026), so a worker's script pulls the source board's JSX, converts it to HTML and rebuilds it on the target one group per call, with nothing passing through the worker's context. Inner layer names may arrive as Frames; nothing renders differently.
 
-Before designers draw, a worker computes every chart's data with the app's own code into one data.json beside the round's briefs (building the history in the lead's own workspace when none exists), so both takes draw the same numbers and the build reads the same numbers. The data worker writes data.json in stages as each key lands, so designers can start early. When no real record holds the state a board needs (a lapsed account with both a pre-lapse record and activity since), the worker seeds a throwaway store with the app's own dev commands, under the loop's scratch, so the app's own code computes every number. The read-me and the lock comment say the scenario was seeded.
+A polish pass on generated art removes cells; it never adds a pattern. Gaps that break a band follow the scene above (open under bare land and sky, closed under a reflected mass) and never a rhythm: one pass added evenly spaced gaps and fine dashes, and a blind critic read bricks and noise (18 to the earlier rev's 26), while a remove-only pass from the earlier rev held.
+
+Before designers draw, a worker computes every chart's data with the app's own code into one data.json beside the round's briefs (building the history in the lead's own workspace when none exists), so both takes draw the same numbers and the build reads the same numbers. The data worker writes data.json in stages as each key lands, so designers can start early. A page's numbers come from one recorded world: two blocks that list the same records come from the same recording, or a skeptical critic finds an entry in one and missing from the other. When no real record holds the state a board needs (a lapsed account with both a pre-lapse record and activity since), the worker seeds a throwaway store with the app's own dev commands, under the loop's scratch, so the app's own code computes every number. The read-me and the lock comment say the scenario was seeded.
 
 ## The review page
 
 The direction round and the ready review each go to the user on a page made for the review:
 
-- One row per take, a label artboard at its left, the same state in the same column across rows, a caption over each column naming the moment it draws (who's looking, what they just did, what the board shows them), and a read-me artboard naming the calls; a column titled only by its surface's name left him unable to tell what the boards were doing.
-- A row that carries no call (shared states drawn once, context for the takes) says "nothing to decide" on its label and in the ask, or he reads it as an ask.
+- One row per take, a label artboard at its left, the same state in the same column across rows, a caption over each column naming the moment it draws (who's looking, what they just did, what the board shows them), and a read-me artboard naming the calls; a column titled only by its surface doesn't say what its boards are doing.
+- A row that carries no call (shared states drawn once, context for the takes) says "nothing to decide" on its label and in the ask, or the user reads it as an ask.
 - Each row starts about 200 below the tallest artboard of the row above, set by the lead once the row lands, never at a far fixed offset given to designers up front; a row parked 6,000 below went unseen.
+- At the ready review after a polish loop, the lead has already made the detail calls (a mark's ink, an overflow rule, a phone fold) and shows the result as numbered changes; a decision strip is only for a real fork the lead can't rank.
 - The chat message opens with the lead's pick in one line ("I'd pick B"), then the calls. Options use the same names as the labels on the canvas, never a second scheme invented for the ask.
 - Name every artboard by page and artboard name beside its link, so a list of options in chat is never a set of mockups the user can't find.
+
+A joint polish over parts picked in separate rounds (a header and the art under it) starts only once the user has picked every part, each blind-compared against what's on Final. One loop polished a reworked part before anyone compared it with Final's version; Final's won the blind read, and the loop's work reran.
 
 ## Long pages
 
@@ -62,8 +71,10 @@ A shared element is drawn once, in the first loop that needs it: when a surface 
 
 ## The phone round
 
+A touch round whose overlay holds an input (a search, a number) draws a keyboard-up frame per take, a flat band about 336 tall: the keyboard decides between anchored and a sheet, and a take that hides its Done or its main control behind it fails there, not at rest.
+
 A 390 that isn't a straight fold of the picked desktop (a hero, a front door, art) gets its own small direction round with the user out of it, since the direction is already theirs.
 
 - The planner frames 2 or 3 phone takes inside the locked direction, differing on how type and art share the tall frame and what the frame leads with. Art is rearranged from its own stamps and palette, never cropped.
-- Workers draw them, three blind critics rank them, and the lead picks (Model: worker role for designers, critic role for critics).
-- Then up to two worker rounds, each a fix pass plus a bar test (`critics.md`). If it's still short of the desktop's level, one more round drawn by a designer on the planner role's model, then a bar test. This last round runs even when the worker rounds stopped because the gap stopped closing. Passing the bar ends the round early. Either way the lead rules and the result goes to the ready review.
+- Designers draw them, three blind critics rank them, and the lead picks (Model: worker role for drawing, critic role for review).
+- Then up to two designer rounds, each a fix pass plus a bar test (`critics.md`). If it's still short of the desktop's level, one more round drawn by a designer on the planner role's model, then a bar test. This last round runs even when the worker rounds stopped because the gap stopped closing. Passing the bar ends the round early. Either way the lead rules and the result goes to the ready review.

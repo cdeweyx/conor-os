@@ -13,7 +13,6 @@ Standing mechanics from real runs, read every run. The story behind each line is
 
 - The correctness prompt for a schema or invariants diff lists the write variants to attack: UPDATE, INSERT OR REPLACE, REPLACE INTO, UPSERT, DELETE then INSERT, a connection without foreign keys.
 - A finding that contradicts Final is checked against Final before it goes to the implementer.
-- Batch one-way-door confirmations into one gate per phase rather than one per PR; the risk is later issues building on a wrong door, caught at the phase boundary.
 - Rule on an implementer's concerns before the PR opens; it saves a review round each time.
 - A lead ruling that widens a pattern gets one counterexample checked before it goes out.
 - Write a brief's counts and keys from the code, not memory.
@@ -46,7 +45,9 @@ Standing mechanics from real runs, read every run. The story behind each line is
 - Check a harness change's files against the protected-paths list before routing it through a patch and unlock.
 - Unit tests passing don't prove the artifact boots. A change to a deployed entry module (a Worker's main module, a server's startup) runs a boot check before review; a Worker once passed 188 unit tests and couldn't start (its runtime rejects a non-handler export).
 - One browser spec red in a full check: re-run it `--repeat-each=3` in the lock before bisecting; a repeat flake becomes an issue in the current milestone.
+- Before a browser-spec stall is called a product race, reproduce it without the test driver (raw CDP on the same browser); a sign-in stall once turned out to be Playwright's popup attach, not the app.
 - After a flake fix merges, every open branch merges main before its next stamp; branches cut earlier keep failing on the old flake.
+- Verify a deploy by a page's text through the cache, not its status; an edge once served stale pages past a green check.
 
 ## Agents
 
@@ -59,7 +60,6 @@ Standing mechanics from real runs, read every run. The story behind each line is
 
 ## Fixtures and data
 
-- Tests that compare to goldens build from a committed pinned copy of the source data; the live cache a refresh rewrites breaks a sha pin within hours.
 - When an issue's test data doesn't exist yet, split it by what builds on today's data.
 - A recorded data file can predate the build Final was drawn from. Before briefing a surface whose copy states numbers, compare the file's numbers to Final's; a mismatch is the user's call on a re-record, asked at dispatch. Two landing sections once stopped on it after dispatch.
 

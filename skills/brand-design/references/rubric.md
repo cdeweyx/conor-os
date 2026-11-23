@@ -32,7 +32,7 @@ In this order: what it saw in two seconds; which line-up mark it thinks is gener
 
 ## Running it
 
-Three critics, median per axis, then the weighted overall with caps applied; that overall is the round's score. Fix the top three findings between rounds. Three rounds at most; stop at an overall 9 or when a round gains under a point. Every round's prompt lists the user's settled calls ("the accent is the user's pick; don't re-argue it"). Log scores, the line-up picks, findings, and what changed to `mockups/brand/critique.md`. A finding that contradicts a call the user made loses; log it with the call it lost to.
+Three critics, median per axis, then the weighted overall with caps applied; that overall is the round's score. Compute it with a short script from the critics' raw scores and paste its output into the round log, since the stop rule turns on a one-point gain. Fix the top three findings between rounds. Three rounds at most; stop at an overall 9 or when a round gains under a point. Every round's prompt lists the user's settled calls ("the accent is the user's pick; don't re-argue it"). Log scores, the line-up picks, findings, and what changed to `mockups/brand/critique.md`. A finding that contradicts a call the user made loses; log it with the call it lost to.
 
 ## The pre-show passes (directions)
 

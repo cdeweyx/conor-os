@@ -1,6 +1,6 @@
 # Final page, shared chrome, prototype, and handoff
 
-Read the Final page and spec sections at Done, before moving a surface's artboards; the shared chrome section when its turn comes after the main surfaces; the prototype and handoff sections at the prototype decision. The dated cases behind these rules are in `learnings.md`.
+Read the Final page and spec sections at Lock, before moving a surface's artboards; the shared chrome section when its turn comes after the main surfaces; the prototype and handoff sections at the prototype decision. The dated cases behind these rules are in `learnings.md`.
 
 Contents: The Final page · Three kinds of Paper file · The spec (and lists of model-written text) · Shared chrome · Prototype · Handoff (the README, the default motion block)
 
@@ -12,7 +12,7 @@ Move the locked artboards to the Final page, renamed by surface and state ("Invo
 - The ideal state first in each row, then the other states in a fixed order (opened or expanded, thin, empty, stale, error, plus each surface's own), 1600 apart.
 - Every case the fixtures define is present, and gaps are listed rather than invented.
 - Superseded artboards move to the explorations page, marked "(superseded)", and are never deleted.
-- One element, one look across Final: when an element changes, every Final artboard that draws it is updated in the same move (search the Final page by node name and text, then duplicate the new version into place). Two artboards that disagree confuse the user and the build alike. A copy change that spans surfaces (a plan renamed, "paid" branded Pro) starts with a read-only audit worker: find_nodes by wildcard per file and page, written as a table of artboard, node, current text, proposed text and owning issue, before any edit. The lead then updates what its loop owns on Final, and posts the exact strings on the issue of any live design session whose file it doesn't write.
+- One element, one look across Final: when an element changes, every Final artboard that draws it is updated in the same move (search the Final page by node name and text, then duplicate the new version into place). When the new version lives in another file, `scripts/paper-copy/swap.py` replaces the element on each Final board, and `topcheck.py` diffs each board's top against its source; superseded copies go first, by `copy_boards.py`. Two artboards that disagree confuse the user and the build alike. A copy change that spans surfaces (a plan renamed, "paid" branded Pro) starts with a read-only audit worker: find_nodes by wildcard per file and page, written as a table of artboard, node, current text, proposed text and owning issue, before any edit. The lead then updates what its loop owns on Final, and posts the exact strings on the issue of any live design session whose file it doesn't write.
 - Every pick lands here in the same session, and so does a build's redesign (a new element, a moved one, a new hierarchy), drawn here before it's built. A build tweak (copy, spacing, color, a bug fix) is built from code and lands here in the build's hardening close, in its one Final pass, with one re-export and one token sync; until then the code wins. Final is the design's source of truth, and the design exports the browser tests read come from it.
 - When a cross-cutting pattern changes (number format, icons, label treatment, colors), a consistency pass runs across every surface on the page, not just the one where it changed.
 
@@ -20,10 +20,12 @@ Move the locked artboards to the Final page, renamed by surface and state ("Invo
 
 A Final file, an Explorations file, and an Archive file. Paper's size limit is per file, so pages inside one file don't help.
 
-A small product (a personal site, a few surfaces) starts as one file named for the product, with a page for each body of work: the system, "🚧 <Surface> · Explorations" for each surface, and "🏁 Final". Split it into the three kinds only when the size warning appears.
+A small product (a personal site, a few surfaces) starts as one file named for the product, with a page for each body of work: the system, "🚧 <Surface> · Explorations" for each surface, and "🏁 Final". Split it into the three kinds only when the size warning appears, since three files are more than a few surfaces need.
 
 - **When each gets too big:** Final splits into several Final files by surface. Explorations sends its abandoned explorations (losers, superseded rounds) to Archive. Archive spins out a new Archive file.
 - **When to check:** look for the "file is too large" warning before every write, and split before editing, never after. The warning goes stale until the app reloads, so check again after a reload before acting on it.
+- **How a one-file product splits:** the first session to hit the warning makes one fresh "<Product> · Explorations" file, copies Final's tokens in with `create_tokens`, and every in-flight surface opens its own page there. The old file becomes read-only (Final plus the archive of past rounds): reads are fine, writes aren't, so no artboard is pruned or lost. In-flight boards come across with `get_jsx` then `write_html` (or a rebuild from the repo's generator), pixel-compared to their source. Designers keep reading the old file's Final for chrome. Final and the design system move out in the same split, to a "<Product> · Final" file (copied and pixel-checked), and the old file is renamed "<Product> · Archive" with its old Final and system pages renamed as old copies, so no product's Final lives in its archive. Post the new file's id on every live session's issue so no one writes to the old one. The copy is scripted against Paper's local MCP server, one top-level child per `write_html`, with every pair pixel-checked (within 16/255). The scripts are in `scripts/paper-copy/` (its README says which does what). Three traps: copied images re-host under the new file's id but load late, so an export right after a write shows placeholder boxes (retry the export before calling a diff a failure), and the old file is still renamed, never archived or deleted; the JSX-to-HTML step must keep the spaces JSX drops around inline values, or prose runs together ("Born11,084"); and `write_html` silently drops a frame with nothing visible in it, so a split child's empty shell needs a filled 1px placeholder until its contents land.
+- **Every round's start checks:** the lead reads any Paper call's response for the size warning before briefing designers, and splits first. A designer who hits it mid-round stops and reports; it's never pushed through.
 
 ## The spec
 
@@ -33,6 +35,7 @@ Export the ideal state at 2x into the mockups folder. The spec goes under the pr
 - The image is the state the user would show someone. One inline frame, the ideal state, right after the reading order; the states table links to the Final page instead of embedding every state.
 - Image blocks can't be edited or removed through the API afterwards, so be sure before inserting one.
 - Show the spec, push it on a yes, and refresh Open Questions in the same push. Then push the branch and open the PR; a step close that stays local isn't closed.
+- A design call that changes a data source's values (a tag merge, a renamed category) also changes whatever writes that source: at Lock, start a workspace in the writer's repo for both the migration and the writer, so new data doesn't bring the old values back.
 
 ### Lists of model-written text
 
@@ -64,7 +67,7 @@ A prototype is small, one per motion or control with only enough screen to judge
 - Each version diverges on a named axis and fully works on the product's fixture data; two that differ only in color or copy are one version, so cut one and say so.
 - The switcher is chrome, not a contestant: copy `picker.md` verbatim and never theme it with the product's tokens.
 - Present each version with one line on when it wins and one on what it costs, with your lean and runner-up. After the pick, a riff round can diverge around the winner; the losers stay reachable in the file as the record, and only the winner moves into the spec.
-- When anything on the surface should move, call motion-design before writing the prototype: it lists which motions earn a job, researches the specific ones, writes the tokens and a spec table, lays a keyframe strip on the explorations page for approval, then builds the HTML prototype, records it, and runs the vendored review-animations skill on the code. Motion never enters the canvas artboards themselves; hi-fi ships still.
+- When anything on the surface should move, call motion-design before writing the prototype: it lists which motions earn a job, researches the specific ones, writes the tokens and a spec table, lays the states sheet and key frames on the explorations page for approval, then builds the HTML prototype, records it, and runs the vendored review-animations skill on the code. Motion never enters the canvas artboards themselves; hi-fi ships still.
 
 ## Handoff
 

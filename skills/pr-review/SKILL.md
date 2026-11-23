@@ -8,7 +8,7 @@ description: >
 
 # PR review
 
-A reviewer that's wrong a third of the time (the seed figure, from before Opus 5.5) gets ignored, and one that merges code it didn't verify gets trusted for the wrong reasons. Precision is the whole game: the vendors that moved their numbers did it with a separate verify pass and by learning from rejections, not by finding more. So this skill narrows the brief to what breaks, runs a few independent lenses in fresh contexts, makes every serious finding quote the line that proves it, verifies each one separately, and blocks only on what survived. Style and taste belong to linters and to the user.
+A reviewer that's often wrong gets ignored, and one that merges code it didn't verify gets trusted for the wrong reasons. Precision is the whole game: the vendors that moved their numbers did it with a separate verify pass and by learning from rejections, not by finding more. So this skill narrows the brief to what breaks, runs a few independent lenses in fresh contexts, makes every serious finding quote the line that proves it, verifies each one separately, and blocks only on what survived. Style and taste belong to linters and to the user.
 
 Read `references/lenses.md` every run, before dispatching (the reviewer and validator prompts and the finding schema), `references/lenses-milestone.md` too in milestone mode, and `references/rules.md` every run (exclusions and precedents). If the project keeps its own `docs/build/review-rules.md`, read that too; project rules win where they're more specific.
 

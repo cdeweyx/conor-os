@@ -263,6 +263,24 @@ async function desktop() {
     .filter((e) => { const cs = getComputedStyle(e); return cs.overflowWrap === 'normal' && cs.wordBreak === 'normal'; }).length);
   check(heads === 0, 'display heads set overflow-wrap: break-word', `${heads} h1/h2 without it`, true);
 
+  // Page gutters: the nav's outer items sit at matching insets, and a left-aligned h1 starts on the logo's x
+  const g = await page.evaluate(() => {
+    const bar = document.querySelector('header') || document.querySelector('nav');
+    const h1 = document.querySelector('h1');
+    if (!bar || !h1) return null;
+    const w = document.documentElement.clientWidth;
+    const items = [...bar.querySelectorAll('a, button, img, svg')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height && r.right > 0 && r.left < w);
+    if (!items.length) return null;
+    const left = Math.min(...items.map((r) => r.left)), right = w - Math.max(...items.map((r) => r.right));
+    const range = document.createRange(); range.selectNodeContents(h1);
+    const text = range.getBoundingClientRect().left;
+    return { left: Math.round(left), right: Math.round(right), h1: Math.round(text), centered: getComputedStyle(h1).textAlign === 'center' };
+  });
+  if (g) {
+    check(Math.abs(g.left - g.right) <= 2, 'nav gutters match left and right', `${g.left}px left, ${g.right}px right`, true);
+    if (!g.centered) check(Math.abs(g.h1 - g.left) <= 2, 'h1 starts on the nav logo\'s x', `h1 at ${g.h1}px, logo at ${g.left}px`, true);
+  }
+
   // Agent tells (rubric.md): a "scroll" cue, bold runs in body copy, an input that takes focus but not typing
   const tells = await page.evaluate(() => {
     const shown = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
@@ -274,6 +292,35 @@ async function desktop() {
   check(tells.cue === 0, 'no "scroll" cue', `${tells.cue} element(s) telling the visitor to scroll`, true);
   check(tells.bold.length < 3, 'no bold runs in body copy', `${tells.bold.length} in paragraphs: ${tells.bold.slice(0, 4).join(' | ')}`, true);
   check(tells.inert === 0, 'no input that takes focus but not typing', `${tells.inert} focusable readonly field(s); wire them or set them as a still`, true);
+
+  // Copy tells (rubric.md, Banned phrases and the tells that pass for good copy): the page's own text, the live product exempt
+  const copy = await page.evaluate(() => {
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    for (let n; (n = walk.nextNode());) {
+      const el = n.parentElement;
+      if (!el || el.closest('[data-ui], script, style, noscript, code, pre') || !el.getClientRects().length) continue;
+      parts.push(n.textContent);
+    }
+    const text = parts.join(' ').replace(/\s+/g, ' ');
+    const hits = (re) => [...new Set((text.match(re) || []).map((m) => m.toLowerCase()))];
+    const count = (re) => (text.match(re) || []).length;
+    const years = [...text.matchAll(/(?:©|copyright)\s*(?:\d{4}\s*[–-]\s*)?(\d{4})/gi)].map((m) => +m[1]);
+    return {
+      banned: hits(/\b(revolutioni[sz]e\w*|supercharge\w*|seamless(ly)?|effortless(ly)?|unlock\w*|unleash\w*|elevate\w*|empower\w*|harness the power|cutting-edge|next-generation|world-class|game-chang\w*|transform your workflow|take it to the next level|all-in-one platform|built for the future)\b/gi),
+      contrast: count(/\b(rather than|instead of|without the|isn['’]t just|not just)\b|\bnot\s+\w+(\s+\w+)?,\s+but\b/gi),
+      virtue: hits(/\b(honest(ly)?|genuinely|truly|quietly|thoughtful(ly)?|intentional(ly)?)\b/gi),
+      cast: hits(/\b(Priya|Okafor|Kestrel|Halcyon|Brightloop|Fieldnote|Acme|Northwind)\b/g),
+      process: hits(/below,? you['’]ll find|here are \d+ (reasons|ways)|this section (shows|covers)/gi),
+      year: years.length ? Math.max(...years) : null,
+    };
+  });
+  check(copy.banned.length === 0, 'no banned phrases', copy.banned.join(', '), true);
+  check(copy.contrast <= 2, 'contrast frames two or fewer ("rather than", "instead of", "not X, but")', `${copy.contrast} on the page`, true);
+  check(copy.virtue.length === 0, 'no virtue words (the page never calls itself honest or thoughtful)', copy.virtue.join(', '), true);
+  check(copy.cast.length === 0, 'no default-cast names', copy.cast.join(', '), true);
+  check(copy.process.length === 0, 'no process talk', copy.process.join(' | '), true);
+  if (copy.year) check(copy.year >= new Date().getFullYear(), 'copyright year is this year', `${copy.year}`, true);
 
   // Forms
   const forms = await page.evaluate(() => [...document.querySelectorAll('input[type="email"]')].filter((i) => !i.closest('[data-ui]')).map((i) => {
@@ -483,6 +530,30 @@ async function notFound() {
   await ctx.close();
 }
 
+// robots.txt and the sitemap, for an indexed page. The sitemap path is fetched from the checked
+// origin, so a localhost run reads the local file even though robots.txt names the production host.
+async function crawl() {
+  const get = (u) => fetch(u, { redirect: 'follow' }).then(async (r) => ({ status: r.status, text: await r.text(), robotsHeader: r.headers.get('x-robots-tag') ?? '' }));
+  const home = await get(url);
+  const meta = (home.text.match(/<meta[^>]+name=["']robots["'][^>]*>/i) ?? [''])[0];
+  if (/noindex/i.test(meta + home.robotsHeader)) return pass('robots and sitemap', 'page is noindex; none needed');
+  const robots = await get(new URL('/robots.txt', url).href);
+  if (robots.status !== 200 || /<html/i.test(robots.text)) return fail('robots.txt', `status ${robots.status}${robots.status === 200 ? ', served HTML' : ''}`);
+  let star = false, blocked = false;
+  for (const line of robots.text.split(/\r?\n/).map((l) => l.replace(/#.*/, '').trim())) {
+    const [k, ...rest] = line.split(':');
+    const v = rest.join(':').trim();
+    if (/^user-agent$/i.test(k)) star = v === '*';
+    else if (star && /^disallow$/i.test(k) && v === '/') blocked = true;
+  }
+  check(!blocked, 'robots.txt lets search in', blocked ? '`Disallow: /` under `User-agent: *` on an indexed page' : '');
+  const line = robots.text.match(/^\s*sitemap:\s*(\S+)/im)?.[1];
+  if (!line) return fail('robots.txt names the sitemap', 'no `Sitemap:` line');
+  if (!/^https?:\/\//.test(line)) return fail('robots.txt names the sitemap', `\`${line}\` isn't an absolute URL`);
+  const sm = await get(new URL(new URL(line).pathname, url).href);
+  check(sm.status === 200 && /<(urlset|sitemapindex)\b/.test(sm.text), 'sitemap fetches', `${new URL(line).pathname}: status ${sm.status}`);
+}
+
 await step('desktop checks', desktop);
 // The first group proves the page loads; without it the rest would only repeat the same error.
 if (loaded) {
@@ -498,6 +569,7 @@ if (loaded) {
   await step('mobile 320', () => mobile(320));
   await step('mobile 375', () => mobile(375));
   await step('404', notFound);
+  await step('robots and sitemap', crawl);
 }
 await browser.close();
 

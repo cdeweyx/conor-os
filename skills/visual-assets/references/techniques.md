@@ -26,7 +26,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 - One terminal marker: a dot with a ground-colored ring on the hero tip, a hairline baseline, nothing on field lines.
 - Structure plus randomness: two faint envelope curves at plus and minus k times sqrt(t) frame the band (Hobbs).
 - Density and edge: 24 to 36 walks, start 10% past the artboard edge, cap the fan angle so the band stays a band.
-- Reserve the text zone by masking, not fading. Paper Desktop ignores SVG clipPath and stroke-opacity, so bend the walks away from the form zone in the generator (scale the overshoot above a guard line to a quarter); dropping segments or laying a ground-colored rectangle over the field both show as a hard cut and a box behind the input. On the web, a clipPath with an even-odd path works.
+- Reserve the text zone in the generator, not with a mask or a fade. Paper Desktop ignores SVG clipPath and stroke-opacity, so bend the walks away from the form zone in the generator (scale the overshoot above a guard line to a quarter); dropping segments or laying a ground-colored rectangle over the field both show as a hard cut and a box behind the input. On the web, a clipPath with an even-odd path works.
 - Twenty seeds, pick one. The hero should leave the band cleanly with air around its exit: cut it at a `tip_x` about 100px short of the edge instead of letting it run off. Smooth the hero with Chaikin twice and draw it as a polyline; cubic control points on already-smoothed points produce cusps at tight turns.
 - A scorecard line can lose to the user's pick. When the field weight the user chose on the canvas is under the 1px floor, keep the pick and log the miss as deliberate in the hand-back note.
 - Flow fields (Hobbs): grid at 0.5% of width, extend 50% past the canvas, Perlin angles or quantized to multiples of pi/4 for a sculpted look, minimum distance between curves; short curves read as fur, long as fluid. https://www.tylerxhobbs.com/words/flow-fields
@@ -47,6 +47,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 - People and hands: don't draw them. Open Peeps, Open Doodles, Humaaans (all CC0) recolored to ink and accent; unDraw sparingly (softer, SaaS-looking). Lucide at 96 to 240px for big iconography.
 - Line-drawn objects (a field, a course map, a scorecard): single-weight line, one accent, the domain's own drawing tradition. The Masters course map is the benchmark.
 - Cartoon figures read low-brow. If the brief wants a character, source it.
+- Draw art on the page's own ground so it bleeds off the edge with no frame or card. A cut-out on a contrasting card reads as a stock image dropped in.
 
 ## 4. Objects and collages (tickets, stubs, cards)
 
@@ -61,6 +62,8 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 - Grain: feTurbulence at 3 to 6% opacity on the web; test once on the canvas and fall back to a 6% dot grid if filters don't render.
 - Lit grain: feTurbulence plus feSpecularLighting gives paper with a light on it. Tune it on fffuel's nnnoise (output free for commercial use), export the SVG, and move the parameters into the script.
 - Gradients are on the deny list for a reason. One intense color moment beats five.
+- Where DESIGN.md allows a gradient, it earns a place once it's quantized: an ordered dither to three or four palette colors at a visible cell (about 6 to 10px at 1x), filling an inset art panel beside the copy rather than washing behind it. Paper Shaders' dithering does it. A smooth blurred gradient behind centered text is still the tell.
+- A full-bleed backdrop behind the copy earns it when it's the page's one material and reads the type: the backdrop thins under each text block (fewer clouds, a lower rung on its ladder) instead of a scrim or a dark box. Its dark state is the same hue ladder continued down, with chroma falling as lightness falls, never a gray or tinted overlay. A second hue gets one job. (joinariapp.com.)
 
 ## 6. Raster pipeline (only when approved)
 
@@ -79,7 +82,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 
 - The question or headline at display size (48 to 64px), tight leading, one accent word at most.
 - A cycling line of real examples under the field beats an illustration for a monochrome product.
-- Custom or lesser-known faces are the differentiator; Inter and Geist signal that nobody chose. Velvetyne (OFL, credit the designer) has the experimental display faces for this; never as the UI family.
+- Custom or lesser-known faces are the differentiator; Inter or Geist at default settings signals that nobody chose (tuned, they're fine: landing-page's `references/craft.md`, Type system). Velvetyne (OFL, credit the designer) has the experimental display faces for this; never as the UI family.
 
 ## 8. What the premium sites actually ship
 

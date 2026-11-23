@@ -46,6 +46,8 @@ Colorways: <ink on paper, paper on ink, one-color accent>; no others. Never <str
 **Anti-reference.** <name>: <what it stands for that this brand isn't>.
 
 **Deny list.** <the category's three clichés, plus anything the user ruled out>.
+
+**Owed in the repo.** <only when the brand ran before any code: the swap tests, the visuals audit, the icon export, `/press`, each ticked menu item. Tech planning files each as an issue; delete the line once they're filed>
 ```
 
 ## Provenance

@@ -1,10 +1,10 @@
 # Review loop for motion
 
-Paper has no playback, so motion is reviewed as stills before code and as recordings after. The user approves the strip; the critics review the clip before the user tests it; the clip proves the code matches the strip.
+Paper has no playback, so motion is reviewed in a prototype, not on the canvas. Paper holds the states sheets and three key frames per signature moment; the critics review the clip before the user tests it; the clip proves the code matches the spec.
 
-## 1. Keyframe strip on the canvas
+## 1. States sheet and key frames on the canvas
 
-On the surface's explorations page, duplicate the approved artboard three to five times across a row and edit each into a moment: t=0 (before the reveal), first element landed, mid-stagger, settled, and for a loop, one frame with the seam visible. Under each, a 12px label with the milliseconds and the easing token, and the artboard name says which motion ("Home · reveal · t=120ms"). Onion-skin variant when a start and end state need comparing: both states in one frame, the previous at 30% in gray, the next in the accent.
+On the surface's explorations page: a states sheet for every interactive element (rest, hover, focus, pressed, selected, disabled, busy), and for each signature moment's lead direction three key frames (start, peak, settled) duplicated from the approved artboard. Timing pairs and competing directions are toggles in the prototype, never artboards. Under each key frame, a 12px label with the milliseconds and the easing token, and the artboard name says which motion ("Home · reveal · t=120ms"). Onion-skin variant when a start and end state need comparing: both states in one frame, the previous at 30% in gray, the next in the accent.
 
 Post the row, get a yes. That yes is what the spec table refers to.
 
@@ -43,13 +43,13 @@ Inputs per round: the contact sheet (10fps, tiled), four to six stills at named 
 
 Each returns a 0 to 10 score in its lane, a 0 to 10 score for fit to the brief and the three findings that would move it most, each marked structural (a phase reordered, added, or cut; a duration changed by a third or more) or local. No praise, no rewrite. The round's score is the median.
 
-Rounds: two to three. Stop at a 9, or when a round gains under a point; a fourth round is taste drift. Expect round two to re-flag the user's calls from the approved strip; that's the stop signal, not a reason to reopen them, and it ends the loop even when the score would allow a third round.
+Rounds: two to three. Stop at a 9, or when a round gains under a point; a fourth round is taste drift. Expect round two to re-flag the user's calls from the approved key frames; that's the stop signal, not a reason to reopen them, and it ends the loop even when the score would allow a third round.
 
 Between rounds:
 - After applying fixes, run a quick scripted check of every behavior you touched (Playwright: keyboard open and close, a run interrupted mid-replay, a loop after focus) before the next round. Fixes break things.
 - Start by re-reading the whole spec and the last round's log and asking of each row whether you'd make that call again. Old work gets revisited, not just nudged.
 - Every fix goes into the spec table first, then the file, then a fresh recording.
-- Structural findings are allowed. Apply them and keep the before clip, so the user sees both with the reason. A finding that contradicts something the user approved on the strip becomes a variant beside it, not a replacement.
+- Structural findings are allowed. Apply them and keep the before clip, so the user sees both with the reason. A finding that contradicts something the user approved in the key frames becomes a variant beside it, not a replacement.
 - After a round that added anything, one line of subtract check.
 
 Log every round to `mockups/motion/critique-<motion>.md`: the three scores, the median, findings applied, structural changes with before and after clips, and findings that lost to a user call with the call they lost to.
@@ -60,8 +60,8 @@ Log every round to `mockups/motion/critique-<motion>.md`: the three scores, the 
 
 Post the clip, the prototype link, the last round's median, and anything structural the critics changed (before and after). The user tests in the browser; their calls win over any critic. Iterate on their notes through the spec, re-record, and re-run one critic round only if the change was structural.
 
-Budget, checked before handing over: throttled Lighthouse, INP, layout shift, idle CPU with everything running. Done when the strip, the spec, and the clip agree, the critics are past the stop, and the user has said yes.
+Budget, checked before handing over: throttled Lighthouse, INP, layout shift, idle CPU with everything running. Done when the key frames, the spec, and the clip agree, the critics are past the stop, and the user has said yes.
 
 ## 6. Record the decision
 
-The spec table into DESIGN.md as the motion spec at handoff. The clip linked from the surface's Solution Details. The strip stays on the explorations page. The prototype ships in a PR with fake data.
+The spec table into DESIGN.md as the motion spec at handoff. The clip linked from the surface's Solution Details. The key frames stay on the explorations page. The prototype ships in a PR with fake data.

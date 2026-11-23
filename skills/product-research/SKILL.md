@@ -67,7 +67,7 @@ Insight over description. Hedge single-source findings ("supports," "is consiste
 
 ## Write it up
 
-Where the project keeps docs: the synthesis and the full lane reports in the repo; in Notion only the decisions the product doc takes from them, unless the user asks for a research page. If the destination is Notion, convert tables and verify every write by re-fetching. Record the decisions the next step actually made back on the synthesis page once they're made, with the date, so the research page stays the record.
+Where the project keeps docs: the synthesis and the full lane reports in the repo; in Notion only the decisions the product doc takes from them, unless the user asks for a research page. If the destination is Notion, convert tables and verify every write by re-fetching. Record the decisions the next step actually made back in the synthesis once they're made, with the date, so the research stays the record.
 
 ## Checklist
 

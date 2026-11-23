@@ -14,7 +14,7 @@ description: >
 
 The bar is Linear's: if most people don't notice what changed, that's a good sign. Motion on a product surface exists to establish hierarchy once, to show a value being measured rather than typed, to keep a backdrop alive without asking for attention, and to answer a user's action. Everything else is a fade-in on scroll, which is now the named tell of generated work. The skill runs the same loop as visual-assets: frame, research the specific motion, directions for a signature moment, spec, make, critic loop, the user's test, hand back, fold the run into the skill. The spec comes before the code because a motion nobody wrote down gets tuned by feel until it's mush, and the critics come before the user because by the first cut the agent has stopped seeing it.
 
-Read `references/rulebook.md` before writing a spec, and before building read `references/recipes.md` (data motion) and, for UI components (dropdown, tooltip, modal, drawer, toast, accordion, gestures), `references/recipes-ui.md`. `references/review-loop.md` has the keyframe strip, the prototype, the recording pipeline, and the critic loop; `references/scorecard.md` is what the critics score against. `references/inspiration.md` has where to look and how to annotate a reference clip. `references/transitions-dev.md` has the Transitions.dev and Libraries.dev catalog, the token mapping, and the install lines. Read `references/preferences.md` every run, before framing; it holds the user's picks from past runs. `references/vocabulary.md` names every motion; use its terms in the candidate list, the spec rows, and the reference notes so a motion is called the same thing everywhere.
+Read `references/rulebook.md` before writing a spec, and before building read `references/recipes.md` (data motion) and, for UI components (dropdown, tooltip, modal, drawer, toast, accordion, gestures), `references/recipes-ui.md`. `references/review-loop.md` has the states sheet and key frames, the prototype, the recording pipeline, and the critic loop; `references/scorecard.md` is what the critics score against. `references/inspiration.md` has where to look and how to annotate a reference clip. `references/transitions-dev.md` has the Transitions.dev and Libraries.dev catalog, the token mapping, and the install lines. Read `references/preferences.md` every run, before framing; it holds the user's picks from past runs. `references/vocabulary.md` names every motion; use its terms in the candidate list, the spec rows, and the reference notes so a motion is called the same thing everywhere.
 
 ## Frame what earns its place
 
@@ -33,7 +33,7 @@ When the two lanes disagree (technique said scroll the ticker and references sai
 
 ## Directions for a signature moment
 
-A signature moment (the product's one wow, usually the wait on its core computation) gets directions before a spec; the other motions have one obvious shape and skip this. Write an exploration brief: the moment's job in one sentence, the honesty rule, the frequency split, and two or three directions that differ in what the viewer watches (the result forming, the volume of work, the method), each with its bet. Get a yes on the brief, then build each direction as a rough prototype from the research, record them, and run one ranking pass with the critics in `references/review-loop.md` before the user picks. The user picks from the clips and the ranking; the pick goes to the strip.
+A signature moment (the product's one wow, usually the wait on its core computation) gets directions before a spec; the other motions have one obvious shape and skip this. Write an exploration brief: the moment's job in one sentence, the honesty rule, the frequency split, and two or three directions that differ in what the viewer watches (the result forming, the volume of work, the method), each with its bet. Get a yes on the brief, then build each direction as a rough prototype from the research, record them, and run one ranking pass with the critics in `references/review-loop.md` before the user picks. The user picks from the clips and the ranking; the pick's three key frames go on the canvas.
 
 The honesty rule for a working state: it shows real work (the actual counts, steps, and partial results as they're computed), never a fake progress bar. A short minimum duration is fine when the backend is instant, because visible real work builds trust; replaying real results at a paced tempo is honest, inventing them isn't. It's skippable by click or key, it plays in full on the first run and in about a second on a repeat, and it hands off to the result rather than cutting to it.
 
@@ -59,7 +59,7 @@ Then the user tests the prototype in the browser, with the clip, the last round'
 
 ## Hand back
 
-The motion table goes into DESIGN.md at handoff as the motion spec, with the tokens. Before it goes, check every row against the surface's Final artboards: a rule that changes what a still frame shows (an item hiding at an edge, an element held back) is drawn on Final too, or it's cut. A spec that quietly contradicts Final gets built as the spec, and the user sees a surface that doesn't match the design they signed off (a ticker once hid any item cut by the window's edge, which Final never drew, and left a hole at the tape's start). The prototype ships in a PR with fake data; a coded prototype keeps most of its structure through build. The keyframe strip stays on the explorations page as the record, and the clip goes into the product doc's Solution Details for the surface, linked, not embedded.
+The motion table goes into DESIGN.md at handoff as the motion spec, with the tokens. Before it goes, check every row against the surface's Final artboards: a rule that changes what a still frame shows (an item hiding at an edge, an element held back) is drawn on Final too, or it's cut. A spec that quietly contradicts Final gets built as the spec, and the user sees a surface that doesn't match the design they signed off (a ticker once hid any item cut by the window's edge, which Final never drew, and left a hole at the tape's start). The prototype ships in a PR with fake data; a coded prototype keeps most of its structure through build. The key frames stay on the explorations page as the record, and the clip goes into the product doc's Solution Details for the surface, linked, not embedded.
 
 ## Skill pause
 
@@ -77,10 +77,9 @@ Run authoring-skills' Closing a skill update (the skill pause) at the end of eve
 - A fresh builder per fix round. The worker that built the prototype holds its structure; resume it for each fix round instead of spawning one that re-reads everything.
 - Tuning by feel. No spec, so every round moves a number and nothing converges. Knobs (DialKit) only for one round with the rulebook's range as the bounds, then the values go into the table.
 - A ticker at reading speed. Sixty to ninety seconds per loop, linear, paused on hover.
-- Reviewing motion from a single screenshot. Use the strip and the clip.
+- Reviewing motion from a single screenshot. Use the key frames and the clip.
 - Reaching for a library before CSS. Most of this is twenty lines.
 
-- Sending the code lane to a worker. review-animations is user-invoked only (disable-model-invocation), so a worker can't load it and shouldn't rebuild its workflow. Ask the user to run `/review-animations` on the prototype and the spec, and run the other two critics meanwhile.
 
 ## Checklist
 

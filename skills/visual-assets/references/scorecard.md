@@ -9,13 +9,13 @@ Run these on every exported SVG first; a fail is a defect to fix, not a judgment
 
 ## The score
 
-Score a 2x screenshot on each line, yes or no. Fix the noes, re-render, score again. Three passes, then pick. Anything still failing after three is a direction problem, not a polish problem.
+Score a 2x screenshot on each line, yes or no, then give the 0 to 10. The lead fixes the noes, re-renders and scores again, to the bar, cap and early stops of hifi-design's polish loop. Anything still failing at the cap is a direction problem, not a polish problem.
 
 1. Says one thing. A viewer can name what the visual means in five words (proof, breadth, the domain, the data, the payoff). If it needs a caption to mean anything, it's decoration.
 2. Speaks the product's vocabulary. The forms, objects, or numbers come from the product or its domain, not from a generic aesthetic family.
 3. The job of the screen still wins. Eyes land on the question, the input, or the number first; the visual reads second. Cover the visual with your hand and the screen still works.
 4. One confident move. A single decorative decision (a field, a strip, a drawing), not a scene. Two moves need a reason; three is noise.
-5. Weight discipline. At most three line weights, the hero at about three times the field, round caps and joins, nothing hairline-thin at 1x.
+5. Weight discipline. At most three line weights, the hero at about three times the field, round caps and joins, nothing under 1px at 1x unless the settled list says the user picked it.
 6. Lightness, not opacity. Depth comes from pre-blended tones at full opacity; no crossing is darker than the darkest tone.
 7. Structure plus randomness. The eye can find an axis, an envelope, a baseline, or a grid under the variation.
 8. Negative space is a shape. The empty area around the form is deliberate, and the visual never fades to nothing under text; it's clipped or ends.

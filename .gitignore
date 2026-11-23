@@ -19,3 +19,6 @@ skills/impeccable/
 
 # Anthropic's skills, synced in by the Claude app; never in this repo
 skills/synced/
+
+# An app's trash for deleted skills, never in this repo
+skills/.trash/

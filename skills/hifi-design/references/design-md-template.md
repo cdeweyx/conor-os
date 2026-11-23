@@ -2,11 +2,11 @@
 
 Read before the taste interview. Contents: Taste interview · Drafting notes · The template (front matter, Overview, Colors, Typography, Layout, Elevation and Depth, Shapes, Components, Do's and Don'ts, Charts, States)
 
-A specimen page example is in `specimen-example.html`: one HTML file, tokens as CSS variables, the sections in the order of the DESIGN.md. Copy it, swap the tokens and the real copy, render it, open it.
+`specimen-example.html` lists what the system artboard draws, in the order of the DESIGN.md. Draw those sections on the system artboard in Paper (SKILL, Setting up the canvas); the user never reviews the HTML.
 
 About fifty lines. Fill every value; a blank line is a default the agent will supply. Paste it into the first prompt and upload it as the design system. Tokens live here; a CSS variables file is generated from them, never hand-edited.
 
-The shape follows the open DESIGN.md spec (google-labs-code/design.md, Apache-2.0): YAML front matter for the tokens, the known sections in its order, then our own. Consumers keep sections they don't know, so Charts and States ride along, and `npx @google/design.md lint` checks contrast on the component pairs and flags tokens nothing uses. Run it beside the specimen; at a brand pass, `diff` v0 against v1.
+The shape follows the open DESIGN.md spec (google-labs-code/design.md, Apache-2.0): YAML front matter for the tokens, the known sections in its order, then our own. Consumers keep sections they don't know, so Charts and States ride along, and `npx @google/design.md lint` checks contrast on the component pairs and flags tokens nothing uses. Run it beside the system artboard; at a brand pass, `diff` v0 against v1.
 
 A value nobody has decided yet is written as `OPEN: <the question>`, never a placeholder. An agent copies a placeholder into the product and the guess becomes the design; an `OPEN` it has to ask about.
 
@@ -27,7 +27,7 @@ One question at a time, before drafting anything: the mechanics of a design syst
 
 ## Drafting notes
 
-- **What it's drafted from:** the taste interview's answers, the product doc's tone, the converged wireframes' density and hierarchy, and this template. Four to six colors with one job each, a gray ramp with contrast floors, one typeface with a size scale and three weights, tabular figures on every column, density in numbers, three spacing values and one radius, the grammar's layer stack (each layer's shadow, hairline, and spring, so height reads the same everywhere), what earns a border, chart mark rules, state rules, and a deny list.
+- **What it's drafted from:** the taste interview's answers, the product doc's tone, the converged wireframes' density and hierarchy, and this template. Four to six colors with one job each, a gray ramp with contrast floors, one typeface with a size scale and three weights, tabular figures on every column, density in numbers, a short spacing scale and a radius per layer (controls, surfaces, overlays), the grammar's layer stack (each layer's shadow, hairline, and spring, so height reads the same everywhere), what earns a border, chart mark rules, state rules, and a deny list.
 - **Every token carries its rule and its don't.** Tokens without rationale get the right colors and the wrong decisions.
 - **The gray ramp comes from Ramps** (ramps.studio, free, an API an agent can call): an OKLCH neutral ramp with the measured contrast ratio on every step. Take the neutrals and the ratios and discard its status ramps. Hex stays the stored value, since the canvas, the recolor commands, and the renderers all take hex. `color-ramps.md` holds the ramp rules.
 - **Color has jobs, not moods.** Design in monochrome and let hue in only for sign, action, or data, always paired with a non-color cue. Green and red carry sign only, never lifecycle, errors, or emphasis; the accent is for action and the one highlighted mark. Graded states are a diverging scale with gray at the middle, and uncertainty fades toward gray instead of changing hue.
@@ -52,6 +52,7 @@ colors:               # dark, the default theme; light reuses every name with it
   accent: "#______"
   positive: "#______"
   negative: "#______"
+  warning: "#______"
 typography:            # one level per size in the scale; every level names the family, size, weight, line height, and tnum
   meta:      { fontFamily: <family>, fontSize: 12px, fontWeight: 400, lineHeight: 1.5, fontFeature: "'tnum'" }
   table:     { fontFamily: <family>, fontSize: 13px, fontWeight: 400, lineHeight: 1.5, fontFeature: "'tnum'" }
@@ -72,7 +73,7 @@ components:            # token references only; the lint checks contrast on each
 # DESIGN.md: <product> (v1, dark and light)
 
 ## Overview
-Not in v1, on purpose: breakpoints, motion (added at build handoff). Say what's out so no agent fills it; the spec's `omitted` key only takes its own section names.
+Not in v1, on purpose: breakpoint tokens and motion (added at build handoff); the canvas still draws 1440, 390 and 768. Say what's out so no agent fills it; the spec's `omitted` key only takes its own section names.
 Tone: <two sentences: what it is, what it isn't. Open on the data; there is no hero.> Feel: <two concrete words; never clean, modern, sleek, minimal, or premium>.
 World: <the place or material it belongs to>. It tints the gray ramp, picks the accent, and feeds any visual; surfaces stay near neutral on a working screen.
 Signature: <one detail only this product would have>, used the same way everywhere it appears and nowhere else.
@@ -88,11 +89,12 @@ Terminology: <the words the surface uses, verbatim from Solution Details: the ob
 --accent   #______  primary action and the one highlighted mark per chart. Never a background, never a border, never decoration, never a sign.
 --positive #______  the positive pole only: a gain, a win, a bar above zero. Always with a sign, shape, or word.
 --negative #______  the negative pole only: a loss, a bar below zero. Never for errors.
+--warning  #______  amber, a warning's icon and text only. Never a fill.
 Ramp derived in OKLCH at even lightness steps (Ramps), one per theme; hex is the stored value, repeated here so the prose reads without the front matter, with the measured ratio beside each step in both themes.
 Semantic: disabled is --ink-3 text with no border change; selected is --ink text plus a 1px --control border; positive and negative values carry the sign and the word.
 Graded states = diverging: negative, negative 40%, ink-3, positive 40%, positive. Always with the word and a count beside it.
 Lifecycle states = shape + word in gray. No hue.
-Uncertain marks fade toward gray (40% alpha) rather than changing hue. Green and red carry sign only (a signed number, a win or a loss, a bar above or below zero), never lifecycle, errors, or emphasis. No amber warnings.
+Uncertain marks fade toward gray (40% alpha) rather than changing hue. Green and red carry sign only (a signed number, a win or a loss, a bar above or below zero), never lifecycle, errors, or emphasis. Amber is a warning's icon and text only, never a fill.
 
 ## Typography
 Family: <one family with tabular figures and a distinct 1, l, I, proven in Wakamai Fondue>. Substitute: <named fallback>. Mono only for identifiers, if at all.
@@ -143,8 +145,8 @@ Text never wears a series color. Sparklines under 2px; below ~20 points, countab
 
 ## States
 Empty: a small glyph in the product's own vocabulary (line-drawn, one hue, on a ground line), one sentence naming the cause in --ink-2, one accent link, centered as a block. Thin: outline marks, "Not enough yet", what's missing.
-Callouts: one pattern, placed directly under the page's title block: a --line fill, a 14px icon, one sentence. Info is a circle-i with --ink-2 text; warning is a yield triangle with --ink text at 500; stale adds a Refresh link. Never a hue, never two stacked.
-Loading: a skeleton in the final layout, or nothing under 400ms. Stale: "as of" moves to the top, marks drop to 40%. Error: ink sentence, bold lead, retry link. No amber.
+Callouts: one pattern, placed directly under the page's title block: a --line fill, a 14px icon, one sentence. Info is a circle-i with --ink-2 text; warning is a yield triangle with its icon and text in amber, never a fill; stale adds a Refresh link. Never two stacked.
+Loading: a skeleton in the final layout, or nothing under 400ms. Stale: an "as of" banner at the top with a Refresh action; marks and numbers stay full strength. Error: ink sentence, bold lead, retry link.
 ```
 
 Add a `## Motion` section at build handoff, from `final-and-handoff.md`'s default motion block. Leave for a brand skill: wordmark, illustration, the final typeface if it changes, voice beyond the tone line.

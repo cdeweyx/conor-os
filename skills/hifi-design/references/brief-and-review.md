@@ -28,8 +28,6 @@ Not this: <the anti-reference and the look it names>
 Before building (the lead has already run it on the token plan; a designer agent reruns it on its own direction): run the collision test. Plan the palette, type, and layout for a similar brief (same job, another product); wherever it lands close to this plan or in one of the five AI-look clusters, change direction on that axis with a choice from this product's world and say why.
 World: <the place or material from the taste interview>. Signature: <the one detail, and where it appears>.
 Takes: <two or more, from the planner's plan>, differing dramatically in <the axis the planner named>, never in color alone. Same data, same tokens. Each carries one concrete aesthetic sentence and the assumption it tests; never "unique" or "clean".
-Feedback I want: <hierarchy | state coverage | chart styling>
-Feedback I don't want: new layouts, new variants, alternative structures.
 DESIGN.md: <paste>
 ```
 
@@ -53,7 +51,7 @@ Not this: <one anti-reference, the product or screen, and the look it names>
 
 Five to eight entries. Design-shaping's competitive look writes the flows entries; add only what's new for this surface.
 
-Searching: `search_screens` for the surface's job (a list of records, a dashboard, a settings form), `search_flows` for the named competitors, `search_sections` for marketing and front-door pieces. Run the two or three references the surface will lean on hardest through explain-interface, along with the product named in the taste interview and anything the user drops in along the way, and put what it measures in their Technique lines. For the dark theme, the default, add two or three from Dark Mode Design for how layers separate on near-black. The audience line matters because a sharp expert comparing options reads a card differently from a friend being shown one.
+Searching: `search_screens` for the surface's job (a list of records, a dashboard, a settings form), `search_flows` for the named competitors, `search_sections` for marketing and front-door pieces. A surface that replaces a live page reads that page first: what works is a pick, what fails goes under Not this. Run the two or three references the surface will lean on hardest through explain-interface, along with the product named in the taste interview and anything the user drops in along the way, and put what it measures in their Technique lines. For the dark theme, the default, add two or three from Dark Mode Design for how layers separate on near-black. The audience line matters: an expert comparing options reads a card differently from a friend being shown one.
 
 Mobbin: OAuth, Pro plan, 60 calls a minute; install with `claude mcp add mobbin --scope user --transport http https://api.mobbin.com/mcp`, then `/mcp`. Without it, or when its results come back mostly off-domain, screenshot public screens with Playwright in one pass (galleries by job in design-sources), annotate them the same way, and say in the report which was primary.
 
@@ -61,18 +59,19 @@ Mobbin: OAuth, Pro plan, 60 calls a minute; install with `claude mcp add mobbin 
 
 Run before any round reaches the user, on the real 2x exports, and add each new steer he gives.
 
+- Compare exports with the closest locked page at the same width. Check rails, spacing, shared geometry, and close. Name any intentional departure.
 - At least one bold swing beside the safe set, from an outside reference (Mobbin, another tool)?
 - Every element where its kind belongs: metadata with metadata, actions with their object, evidence with the claim it supports?
 - Any number or word said twice: sub-copy repeating the chart, a word the color already says, a label repeating a heading?
-- One label treatment per chart, full years on wide axes, sign color on every signed number?
 - Every icon centered on its text, checked at 8x, every right edge flush?
 - Every gap reads as intended at 1x, inside a card (object to its edge) and outside it? On the scale but accidental-looking is still a miss.
 - The interaction matches an existing pattern (modal or inline, the save dialog), with an info popover where a field's purpose isn't obvious?
 - Each surface between too loud and invisible, checked on the pixel-checked export?
 - A critic pick contradicts one of his named likes? The like stays and the fix is softened.
 - Every decision in the ask still open? Check the tracker and the last Decisions card; re-asking a settled call costs trust.
+- On the 390 export, does one block (a filter, a heading) fill a third of the first screen or set every word in full ink? That reads as noise.
 - Stacked blocks share their left and right edges, or the label names why not? Count the distinct widths in one view.
-- A part of a page also shown inside the whole page? One full-page example at 1440 light is enough.
+- Size or position carries a value (a rating, a tier)? The page names it where the step shows.
 - The hand-off names the loop's step (direction round, polish, ready review), and shows critic scores only when critics ran.
 
 ## Revision lock (prefix every revision turn)
@@ -93,9 +92,7 @@ Taste, not blocking: <note>. Leave it.
 What would change my mind about calling this done: <one line>
 ```
 
-Refuse to discuss: structure (point at converged directions), new variants, anything that can't be tagged with a goal.
-
-Comment scope during hi-fi, agreed once with the user: hierarchy, charts, copy, missing states, system violations. Colors, brand, nav, hover, motion, breakpoints, and pixel nudges wait for brand or build. Say so when the user asks whether to comment on every detail.
+Comment scope during hi-fi, agreed once with the user: hierarchy, charts, copy, missing states, system violations. Motion and pixel nudges wait for the prototype or build. Say so when the user asks whether to comment on every detail.
 
 ## Things that go wrong
 
@@ -103,7 +100,7 @@ Read with the rest of this file before the first artboard. Each one has happened
 
 - Screenshots in the brief. The agent copies the pixels and drops the system; technique notes carry.
 - Paper's house taste leaking in: mood palettes, asymmetry, a warm human touch. The brief says DESIGN.md wins.
-- Fonts substituting silently. Check the family before the first text is written, with the file as the active tab. The canvas falls back to the system face on HTML text while SVG text uses the named one, so only a node check catches it (`paper-loop.md`, font check).
+- Fonts can silently substitute. Check availability before writing. Compare computed type on finished labels, metadata, and captions against locked nodes (`paper-loop.md`, font check).
 - Icons as text glyphs. SVG or nothing.
 - Rewriting a whole artboard for a small change. Update the node.
 - Editing inside an SVG. SVG text isn't a Text node: `set_text_content` refuses it and `write_html replace` on one element never renders. Rewrite the whole SVG on the master and clone it into each instance (`paper-loop.md`).

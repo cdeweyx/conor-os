@@ -39,7 +39,7 @@ This is a conversation, not a questionnaire. Inside a product-shaping run, its n
 5. **What's the business impact?** Activation, retention, expansion, revenue, and the mechanism. Don't accept "it's important." For a personal tool it's the payoff (time saved, money made) and whether it seeds something bigger.
 6. **What does this unlock beyond the feature?** Positioning, new segments, future work.
 
-Appetite isn't a framing question; push for the smallest shape anyway.
+Don't ask for an appetite; push for the smallest shape anyway.
 
 Then present a framing check-in: one line per question, under 20 words each, and ask if it looks right before drafting. Give a confidence number ("I'd put this at roughly 70%, the signal is consistent but thin") so the user knows how much evidence the doc rests on.
 

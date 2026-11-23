@@ -5,7 +5,8 @@
 //   node check.mjs mark <mark.svg> [--out strip.png]
 // tokens: tells lint on color and font tokens; WCAG contrast (4.5:1 text pairs, 3:1 --ui pairs) with APCA Lc beside it.
 // page:   every named face loads (document.fonts.check), font family count, distinct text colors, 1440 screenshot.
-// mark:   vector-only checks, then a strip at 16/32/64/512 on light and dark plus a one-color render.
+// mark:   vector-only checks, a strip at 16/32/64/512 on light and dark plus a one-color render, then the
+//         measured 16px rows: median stroke 1.5px or more, no counter that closes.
 // Prints PASS / WARN / FAIL per check; exits 1 on any FAIL.
 
 import fs from 'node:fs';
@@ -123,6 +124,78 @@ if (mode === 'tokens') {
     const out = opt('--out') || 'mark-strip.png';
     await page.screenshot({ path: out, fullPage: true });
     check(true, 'strip rendered', `${out}: read the 16 and 32 cells first; a blob there is a reject`);
+
+    // Measured 16px rows (adapted from design.how's make-logo check_logo.py, MIT): render the one-color mark at
+    // 512, take the median stroke (twice the distance transform along its ridge) scaled to 16, and count the
+    // enclosed holes at 512 and at 16. A hole that closes at 16 is a counter the favicon loses.
+    const m = await page.evaluate(async (src) => {
+      const s = src.replace(/<svg\b[^>]*>/, (t) => t.replace(/\s(width|height)="[^"]*"/g, '').replace('<svg', '<svg width="512" height="512"'));
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+      await img.decode();
+      const ink = (n) => {
+        const c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(img, 0, 0, n, n);
+        const d = x.getImageData(0, 0, n, n).data, a = new Uint8Array(n * n);
+        for (let i = 0; i < n * n; i++) a[i] = d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] < 384 ? 1 : 0;
+        return a;
+      };
+      const holes = (a, n, min) => {
+        const seen = new Uint8Array(n * n); let count = 0;
+        for (let i = 0; i < n * n; i++) {
+          if (a[i] || seen[i]) continue;
+          let edge = false, area = 0; const st = [i]; seen[i] = 1;
+          while (st.length) {
+            const p = st.pop(), x = p % n, y = (p / n) | 0; area++;
+            if (!x || !y || x === n - 1 || y === n - 1) edge = true;
+            for (const q of [x > 0 ? p - 1 : -1, x < n - 1 ? p + 1 : -1, y > 0 ? p - n : -1, y < n - 1 ? p + n : -1])
+              if (q >= 0 && !a[q] && !seen[q]) { seen[q] = 1; st.push(q); }
+          }
+          if (!edge && area >= min) count++;
+        }
+        return count;
+      };
+      const N = 512, a = ink(N), P = N + 2, BIG = 1e7, f = new Float64Array(P * P);
+      let x0 = N, x1 = -1, y0 = N, y1 = -1, total = 0;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (a[y * N + x]) {
+        total++; f[(y + 1) * P + x + 1] = BIG;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (!total) return null;
+      // Felzenszwalb squared distance transform, columns then rows.
+      const d1 = (g) => {
+        const L = g.length, out = new Float64Array(L), v = new Int32Array(L), z = new Float64Array(L + 1);
+        let k = 0; z[0] = -Infinity; z[1] = Infinity;
+        const cut = (q, p) => (g[q] + q * q - (g[p] + p * p)) / (2 * q - 2 * p);
+        for (let q = 1; q < L; q++) {
+          let s = cut(q, v[k]);
+          while (s <= z[k]) s = cut(q, v[--k]);
+          v[++k] = q; z[k] = s; z[k + 1] = Infinity;
+        }
+        k = 0;
+        for (let q = 0; q < L; q++) { while (z[k + 1] < q) k++; out[q] = (q - v[k]) ** 2 + g[v[k]]; }
+        return out;
+      };
+      for (let x = 0; x < P; x++) { const col = d1(Float64Array.from({ length: P }, (_, y) => f[y * P + x])); for (let y = 0; y < P; y++) f[y * P + x] = col[y]; }
+      for (let y = 0; y < P; y++) f.set(d1(f.subarray(y * P, y * P + P)), y * P);
+      const ridge = [];
+      for (let y = 1; y <= N; y++) for (let x = 1; x <= N; x++) {
+        const v = f[y * P + x]; if (v < 1) continue;
+        let top = true;
+        for (let dy = -1; dy <= 1 && top; dy++) for (let dx = -1; dx <= 1; dx++) if (f[(y + dy) * P + x + dx] > v) { top = false; break; }
+        if (top) ridge.push(2 * Math.sqrt(v));
+      }
+      ridge.sort((p, q) => p - q);
+      const at = (t) => ridge[Math.floor(t * (ridge.length - 1))] * 16 / N;
+      return { aspect: (x1 - x0 + 1) / (y1 - y0 + 1), stroke: at(0.5), thin: at(0.1), h512: holes(a, N, N * N * 0.0002), h16: holes(ink(16), 16, 1) };
+    }, mono);
+    if (!m) check(false, 'mark has ink', 'nothing rendered; check the SVG and its viewBox');
+    else if (m.aspect > 2.2) check(false, '16px rows not measured', `aspect ${m.aspect.toFixed(1)} reads as a lockup or wordmark; run the symbol on its own, and judge a wordmark-only mark's 16px cell by eye`, true);
+    else {
+      check(m.stroke >= 1.5, 'stroke at 16px', `median ${m.stroke.toFixed(2)}px, floor 1.5${m.stroke < 1.5 ? '; simplify to fewer, thicker parts' : ''}`);
+      check(m.thin >= 1, 'thinnest parts at 16px', `10th percentile ${m.thin.toFixed(2)}px${m.thin < 1 ? '; read the 16px cell: a part that dropped out fails the size row' : ''}`, true);
+      check(m.h16 >= m.h512, 'counters open at 16px', `${m.h512} at 512, ${m.h16} at 16${m.h16 < m.h512 ? '; a counter closed or its stroke dropped out: open it or cut it' : ''}`);
+    }
   }
   await browser.close();
 }

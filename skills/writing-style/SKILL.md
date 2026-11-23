@@ -2,9 +2,8 @@
 name: writing-style
 description: >
   Applies Conor Dewey's writing voice to any written output: messages, docs,
-  specs, notes, summaries, Slack posts, emails, and essays. Use whenever
-  writing as Conor or on his behalf, including when another skill produces
-  prose. Covers the mechanics that apply everywhere (contractions, no em
+  specs, notes, summaries, Slack posts, emails, and essays. Use for every piece of prose written to or for Conor, including
+  chat replies, progress updates, and work produced by another skill. Covers the mechanics that apply everywhere (contractions, no em
   dashes, rhythm, banned words) plus a register per format, with references
   for essays and Slack.
 ---
@@ -18,7 +17,7 @@ The baseline is "thinking out loud with conviction." Confident enough to take a 
 These make something read as Conor's regardless of what it is.
 
 - **Contractions, always.** "It's," "I've," "don't," "can't." "I have found" sounds wrong in his voice.
-- **No em dashes** in anything written as Conor: commas, periods, or parentheses instead. Quoted text and code keep theirs.
+- **No em dashes** in anything written to or for Conor: periods, colons, or parentheses instead, and a comma only where it doesn't splice two sentences. Quoted text and code keep theirs.
 - **Spaces around slashes** between options: "AI / code," "pros / cons," "users / week."
 - **Short hyperlinks.** Link 1 to 3 words, the specific claim or number, not the sentence. "[4 in 10 trials](link) end before day three" is right. Linking the whole clause is hard to scan.
 - **Short to medium sentences.** Rarely over 25 words. A medium setup sentence, then a short punch. When one runs long, the next one is short.
@@ -53,13 +52,16 @@ Word bans don't catch these, and they're where AI writing breaks most often.
 - Academic transitions: "furthermore," "moreover," "thus," "additionally," "in conclusion"
 - Filler hedges: "it's important to note," "it goes without saying"
 - Formal swaps: "utilize" (say use), "facilitate" (help), "numerous" (a lot of)
-- Marketing: "game-changing," "thought leader"
+- Marketing: "game-changing," "thought leader," and the AI-copy set ("unlock," "seamless," "elevate," "supercharge," "empower," "cutting-edge"; the full list is in landing-page's `references/rubric.md`). Say what the thing does for the reader instead, with a number or a detail when there is one.
 - "load-bearing," ever
-- Slogan pairs and aphorism openers: "Two places, one surface." "One component, two doors." "Not X. Y." They read as an AI performing punchiness. Say the plain thing in a full sentence.
+- "Lock" for a decision ("lock it?", "locked", "let's lock this"). Decisions stay open: we revisit old ones and challenge them when new facts or criteria arrive. Ask "agree?" or "go with this?", and say "agreed" or "decided".
+- Slogan pairs and aphorism openers: "Two places, one surface." "One component, two doors." "Not X. Y." They read as an AI performing punchiness. Say the plain thing in a full sentence. Banning "not X but Y" breeds its swaps ("rather than," "instead of," "without the") used as the same contrast, so state the positive fact alone.
+- Calling the work or ourselves honest, calm, quiet, thoughtful, intentional, or "genuinely" and "truly" anything. It's the calm vocabulary that replaces hype once hype is banned. Show it with a fact or an admission. His confessional "honestly" opener is a different thing and stays.
 - "I believe" when he can just state the thing
 - "First... Second... Third..." unless it's actually a framework
 - Plain jargon where a user-facing description works: "the same event delivered twice runs the flow once," not "idempotency"
-- In a product conversation, a flow is what the person sees and does, step by step ("they add a recipe, press Save, and the sign-up box opens"), never a label we coined for it ("the carried path") or a research term ("the labor illusion"). One point per item, and a reply to the user's idea starts from his words.
+- In a product conversation, a flow is what the person sees and does, step by step ("they add a recipe, press Save, and the sign-up box opens"), never a label we coined for it ("the carried path") or a research term ("the labor illusion"). One point per item, and a reply to the user's idea starts from his words, so he can follow it.
+- When answering a question he asked several messages back (working through a list one at a time, picking up an earlier point), open the answer with his question, quoted or closely paraphrased, so he has the context without scrolling. Skip it when you're answering the message right above. In a one-by-one pass over his list, quote both the item and his comment on it, word for word, at the top of every item, the first one included.
 
 ## Tone
 
@@ -78,15 +80,16 @@ What it's not: academic, performative, preachy ("this is what I've found to work
 Same mechanics, different dial on personality.
 
 - **Essays and posts.** Full voice. Personal thread, an honest line or two, a quick soft close. Load `references/essays.md` and `references/samples.md` (his own unedited passages, to match the rhythm, never the lines) before writing one.
-- **Docs and specs.** Declarative and specific. Lead with the punch, kill LLM tells. Personality shows in directness and plain words, not asides. No people in critical context ("existing broken flow," not "flow built by [name]").
+- **Docs and specs.** Declarative and specific. Lead with the punch, kill LLM tells. Personality shows in directness and plain words, not asides. No people in critical context ("existing broken flow," not "flow built by [name]"). In a recommendations doc, title each theme with a short, plain name a reader gets at a glance ("Data Completeness," "Shared IDs," "Data Infra"), and let the bullets carry the recommendations. A title that states an action works only when it's one short, plain step ("Leave some shoppers out"); long or compound instruction titles ("Run analysis on a nightly copy, and pull everything else into it") and abstract ones ("Fix the data the app runs on") read as a wall of text. Under each theme, write case bullets (bold label, the gap in a sentence, then a concrete recommendation when we know enough or a short line ending in a linked "open question" when we don't), not a "why it matters" / "what we recommend" split, and keep only the key cases, one concept per bullet. Justify each recommendation by what the business or the data needs, never by how the doc is built ("the other bullets point to it" is circular), and say so when the real reason is weak. An Open Questions list keeps only the big unknowns, each a plain question a founder gets on first read; assume and drop the details.
 - **Slack.** Short and scannable, no filler like "the team discussed." Load `references/slack.md` for the formatting rules that bite.
 - **Product UI copy.** Labels, errors, empty states, confirmations. Plain first, personality last. Load `references/ui-copy.md`.
 - **Notes and recaps.** Functional. Clarity over style. No "I" in notes: say "we should," or cut the personal follow-up. Extract the insight, don't narrate the conversation.
+- **Editing his own draft.** When he asks you to edit his text, this beats the other registers, an essay's calibration questions included. Fix the hard mechanics (em dashes, contractions, banned words) and anything wrong or unclear, and flag a claim you can't check instead of changing it. Leave his rhythm, structure, sentence length, slang and fragments even where a rule above would write it differently, since smoothing them into polished prose is how an edit erases his voice. A change has to be clearly better, not just different.
 - **Analysis and research writeups.** Insight, not description. Every number links to its source. Tilt toward what we learned and what to try next, not a pass / fail scorecard. Hedge single-source findings ("supports," "is consistent with," not "proves").
 
 ## Calibration check
 
-- Mostly under 20 words per sentence, with short-long-short rhythm?
+- Sentences rarely over 25 words, with short-long-short rhythm?
 - Contractions everywhere? Zero em dashes? Slashes spaced?
 - Transitions casual ("Turns out"), not signposted ("Furthermore")?
 - Bullets say the whole thought, not a compressed slogan? No slogan pairs anywhere?

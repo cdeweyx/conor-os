@@ -25,7 +25,7 @@ From 120 AI-built sites, script-counted (buildtolaunch, 2026): Lucide as the onl
 - **Type** [grep]: Inter, Geist, Space Grotesk, Roboto, DM Sans, or no choice; Fraunces, Playfair, Instrument Serif as display; an all-caps geometric sans wordmark with wide tracking; a serif headline with one italic accent word.
 - **Color** [grep the named hexes and `gradient`; shot for the rest]: indigo to purple or purple to pink gradients; blue-green gradients; cream with terracotta; near-black with one acid green or vermilion; soft pastels with a rounded sans; the framework's default accent.
 - **Icons** [grep the import names]: sparkles, lightning, brain, wand; one thin line set as the only illustration [shot].
-- **System:** a beautiful board over an unchanged product [shot]; the brand only in the logo corner [shot]; the chart palette untouched [grep]; tiny tracked uppercase labels everywhere [grep]; a pulsing status dot [run]; the hero's device stamped on every card to lift a critic score [shot] ("way, way worse").
+- **System:** a beautiful board over an unchanged product [shot]; the brand only in the logo corner [shot]; the chart palette untouched [grep]; tiny tracked uppercase labels everywhere [grep]; a pulsing status dot [run]; the hero's device stamped on every card to lift a critic score [shot].
 - **Imagery** [shot]: stock 3D blobs, isometric scenes, AI people, "handmade" organic shapes with no hand.
 - **The escape clichés** [shot]: where models land after leaving purple. Cream and serif, italic serif display, acid on black, broadsheet hairlines everywhere, numbered section labels. These are now as generic as purple.
 

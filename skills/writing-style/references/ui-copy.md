@@ -24,10 +24,10 @@ The strings a newcomer meets first (the front door, the primary action, a pendin
 - **Buttons start with a verb:** "Send", "Save draft", "Delete project". Icon-only buttons get the same treatment in their accessible name: "Delete project", never "Trash icon".
 - **Links say where they go:** "Read the billing docs", never "Click here". Two "Learn more" links on a page each need a suffix.
 - **Toggles describe the ON state:** "Send read receipts", never "Don't send read receipts".
-- **Errors say how to fix it, beside what broke:** "Enter a date as DD/MM/YYYY", not "Invalid date". No blame, no "oops", no exclamation marks. If the same error keeps firing, change the interaction.
+- **Errors say how to fix it, beside what broke:** "Enter a date as MM/DD/YYYY", not "Invalid date". No blame, no "oops", no exclamation marks. If the same error keeps firing, change the interaction.
 - **Undo beats confirmation** when the action is reversible and frequent: act at once, then "Project archived. Undo".
 - **Confirm first** when it can't be undone, affects other people, or destroys many things. The title names the action and object ("Delete 'Q3 report'?"), the body says what's lost with counts, and the buttons are verb plus object, never Yes and No.
-- **Empty states point forward:** say what goes here and offer one next action. A filtered empty state names the query and offers a way out. Don't park information there, since it disappears once content exists.
+- **Empty states point forward:** say what goes here and offer one next action. A filtered empty state is generic and can be light ("No bookmarks match. Isn't it peaceful?"), with a way out; it doesn't echo the query. Don't park information there, since it disappears once content exists.
 - **Placeholders show an example** in the accepted format, never an instruction.
 - **Status strings run parallel:** "Saving changes…" resolves to "Changes saved". A partial result gives both counts: "9 of 12 files uploaded. Retry 3 failed files".
 - **The category's slogans are jargon:** a word the niche's marketing leans on reads as a buzzword in the product, even when a voice round liked it. Say what the tool does in the reader's own words.
