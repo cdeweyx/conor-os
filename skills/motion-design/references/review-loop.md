@@ -21,7 +21,7 @@ npx playwright screenshot --viewport-size=1440,900 file://$PWD/mockups/motion/ho
 ffmpeg -i /tmp/home.webm -vf "fps=10,scale=480:-1,tile=8x3" /tmp/home-sheet.png
 ```
 
-Capture stills from `render(t)` (`?t=ms`) rather than a recording where you can: exact, repeatable, and no dropped frames. Each still gets a fresh browser session: state the motion keeps ("played once this session" in sessionStorage) otherwise poisons every capture after the first, and in one run two critics judged a draw that the frames never showed. Before any critic sees a sheet, look at it and confirm the motion is visible across the frames. `scripts/contact_sheet.sh` wraps the ffmpeg step; with no ffmpeg, tile stills with Pillow. Sample dense through each transition (several frames inside every handoff) and sparse through the holds, and keep the first and last frames (a clip's title and end cards): an even strip hides a broken handoff between two frames (from LangChain design-agent). One look at the sheet covers the timeline; the clip goes to the user. To freeze a specific instant without recording, set a negative `animation-delay` on the elements and screenshot. If the Playwright clip drops frames, render with HyperFrames (`npx hyperframes render`, Apache-2.0, seeks every frame) rather than re-recording; it needs a seekable timeline, so it's a fallback, not the pipeline.
+Capture stills from `render(t)` (`?t=ms`) rather than a recording where you can: exact, repeatable, and no dropped frames. Each still gets a fresh browser session: state the motion keeps ("played once this session" in sessionStorage) otherwise poisons every capture after the first, and in one run two critics judged a draw that the frames never showed. Before any critic sees a sheet, look at it and confirm the motion is visible across the frames. The capture writes an `index.txt` of absolute paths into every stills folder, and every critic prompt points at it: the `critic` role has Read only and can't list a folder, and a critic left to guess filenames marks half its checklist unverified. `scripts/contact_sheet.sh` wraps the ffmpeg step; with no ffmpeg, tile stills with Pillow. Sample dense through each transition (several frames inside every handoff) and sparse through the holds, and keep the first and last frames (a clip's title and end cards): an even strip hides a broken handoff between two frames (from LangChain design-agent). One look at the sheet covers the timeline; the clip goes to the user. To freeze a specific instant without recording, set a negative `animation-delay` on the elements and screenshot. If the Playwright clip drops frames, render with HyperFrames (`npx hyperframes render`, Apache-2.0, seeks every frame) rather than re-recording; it needs a seekable timeline, so it's a fallback, not the pipeline.
 
 A check that couldn't run and has no fallback above (no Playwright, a page that wouldn't load, a crashed Lighthouse run) is a failure to report, never a pass. (from LangChain design-agent)
 
@@ -39,11 +39,13 @@ Inputs per round: the contact sheet (10fps, tiled), four to six stills at named 
 
 1. **review-animations** on the code and the spec table: rulebook compliance and craft. It defaults to flagging, so a pass means something.
 2. **Taste critic**: the contact sheet and stills, scored against `scorecard.md`. Prefer removing over adding; any addition counts as a cost.
-3. **First-time viewer**: the stills and contact sheet with one line of product context and nothing else. Asked: what just happened, what did it tell you, where did your eye go in each still, what felt slow, what felt fake. It never sees the scorecard.
+3. **First-time viewer**: the stills and contact sheet with one line of product context and the standing calls, nothing else. Asked: what just happened, what did it tell you, where did your eye go in each still, what felt slow, what felt fake. It never sees the scorecard.
 
 Each returns a 0 to 10 score in its lane, a 0 to 10 score for fit to the brief and the three findings that would move it most, each marked structural (a phase reordered, added, or cut; a duration changed by a third or more) or local. No praise, no rewrite. The round's score is the median.
 
-Rounds: two to three. Stop at a 9, or when a round gains under a point; a fourth round is taste drift. Expect round two to re-flag the user's calls from the approved key frames; that's the stop signal, not a reason to reopen them, and it ends the loop even when the score would allow a third round.
+Rounds: two to three. Stop at a 9, or when a round gains under a point; a fourth round is taste drift. Expect round two to re-flag the user's calls from the approved key frames; that's the stop signal, not a reason to reopen them, and it ends the loop even when the score would allow a third round. One exception runs the third round anyway: a round whose fixes were structural earns one more to verify them, and that wins over both stops above (inferred).
+
+The first-time viewer's confusion is real even against a settled call, so it may raise the same call every round with the list in front of it (a number it can't read, a rest it would change). The second time, the lead stops scoring it as a finding: it builds the ask as an option (`?opt=`) or names it as a gap for the user at the review, and that piece's median comes from the other two lanes, so one settled call can't hold the score flat round after round. Nor is it the stop signal above, which reads the other two lanes (inferred).
 
 Between rounds:
 - After applying fixes, run a quick scripted check of every behavior you touched (Playwright: keyboard open and close, a run interrupted mid-replay, a loop after focus) before the next round. Fixes break things.
@@ -54,9 +56,13 @@ Between rounds:
 
 Log every round to `mockups/motion/critique-<motion>.md`: the three scores, the median, findings applied, structural changes with before and after clips, and findings that lost to a user call with the call they lost to.
 
-**Ranking pass for directions.** For a signature moment's rough directions, run the same three critics once on each direction's frames. They rank rather than score, with one line on why and the one change that would most improve each. The user picks from the clips and the ranking.
+**Ranking pass for directions.** For rough directions (a signature moment's, or any round of competing motions), run the same three critics once on each direction's frames, blind to the plan's pick. They rank rather than score, with one line on why and the one change that would most improve each. Before the user sees them, the lead applies what the lanes agree on and the local craft fixes, draws a split (two critics pulling opposite ways) both ways for the user, and defers a fix every piece shares (a harness bug) to the polish. The user picks from the clips, the ranking and the lead's lean on each.
+
+A round the user wants to be the last gets the most framing: the planner at max effort with the whole arc (every earlier round, its picks and what lost, Model: planner role), rough clips, the lead's steer, the blind ranking, then that fix pass. Conor once took every lean in one reply ("agree with your takes").
 
 ## 5. The user tests it
+
+A finished piece or set goes to the user with every view it lives in already shot: light and dark, 1440, 768 and 390, every surface it appears on, and hover, focus, touch and reduced motion. The lead's plan for the critic loop lists those views up front, so the last round's capture covers them all and the user never has to ask for one.
 
 Post the clip, the prototype link, the last round's median, and anything structural the critics changed (before and after). The user tests in the browser; their calls win over any critic. Iterate on their notes through the spec, re-record, and re-run one critic round only if the change was structural.
 

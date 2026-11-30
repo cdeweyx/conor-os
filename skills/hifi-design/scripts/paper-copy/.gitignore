@@ -1,0 +1,6 @@
+# Run state the copy scripts write beside themselves. Point STATE and PXDIR at the project's .context instead.
+state*.json
+px*/
+html/
+copy.log
+__pycache__/

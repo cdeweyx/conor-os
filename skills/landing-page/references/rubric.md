@@ -43,14 +43,14 @@ The template look, from taste-skill's measured gap between strong and weak sites
 - A row of icon-plus-sentence feature cards (1% vs 28%).
 - A saturated gradient blob or glow behind centered text (gradients overall 22% vs 52%).
 - Generated art as the hero: classical statues, oil-painting fragments, torn-paper clouds or a fuzzy 3D creature composited behind product cards. This year's gradient blob; generated-page sets lean on it.
-- A pill badge above the headline; one word of the headline accented in italic, bold, color, or a gradient.
+- A pill badge above the headline; one word of the headline accented in italic, bold, color, a gradient, or a hand-drawn marker underline.
 - Every section a centered title, centered subhead, and a card grid at the same width.
 - A stock fade-up on every section (a tuned reveal per `motion.md` is fine); word-by-word reveals outside the signature moment; the blocklisted effects in `motion.md`.
 - Logo wall in brand colors, or padded with a marquee to hide that there are four.
 - Initials-only avatars, or a quote with no company.
 
 What agents add unasked, from YC's Design Review of AI startup sites. As with the clusters, a look the user pins wins over any tell here: keep it, tell them once that blind critics will still count it toward the cap, and give its `check.mjs` WARN that reason.
-- A control that looks live and isn't: an input that takes focus but no typing, a button that does nothing. It pulls attention off the real action.
+- A control that looks live and isn't: an input that takes focus but no typing, a button that does nothing, a pulsing "live" or "all systems operational" dot with no live data behind it. It pulls attention off the real action.
 - Auto-advancing tabs or a carousel whose timer starts before it's in view (`motion.md`).
 - A "scroll" cue, or any nudge to do what the visitor would do anyway.
 - Random words bolded in body copy.

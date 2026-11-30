@@ -26,6 +26,8 @@ The numbers practitioners converge on (Emil Kowalski, Rauno Freiberg, Vercel's g
 13. An illustrated loop (an icon, a sticker, a mascot) is the action, then a still hold about as long; the hold is the feel, so never fill it with idle wobble. Tickers and ambient fields stay continuous. A layered illustration pops in and out with scale, not opacity, since alpha shows the layers through each other. (from kelvinkn17 fun-isometric)
 14. Screen readers get the landing, not the motion. Hide the moving digits with `aria-hidden` and keep the value, with its label, in visually hidden text from first paint. Make that text a polite live region only where the value changes after load, so a roll on entry stays silent and a change announces once, where it lands; announcing every frame or tick is noise. A countdown announces what's on offer and for how long when it starts, then once when it ends. (from Subframe's motion library)
 
+15. A hover loop's leave is short or a swap. Run forward to rest only when 400ms or less of the scene remains, linear for a stepped scene (a drum, a typed line); rewind only while the scene is still before its cause (the key, the typed command), at no more than 2x; otherwise swap to the held rest copy at once. A brush that leaves before the first change swaps too. Every track fills backwards (`fill: backwards` or `both`), so a frame before the clock starts never shows base styles. Squeezing a long act into 200ms reads as flicker, and a fade between two states ghosts both.
+
 ## The ten-line reveal prompt
 
 Fill this in per surface and hand it to the agent that writes the code:

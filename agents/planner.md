@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Drafts a tech plan or architecture doc, or a design round's plan. Use at the tech planning step of zero-to-one, whenever a plan has to compare more than one approach and settle on one with a data model, stack, and build order, or at a design round (hifi-design's direction rounds only, never polish or feedback inside a picked direction), where it turns the lead's packet and inspiration it finds into the round's direction for designers.
+description: Drafts a tech plan or architecture doc, or a design round's plan. Use at the tech planning step of zero-to-one, whenever a plan has to compare more than one approach and settle on one with a data model, stack, and build order, or at a design round (hifi-design's direction rounds only, never polish or feedback inside a picked direction unless the user hands it a joint polish's first rev), where it turns the lead's packet and inspiration it finds into the round's direction for designers.
 model: claude-fable-5-2
 effort: high
 ---

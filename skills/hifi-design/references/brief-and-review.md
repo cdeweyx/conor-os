@@ -64,15 +64,17 @@ Run before any round reaches the user, on the real 2x exports, and add each new 
 - Every element where its kind belongs: metadata with metadata, actions with their object, evidence with the claim it supports?
 - Any number or word said twice: sub-copy repeating the chart, a word the color already says, a label repeating a heading?
 - Every icon centered on its text, checked at 8x, every right edge flush?
-- Every gap reads as intended at 1x, inside a card (object to its edge) and outside it? On the scale but accidental-looking is still a miss.
+- Every state board (hover, focus, pressed) draws the component's spec for that state from DESIGN.md or Final, never the brief's paraphrase?
+- A board that shows two versions of one thing captions each version on the board itself? The row's label gets read after the board, if at all.
+- Every gap reads as intended at 1x, inside a card (object to its edge) and outside it?
 - The interaction matches an existing pattern (modal or inline, the save dialog), with an info popover where a field's purpose isn't obvious?
 - Each surface between too loud and invisible, checked on the pixel-checked export?
 - A critic pick contradicts one of his named likes? The like stays and the fix is softened.
-- Every decision in the ask still open? Check the tracker and the last Decisions card; re-asking a settled call costs trust.
+- Every decision in the ask still open? Check the tracker; re-asking a settled call costs trust.
 - On the 390 export, does one block (a filter, a heading) fill a third of the first screen or set every word in full ink? That reads as noise.
 - Stacked blocks share their left and right edges, or the label names why not? Count the distinct widths in one view.
-- Size or position carries a value (a rating, a tier)? The page names it where the step shows.
-- The hand-off names the loop's step (direction round, polish, ready review), and shows critic scores only when critics ran.
+- A phone link lays out at its true width (no desktop scrollbar), and the prototype draws DESIGN.md's static rules there (a long name beside its chip)?
+- The hand-off names the loop's step (direction round, polish, ready review) and the steps that ran (`rounds.md`, The review page), with critic scores only when critics ran.
 
 ## Revision lock (prefix every revision turn)
 
@@ -105,6 +107,5 @@ Read with the rest of this file before the first artboard. Each one has happened
 - Rewriting a whole artboard for a small change. Update the node.
 - Editing inside an SVG. SVG text isn't a Text node: `set_text_content` refuses it and `write_html replace` on one element never renders. Rewrite the whole SVG on the master and clone it into each instance (`paper-loop.md`).
 - Trusting undo. Nothing documents undo after an agent write; the duplicate you didn't touch is the history.
-- A carry that stops at the base. When a decision changes a number or a word, sweep for the old one: `find_nodes` on the Final page (plus `get_jsx` on chart masters, since SVG text is invisible to search), grep the repo, and grep the fetched product doc. A renamed heading once reached five states and missed two, and dead words outlived their decisions in DESIGN.md.
-- Fake data drawn per surface. Generators that each invented rows contradicted each other across surfaces (a client with six open invoices here, one there). Keep one fixture file every generator and artboard reads, check numbers across surfaces at each Final row, and pull real rows through the product's API before inventing one.
-- Critics that add. An uncapped critic proposes one more element every round; the removal preference and the round cap are what keep the surface from growing back.
+- A carry that stops at the base. When a decision changes a number or a word, sweep for the old one: `find_nodes` on the Final page (plus `get_jsx` on chart masters, since SVG text is invisible to search), grep the repo, and grep the fetched product doc.
+- Fake data drawn per surface. Generators that each invented rows contradicted each other across surfaces. Keep one fixture file every generator and artboard reads, check numbers across surfaces at each Final row, and pull real rows through the product's API before inventing one.

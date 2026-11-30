@@ -35,6 +35,8 @@ Four to seven lanes. Each one is a question the next step can't proceed without,
 
 Present the lanes with one line each on what it answers and why the next step needs it, plus two to four acceptance criteria per lane: what a report you'd trust has to contain. Write them as a skeptical fact-checker who gets one shot at a researcher they've never worked with ("the free-tier limit, quoted from the provider's own pricing page, dated"), and write them before any report exists, so the output can't anchor them. Ask before running anything. The user cuts, adds, or reorders.
 
+A fan-out that generates ideas for the user to pick from (opportunities, features, recommendations) also needs its gate tested before it runs, since a gate that sorts wrong wastes every idea behind it. Settle what counts as one item with the user, from examples they've called yes and no; with none yet, draft six to eight in total, on both sides of the line, and have them call each before you show a lean (a stated exception to the decisions table's lean). Run every gate, sort, ranking question and critic rubric on those examples with the calls hidden. One that gets any example wrong (for a ranking, a no above a yes) is fixed and rerun before its output reaches the user, and an example they give mid-run is tested the same way. If no wording sorts them all, the unit is wrong, so take that back to the user.
+
 ## Run the lanes
 
 One `researcher` agent per lane, in parallel (Model: researcher role). Each lane gets the idea, the constraints, its question, its acceptance criteria, and the shape of the report it should return. Before a report goes into the synthesis, a fresh `critic` grades it against its lane's criteria and the report contract below, nothing else: each criterion met or not, with the line that shows it (Model: critic role). A missed criterion goes back to the lane once, by resuming it; still missing, the synthesis marks that claim unverified. If agents aren't available, run the lanes sequentially in the main conversation and say so.
@@ -72,6 +74,7 @@ Where the project keeps docs: the synthesis and the full lane reports in the rep
 ## Checklist
 
 - Lanes were confirmed before running, each with acceptance criteria written before any report existed.
+- On an idea fan-out, every gate, sort and rubric got the user's yes and no examples right.
 - Every report was graded against its criteria before the synthesis used it.
 - Every claim the next step will build on is verified or flagged as not.
 - The synthesis opens with the answer, not the method.

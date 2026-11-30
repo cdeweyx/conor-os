@@ -69,7 +69,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 
 - Style anchor: one fixed paragraph reused verbatim (FIXED: ground hex, accent hex, linework, one light source; FLUID: the subject). Models can't invent and remember at once.
 - Palette lock: FLUX.2 binds hex codes and takes a JSON palette field; Ideogram 4 has a first-class palette parameter; Recraft palettes enforce. Everything else: generate near-monochrome and recolor.
-- Recolor: `magick in.png -colorspace gray +level-colors "#1C1B18","#FBFAF7" out.png` for a duotone onto paper; `magick in.png -remap palette.png out.png` for a hard snap.
+- Recolor: `scripts/print-picture.py duotone` (it needs no ImageMagick; with ImageMagick, `magick in.png -colorspace gray +level-colors "#1C1B18","#FBFAF7" out.png` for a duotone onto paper; `magick in.png -remap palette.png out.png` for a hard snap).
 - Negative constraints: state the positive invariant ("flat matte surfaces") rather than naming what you don't want; naming it puts it in the image.
 - References: index them and say what each does ("style of image 1, object from image 2"); three to five refs, weighted.
 - Upscaling: Topaz or Real-ESRGAN at 2x and stop. Magnific adds pores and texture, which is the slop.

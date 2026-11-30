@@ -26,7 +26,7 @@ The finish is about a dozen one-line details the tier sets and templates skip, a
 
 - A full-width fixed or sticky bar, 56 to 76px, not a floating pill (none of the tier floats one). Sticky is a choice; Stripe's isn't.
 - A real scrolled state: transparent to solid plus a hairline (Vercel adds `0 1px 0 rgba(255,255,255,.14)` after scrolling), or a permanent blur with a hairline (Linear, `blur(20px)` and 8% white). Detect it with a sentinel or `top: -1px` sticky and an IntersectionObserver.
-- One primary CTA at the right end beside a quieter log in.
+- One primary CTA at the right end beside a quieter log in. Where the hero carries the same action, a sticky nav's copy steps down to a quiet tone while a filled button for that action is in view (the hero's, the close's) and fills when none is, so one filled button shows at a time (resurf.so).
 - Mega menus open on hover in 120 to 170ms from a `button[aria-expanded]` and close when the pointer leaves.
 - Mobile menu: `role="dialog"`, body scroll locked, focus moved in, Escape closes, trigger `aria-expanded` and at least 42px square.
 - A skip link as the first Tab stop, visible on focus.

@@ -10,7 +10,7 @@ Contents: After each revision · Table lens · Cross-surface pass · Done checkl
 - Sign colors: every signed number wears its sign color and a sign, shape, or word (`constraints.md`, Data surfaces).
 - Numbers: every numeric column has tabular-nums and right alignment; units attached with a non-breaking space; one format per quantity across the screen ($48,210 never beside $124,860.40).
 - Spacing: every padding, gap, and fixed size is a step on DESIGN.md's scale; a one-off value (13px, 7px) is a decision nobody made. Neighboring gaps either match or differ by at least 1.5x, since 16 beside 20 reads as a slip, not a rhythm.
-- A fold of a shipped surface: every type and spacing value matches the shipped component's CSS (grep it), and every component newer than Final (a nav's picture) is drawn as shipped. The canvas's guess at a lede ran two rounds at 16/24 against the app's 16/22.
+- A fold of a shipped surface: every type and spacing value matches the shipped component's CSS (grep it), and every component newer than Final (a nav's picture) is drawn as shipped.
 - Alignment: draw the guides on the 2x export, don't eyeball it. At each level of a list, every row starts its icon on one x and its text on another; panes side by side share one header line; controls in one row share one height. At page level, the left and right gutters match, and left-aligned content starts on the nav logo's x. A guide missed by even a few px is a finding, and nudging onto it isn't a structural move (SKILL, Fix).
 - Grid: write the sum before placing cards (3 × 372 + 2 × 16 = 1148, the content width); pick the column count from the number of items, and let a lone card span rather than orphan it.
 - Type: count distinct font sizes; more than six, or any weight outside the named set, fails.
@@ -19,11 +19,12 @@ Contents: After each revision · Table lens · Cross-surface pass · Done checkl
 - Squint at 50% zoom: the lead sentence and the key number read first; nav is a step dimmer.
 - States: empty, thin, loading, error, stale each render; the skeleton matches the final layout.
 - Grays: sample three; each has 3 to 8% saturation in the same hue family. Pure grays read unfinished.
-- Shadows: only on overlays, two layers plus a semi-transparent border.
+- Shadows: only on overlays and a hovered card, two layers plus a semi-transparent border.
 - Modals: every modal dialog (and destructive confirm) gets a scrim, ink at about 24% on a light theme, no blur, fading in on the base motion and out on the fast one. Popovers, menus, tooltips and toasts get none. The dialog's edge comes from its shadow and border, never the scrim; a copied dialog keeps its backdrop.
 - Hover: every interactive word or control has a visible hover state on every surface and in every state it appears, overlays and panels included.
 - Icons: one set, one stroke, no background tiles, each optically centered on its text's x-height.
 - Copy: no "great," "strong," or exclamation marks on results; every error names the fix. Labels, buttons, headings, and captions end without a period; a line of two or more sentences keeps them.
+- Side assets: a share card or README hero is judged on a proof sheet at the sizes it's seen (a feed's 500 and 300 wide), on white and on black, in a mock of the platform's frame, since the full-size export hides what shrinks away (legibility, the edge). Critics score the sheet.
 - Data: diff every number and name against the pasted rows, then against each other. A heading that says 1,112 invoices over a sentence that says 1,140 is the first thing a skeptic finds. Then count repeats: each fact appears once per screen.
 
 ## Table lens (usability laws, paraphrased; run in the polish loop)
@@ -37,14 +38,15 @@ Contents: After each revision · Table lens · Cross-surface pass · Done checkl
 - Postel: inputs accept every common form of the value (0.5 and 50%, 7 and +7).
 - Aesthetic-usability: a screen that looks finished hides broken states; check the states after the ideal looks good, not instead.
 
-## Cross-surface pass (after the last surface)
+## Cross-surface pass (after the last surface, and at any Lock that changes a shared component)
 
 - Change a radius or a border weight through the token in one pass across every artboard, never surface by surface; cards at 3 beside buttons at 4 look worse than either. Cards and text areas get their own surface token.
 - A pass that touches a chart touches its clones on every surface that shares the data; list the sibling artboards before the first replace, and give the ones with their own data their own edit.
 - A number that changes on one artboard changes everywhere it's echoed on that artboard (the lead sentence, the chart subline, "Showing 6 of N").
-- Secondary actions are text buttons; the primary is the only filled control on a page and the only one that catches light.
 - Carry a picked expressive recipe to every surface with the same moment before proposing new ones.
 - One control language, carried to every surface.
+- A critic finding on a shared component Final already draws (the field, the nav) is logged for this pass, never fixed on one surface, so the element keeps one look.
+- When a component gains a variant that removes the reason an earlier ruling gave, the Lock that adds it sweeps Final for every drawing that cites the old reason and moves each to the variant. Left alone, one flow shows two looks for one state.
 
 ## Done checklist (all pass, per surface)
 

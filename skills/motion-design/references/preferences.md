@@ -1,6 +1,6 @@
 # Preferences
 
-The user's picks from past runs. Start the frame from these; add a pick the turn it's given, and sweep for misses at the skill pause.
+The user's picks from past runs. Start the frame from these; log a pick the turn it's given (the session's `.context/skill-log.md`) and fold it in at the skill pause, which also sweeps for misses.
 
 - The wait on the core computation is the moment that matters most. It's "a magic moment" that should feel rich, interactive, and wow; it outranks every other motion on the product.
 - A front-door backdrop draws in once and then sits still. The wow budget goes to the computation, not the homepage.
@@ -21,3 +21,6 @@ The user's picks from past runs. Start the frame from these; add a pick the turn
 - A gliding nav pill is the liked direction, but it must stay a soft tint: hovering one link never dims or blacks out its siblings, and the pill never overshoots ("the current state's wonky ... everything else gets blacked out"). Opening beats of a staged wait get checked live for flashes and jumps; Conor felt "buggy" there that no critic caught from sheets.
 - On a landing page, sections settling in from half opacity as they scroll in is liked, even though critics read it as a generic fade-up. Don't cut it on a critic's say-so.
 - A light motion pass on a flow whose stills he already approved: one prototype of the signature moment and its handoff, the rest written as fades on existing tokens in the brief. He leaves the motion calls to the lead.
+- A product loop in a small card: the payoff shows for most of the loop and at rest, so a reveal is short and never leaves the hero number blank or gray. Whatever surrounds the product is muted: a third party's page behind it never competes. A drawn cursor sits at the screen's own scale, never oversized ("dont like the big mouse"). A window's address reads as a shape, not a legible URL, as Bao To's do.
+- On a phone, a grid of product cards plays the card in view: the one fully in view nearest the middle plays once when the scroll stops, as Bao To's grid does. Still-only on touch lost, since a phone never hovers and would never see the motion.
+- A product card's motion follows the product's type. A consumer product with one iconic object (a recipe card, a streak count) animates that object in place on the card, a little stylized, with no browser frame. A repo or dev tool (a terminal, a README) shows its real UI in a window, as people use it: a modern app (Claude Code in a plain terminal), never a branded restyle of it. Either way the frame holds one moment at about true size, built from real parts; a full web app shrunk into a browser frame read cramped and "really dumb". Where a real step looks bad at card size (a loading state), stylize it rather than capture it. A page behind an overlay product is plain and quiet, someone else's real page, so the product stands out.

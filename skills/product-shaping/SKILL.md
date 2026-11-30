@@ -66,6 +66,8 @@ When the shaping touches launch, pricing, or a paywall, customer and analytics a
 
 **Agree on search keywords.** The same problem has multiple names; customers, engineers, and support describe it differently. Build the list, let the user refine it. It drives every search downstream.
 
+A track that generates ideas for the user to pick from tests its gate on their examples first (product-research, Propose lanes).
+
 Present plan and keywords together, then wait for the opt-in before running anything.
 
 ## Phase 2: Research
@@ -129,13 +131,13 @@ A back-and-forth, constrained by the locked frame and grounded in the research.
 3. Narrow through pointed questions that force decisions: replace the existing flow or live alongside it? All users or new users only? New surface or inside something that exists?
 4. Ground every element in evidence. If it can't be traced, challenge it.
 5. Push for the smallest thing that solves the problem.
-6. Once a direction is picked, brainstorm. Five to seven ideas that could live inside the shape, one line each with a question attached ("is this a view or a filter?"). The user keeps, kills, or parks each. Killed ideas go nowhere. Parked ideas, here or anywhere in the session, go to the doc's "Could be cool later" list in the Appendix, never to the tracker unless the user asks for a ticket. This is where the shape gets its texture, and it's cheap.
+6. Once a direction is picked, brainstorm. Five to seven ideas that could live inside the shape, one line each with a question attached ("is this a view or a filter?"). The user keeps, kills, or parks each. Killed ideas go nowhere. Parked ideas, here or anywhere in the session, go to the doc's "Could be cool later" list in the Appendix, never to the tracker unless the user asks for a ticket.
 
 Keep the shape at product altitude (product-doc, Overall Shape): what the user sees and does, never formats, sequencing, or stack.
 
 **The landing page can be part of the shape.** When the product's signed-out app could be its front door, offer one front door (the signed-out app is the landing page) against a separate marketing site. If the user picks one front door, shaping that app is shaping the landing page: set its sections and their order here, at product altitude, with the page's idea sentence (landing-page step 3), since the review checks it. Before proposing the final structure, run landing-page's cold structure review (its step 4) and bring its proposal with your verdict on each change; the user still overrides it. The page's design then runs through landing-page as a Design Needed issue in the build milestone that ships the signed-out app, not after Quality.
 
-**File design issues as soon as the split is agreed.** When the shape splits off a surface or page that needs its own design, file its Design Needed issue right then, in the shaping issue's project and milestone, blocked by the shaping issue (Launch shaping says where they go when there's none), with its contents to come from the doc section that shapes it. Don't wait for the doc.
+**File design issues as soon as the split is agreed.** When the shape splits off a surface or page that needs its own design, file its Design Needed issue right then, in the shaping issue's project and milestone, blocked by the shaping issue (Launch shaping says where they go when there's none), with its contents to come from the doc section that shapes it.
 
 **Pricing and paywall calls.** Lead with the simplest option; the user has picked it every time so far. A one-time free allowance over a monthly reset, no trial at launch (adding one later is easy, taking one away is hard), two plans (monthly and annual) over a third, and sign-up with no password (Google plus an email code). It's a tendency to lead with, not a rule: still give the runner-up. Keep a free allowance's remaining count out of the way: no counter sitting beside the action, only a quiet line after a run and in settings, because a standing "2 left" discourages using it. The wall itself can be a modal.
 

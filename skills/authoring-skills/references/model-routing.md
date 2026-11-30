@@ -12,8 +12,8 @@ Opus 5.5 is the default for everything. Fable 5.2 runs two kinds of agent: resea
 |---|---|---|---|
 | Main chat | Opus 5.5 | high; medium while iterating, low in a tight loop | Shaping, design, copy, build, every conversation with the user |
 | `researcher` agent | Fable 5.2 | medium | One research lane: a big or vague corpus, many calls, a report back |
-| `planner` agent | Fable 5.2 | high | Tech planning and architecture: a biased approach, the tech plan draft, the revisions between critic rounds. A design round's plan, at hifi-design's direction rounds only (a direction not yet picked; never polish or feedback inside a picked one): the lead's packet and live inspiration turned into the designers' direction, resumed across rounds |
-| `critic` agent | Opus 5.5 | medium | Fresh-context critique of one artifact: a screenshot against a scorecard or DESIGN.md, or a tech plan from one panel seat |
+| `planner` agent | Fable 5.2 | high | Tech planning and architecture: a biased approach, the tech plan draft, the revisions between critic rounds. A design round's plan, at hifi-design's direction rounds only (a direction not yet picked; never polish or feedback inside a picked one, except a joint polish's first rev when the user asks): the lead's packet and live inspiration turned into the designers' direction, resumed across rounds |
+| `critic` agent | Opus 5.5 | medium | Fresh-context critique of one artifact: a screenshot against a scorecard or DESIGN.md, or a tech plan from one panel seat. Read only, so it can't list a folder: name every file by absolute path or point it at an index file |
 | `worker` agent | Opus 5.5 | high (build's Small-issue implementers start at medium; their fix rounds run at high) | Any other delegated task: checks, generation, a bounded edit |
 
 ## How the skills use it

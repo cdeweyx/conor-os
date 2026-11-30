@@ -43,7 +43,7 @@ When a visual needs a real picture the product doesn't have (its place, old maps
 - Commercial-use licenses only: CC0, public domain, CC BY. CC BY-SA is out, since our recoloring makes a derivative. Write source, creator, license, and page into ATTRIBUTIONS.md when it's pulled, and credit it in the footer.
 - Search the inventory, not the category, in the place's own words: "azulejo", not "blue tile"; "ghent postcard", not "city".
 - A found picture is never the client's own. It can show the city, the materials, the history; it never stands in for the product, a room, a person, or the team, and its caption never ties it to them.
-- Twice the shown width for anything full-bleed; recolor through the raster pipeline's duotone.
+- Twice the shown width for anything full-bleed; recolor with `scripts/print-picture.py` (duotone, halftone, lines, dither).
 
 ## MCP servers and skills worth having
 

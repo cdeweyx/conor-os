@@ -46,6 +46,7 @@ Keep it proportionate, since a read is minutes, not a project:
 
 - **When a step has reference notes:** that step's Technique, Take, and Avoid lines, or its own fields where they're named differently, with measured values marked as measured. Technique carries the recipe, and a brand's own hues and faces go under Avoid, since build agents get this text. The agent doing the read can look at images; the agent building never does.
 - **Otherwise:** the answer in chat, even inside a project repo.
+- **One example is one option.** However strongly the user praises it, it lands as something to draw on among others, never as the default, a required step or an exemption from our rules, unless they say so. Pages built from one favorite all come out the same.
 - **A technique that'd hold on any product:** propose it for the skill that owns that step, by the import rules in authoring-skills.
 
 A measured value is evidence, never a token. DESIGN.md decides what we use, so nothing goes from someone else's page straight into ours. If the user wants a specific value after seeing the read, that's their call, and it goes through DESIGN.md like any other.

@@ -72,23 +72,19 @@ Run authoring-skills' Closing a skill update (the skill pause) at the end of eve
 - A live number that isn't the number it lands on. One run counted a total into a heading the Final page had changed to a percentage. Everything that moves lands where it lives, the largest number on the page included.
 - Asking for a call in shorthand. Ask the way build's Asking the user says, each option one plain sentence of what the user sees or does.
 - Trusting contact sheets for live bugs. Two things the user felt in seconds never showed on a sheet: a one-frame flash of the finished screen before a staged wait's first beat (an asset loading), and a color-parse bug that blacked out a nav's siblings in dark. Before any critic, drive the prototype live in both themes with a real pointer and log the opening frames one by one.
-- Critics talking the user out of a pick, again. A critic asked to cut the half-opacity section settle and the staged wait's highlighted walk; the user kept both. Log such findings as "not taken: the user's pick" rather than applying them.
 - A late agent overwriting the frame. A framing agent from an earlier session finished after the lead had rewritten the frame and replaced it. Check a shared file's mtime before relying on it, keep the late output beside yours, and re-brief any agent that read the wrong one.
 - A fresh builder per fix round. The worker that built the prototype holds its structure; resume it for each fix round instead of spawning one that re-reads everything.
+- A real app drawn from memory. A loop that shows real usage follows the app's rendering rules, not just its look: once a skill's printed map was drawn as Claude Code's task list (strikethrough, an orange square) when the app prints it as a text message (an ink dot, markdown bold), and the spinner's verb has to come from the app's own list. Check each row against a real capture or the renderer's source before drawing it. A scroll at the landing reads as a jump, so leave rows out instead: all three critics flagged one such scroll for three rounds until it went.
 - Tuning by feel. No spec, so every round moves a number and nothing converges. Knobs (DialKit) only for one round with the rulebook's range as the bounds, then the values go into the table.
-- A ticker at reading speed. Sixty to ninety seconds per loop, linear, paused on hover.
-- Reviewing motion from a single screenshot. Use the key frames and the clip.
-- Reaching for a library before CSS. Most of this is twenty lines.
 
 
 ## Checklist
 
-- Locked frames pulled from the canvas before the spec; prototype matches the canvas (heading, rows, copy).
+- Locked frames pulled from the canvas before the spec; prototype matches the canvas (heading, rows, copy, DESIGN.md's static rules at each width), and its phone links lay out at their true width.
 - Lane disagreements shown as toggles, not decided in chat.
 - Every critic prompt carried the brief and the user's standing calls; the code lane ran on `worker` (the `critic` role reads screenshots only).
 - Stills captured in a fresh session each, and a timeline checked for visible motion before any critic saw it.
-- Candidate motions listed, each with a job or cut, the cut list kept with its reasons; user said yes.
-- Fifteen or more candidates generated across the categories, merged with the brainstorm worker's list, then cut; swept from every spec's States and Transitions tables; the signature moment named; rulebook exceptions named in the spec.
+- Fifteen or more candidates generated across the categories, merged with the brainstorm worker's list, each given a job or cut, the cut list kept with its reasons, the user's yes; swept from every spec's States and Transitions tables; the signature moment named; rulebook exceptions named in the spec.
 - Technique and reference lanes previewed and run; references annotated with what moves, what stays, duration, easing, stagger, stop.
 - Signature moment: exploration brief approved, rough directions recorded, one critic ranking pass, the user picked.
 - Motion tokens in DESIGN.md; one table per surface, one row per motion plus its failure and cancel paths, reduced-motion column filled; one orchestrated reveal.

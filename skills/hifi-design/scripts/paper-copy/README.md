@@ -9,3 +9,5 @@ Scripted copies between Paper files over Paper Desktop's local MCP server (`pape
 - `jsx2html.py`: the converter the others call. It keeps the spaces JSX drops around inline values.
 
 Env: `SRC_FILE`, `DST_FILE`, `SRC_PAGE`, `DST_PAGE`, and `PAPER_READONLY_FILE` for a source file whose size warning is expected.
+
+Run state (`STATE`, `PXDIR`) resolves beside the scripts unless it's an absolute path, so point both at the project workspace's `.context` (`STATE=/abs/.context/paper-copy/state.json`); the live checkout is `~/.claude/skills` and shouldn't collect run files. `html/` and `copy.log` still land here and are gitignored.
