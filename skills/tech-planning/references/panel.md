@@ -12,7 +12,7 @@ Mechanical, fix what fails:
 - Every risk has a mitigation and a signal.
 - Every milestone has a done state, a check, an effort tag, and a risk driver.
 - Every product goal maps to a milestone; no milestone serves a non-goal.
-- Every "for tech planning" item became a D-n.
+- Every "for tech planning" item (or, without that toggle, every gap from step 1) became a D-n, a constraint from an interview answer, or an open question with its disposition (resolved, parked, or named in a milestone).
 - No file names in the body.
 - No open decision inside a milestone.
 - Body under 2,500 words.
@@ -30,7 +30,7 @@ The lead diffs it against the plan's intent. A wrong paraphrase is a finding aga
 | Seat | Sees | The question it answers |
 |---|---|---|
 | Complexity skeptic, also the estimator | Plan only | What can be cut or deferred without losing a goal; where the effort is dishonest |
-| Engine reviewer | Plan plus the engine research | Is the engine right: its math, its edge cases, the data it needs |
+| Engine reviewer, only when the product has statistical code | Plan plus the engine research | Is the engine right: its math, its edge cases, the data it needs |
 | Design-fidelity reviewer | Plan plus DESIGN.md and the surface specs | Does the stack honor the handoff; which surface, state, or motion can't be built as specified |
 | Product reader | Plan plus the product doc | Does every goal have a milestone; does any milestone serve a non-goal; which open question is silently answered |
 | Premortem | Plan only, framed as "it's month three and this failed" | The three most likely causes and the assumption behind each |
@@ -53,10 +53,11 @@ The lead writes a verdict per finding before anyone revises: accepted, with the 
 
 ## Rounds and convergence
 
-- Round one: five independent critics on the draft.
-- Round two: five fresh critics on the revised plan, plus one scoped re-review that verdicts round one's blocking findings addressed or not addressed.
+- Round one: one independent critic per seat on the draft.
+- Round two: fresh critics on every seat on the revised plan, plus one scoped re-review that verdicts round one's blocking findings addressed or not addressed.
 - Round three: only for decision points still open after round two, as a debate (below).
-- Cap three. Stop early when no blocking finding is unanswered and the median score is 8 or better, or when a round moves the median under a point without producing a blocker. A round that holds the median but finds new blockers isn't done: one round's fixes expose the next round's gaps.
+- Cap three. Stop early when no blocking finding is unanswered and the median score is 8 or better, or when a round moves the median under a point without producing a blocker. A round that holds the median but finds new blockers isn't done: one round's fixes expose the next round's gaps. The one exception is the next line.
+- Exception to the line above: when round two's new blockers are all specific gaps with one-line fixes, not forks, the lead writes a verdict per finding, the planner applies them, and one scoped re-review checks those fixes. The panel closes when every blocker is answered and the re-review passes, whatever the median, since round three is only for forks; the round log says the median stayed under 8.
 - Forks that are the user's value calls (cost, a licensing stance) aren't debated; they go to the review with both cases. Round three is for forks critics can settle on facts.
 - The scoped re-reviewer may add one line beyond its scope when it sees a contradiction the fixes left behind.
 - A round-two critic re-flagging a round-one rejection is the stop signal, not a reopen; the rejection stands unless it brings new information.
@@ -90,6 +91,10 @@ Rejected and recurring findings become rules here, one line each with the plan t
 - A seam with one implementation isn't a seam. Every adapter interface ships with a recorded fixture and, where a real second source exists, a second implementation; otherwise name the fallback and don't build it.
 - Re-read the data model after any formula or sequencing change. A scoring-formula fix revealed a missing column on a flag; a sequencing fix revealed a missing component for items with no result yet.
 - The premortem earns its seat: both rounds it found the gap the partitioned seats couldn't see (a broken data source reading as no new activity; no feature row for items with no result yet). Keep it plan-only.
-- A "fail visibly" call has to survive every client's success test. One client showed "Saved ✓" whenever `error` was missing, so a 404 or an HTML error read as success; the fix was success only on an explicit `ok: true` and JSON on every status. Ask the premortem to check each client's success condition.
+- Every success check names its failure read. A 200 isn't success until its body is checked: a client that took a missing `error` as saved read a 404 page as success; a signup that took any 200 as done would show a bot-challenge page as joined, and a status-file read had no rule for a non-200, a timeout or a missing field. Success is an explicit field in the expected shape, and a failed read fails with no default. Ask the premortem to check each reader's success condition.
 - A user's "no retry" applies to every path unless they scope it. Round 1 removed a retry from the response path; round 2 found one still in the background task.
-- Lighter panel for a small tool: one planner and three seats (skeptic, product reader, premortem), two rounds, found three blockers a round. Worth it even at this size.
+- Size the panel to the product. A small tool ran one planner and three seats (skeptic, product reader, premortem) for two rounds and still found three blockers a round. A content site with no statistical code ran four seats, design fidelity carrying the load, and the round-1 blockers split across all four.
+- A static page whose first frame depends on state (a stored theme, a URL filter, a first-visit view, relative dates) needs a pre-paint contract, or nothing owns it. One small inline head script only sets attributes on `<html>`, the build pre-renders every variant as data, and CSS picks the one shown, so no text changes after paint. Ask the design-fidelity seat to list every state the first frame reads.
+- A hold (a change parked for review) defines its run outcome: what the run reports (it passes, the source marked held), how later runs treat it (one PR per item, updated in place), when it alarms (open past a set age), and that new items never wait behind it, or one bad batch quietly stops publishing.
+- Every guard names its scope. A rule about one item (an old post's text shrinks) holds that item; a rule about the source (total rows or text down sharply, zero rows) keeps the last good files and fails the run. Two unscoped shrink rules pointed opposite ways.
+- Count every CI trigger against a capped minute pool. An "on push" trigger nobody counted sat outside the estimate; on a capped plan, ship on the scheduled run plus a manual dispatch.

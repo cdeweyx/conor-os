@@ -22,7 +22,7 @@ What the user has picked on the canvas so far, so the first pass on a new surfac
 - Art stays in its signature places (a front door's hero, the footer, small marks inside long-form). A post's end mark stays on posts; a front door's statement ends on its last word. A footer gets its own direction round, by landing-page's `references/footer.md`. An index page's header gets no new art piece; its personality comes from type, layout or interaction.
 - On a phone, overlays stay anchored (never sheets), nav keeps top text tabs, and lists are rows with tight padding, not table cells.
 - A few peer objects (three quote cards) run as one sideways row past the frame's edge, over a picker or a grid.
-- A utility page (a 404, a signup at a URL people link to) is built from Final's patterns, never new art. A 404 reuses the front door's first screen as is, at its position, so going home changes only the words. A URL linked from outside (bios, old posts) keeps a small page whose only job is that action, over a redirect that drops visitors mid-page somewhere else.
+- A utility page (a 404, a signup at a URL people link to) is built from Final's patterns, never new art. Only a dead end back home reuses the front door's first screen (as is, at its position, so going home changes only the words); any other one-job page is type and its control alone, and isn't a front door (no treatment), since the front door's art bent around another job reads wrong. A URL linked from outside (bios, old posts) keeps a small page whose only job is that action, over a redirect that drops visitors mid-page somewhere else.
 
 ## Copy
 

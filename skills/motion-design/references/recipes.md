@@ -15,6 +15,19 @@ Technique, library, code size, budget, and the review artifact for each motion t
 | Icon morph (menu to close, play to pause, sort direction) | A control whose two states are one glyph | morphicons `smooth` preset (stiffness 170, damping 26, no overshoot); set `reducedMotion="user"`, the default is never | morphicons (MIT, about 7KB, no deps) | One component | Interactive elements only; final glyph under reduced motion | One before-and-after pair |
 | Section fade-ups, parallax, cursor trails, page transitions, spinners | Never on a data product | | | | | |
 
+## Pixel art that answers
+
+For an illustrated or pixel scene on a front door. The idle layer is the default experience and the pointer is an egg (`preferences.md`). Every line here is inferred from the builds and critic rounds.
+
+- **The art answers; nothing is drawn over it.** A pointer effect (light, click ring, wake) touches only cells whose material can respond (structure, lights, water), never page or sky. A ring stepping every cell read as a stock ripple laid across depth; stepping only the scene's materials reads as a pulse through the city. The first-time viewer called the same three eggs fake for three rounds until each was tied to the art's materials.
+- **Light by the material ladder.** Each role steps to its own lighter family color on the edges facing the light (a rim light). Mixing every role toward one pale target paints a gray or cream disk over the art.
+- **A pale theme has no headroom.** On dawn or pastel art a light steps one rung toward warm (peach), on edges only; toward white it reads as a wash or a bug.
+- **Each theme gets its own idle beats,** with shape and direction (birds, the art's own cloud used as a stamp). The dark theme's beats recolored read as dead on pale art.
+- **Reach is the share of the scene it changes,** plus the distance where the change is visible, not a radius alone: a 160px radius lit about 9% of the scene. The reference lane put the tier under about 1%, visible within 60 to 85px. Build a lane split as `?r=tight|wide`.
+- **Palette steps are monotonic per cell,** with a fixed Bayer threshold per cell, so no cell flickers back and forth across a threshold while a transition runs.
+- **A theme transition goes through an authored key palette** (two legs, dawn to key to night), since a straight mix of two palettes passes through gray.
+- **Swapping in the other theme's palette breaks where a sky is the page color:** a spread leaves a hard edge at the gradient's first row and a light rectangle on a dark page. A bounded porthole that also flips page cells was the best of three forms, and the egg still got cut, so get a still first (SKILL.md, Frame).
+
 ## Code shapes
 
 Ticker (CSS):

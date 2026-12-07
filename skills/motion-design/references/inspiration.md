@@ -11,9 +11,12 @@ The motion galleries, craft writing, and the people worth studying live in the d
 For a line draw-in, a ticker, a number roll, or an ambient drift, two lanes previewed and confirmed:
 
 - Technique: the property, the library with the least code, the duration and easing practitioners converge on, the performance trap, the reduced-motion outcome. Ask for numbers, not moods.
-- References: three to five products doing this exact motion well. Record a three-second clip or fetch the frame sequence. Include one anti-reference (stagger spam, a bouncing hero) to name what's out.
+- References: three to five products doing this exact motion well (two when each is read in depth, below). Record a three-second clip or fetch the frame sequence. Include one anti-reference (stagger spam, a bouncing hero) to name what's out.
 
 Capture with Playwright `recordVideo` or a screen recording; tile with `scripts/contact_sheet.sh` so one look covers each clip's timeline.
+
+- **Install the browser once, before the fan-out.** Playwright and its Chromium go into the workspace (`.context/scripts/`) before any lane starts, and the shared lane brief names the path, so every lane captures with no setup of its own.
+- **Size a lane by its sites, not the lane count.** Cost tracks how many sites a lane reads and how deep. A hero lane that pulls a site's code, timing and frame captures takes two sites at most (two cost about 320k tokens); a lane skimming a common pattern (section reveals, filters) can take four (about 190k).
 
 ## Annotate each clip
 

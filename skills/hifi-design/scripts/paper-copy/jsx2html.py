@@ -72,7 +72,10 @@ def fix_text(m):
 
 
 html = re.sub(r">([^<>]*)<", fix_text, html)
-html = re.sub(r"\{' '\}", " ", html)
+# JSX string literals ({' '}, {'    '} before an indented code line, {"…"}) become their text; only
+# {' '} was handled once, and a four-space indent came through as literal braces.
+html = re.sub(r"\{'([^'{}<>]*)'\}", lambda m: m.group(1), html)
+html = re.sub(r'\{"([^"{}<>]*)"\}', lambda m: m.group(1), html)
 (out / "full.html").write_text(html)
 
 

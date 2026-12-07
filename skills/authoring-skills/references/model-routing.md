@@ -6,12 +6,12 @@ Sweep filed for: claude-fable-5-2, claude-opus-5-5
 
 ## The rule
 
-Opus 5.5 is the default for everything. Fable 5.2 runs two kinds of agent: research and tech planning. Sessions and subagents don't run Sonnet or Haiku to save money; a product's own API calls are a separate choice.
+Opus 5.5 is the default for everything. Fable 5.2 runs two kinds of agent: research (audit lanes included) and planning. Sessions and subagents don't run Sonnet or Haiku to save money; a product's own API calls are a separate choice.
 
 | Role | Model | Effort | Used for |
 |---|---|---|---|
 | Main chat | Opus 5.5 | high; medium while iterating, low in a tight loop | Shaping, design, copy, build, every conversation with the user |
-| `researcher` agent | Fable 5.2 | medium | One research lane: a big or vague corpus, many calls, a report back |
+| `researcher` agent | Fable 5.2 | medium | One research lane: a big or vague corpus, many calls, a report back. Also one audit lane in a fan-out (a packet in, findings to a file, no web), with `worker` agents applying the fixes |
 | `planner` agent | Fable 5.2 | high | Tech planning and architecture: a biased approach, the tech plan draft, the revisions between critic rounds. A design round's plan, at hifi-design's direction rounds only (a direction not yet picked; never polish or feedback inside a picked one, except a joint polish's first rev when the user asks): the lead's packet and live inspiration turned into the designers' direction, resumed across rounds |
 | `critic` agent | Opus 5.5 | medium | Fresh-context critique of one artifact: a screenshot against a scorecard or DESIGN.md, or a tech plan from one panel seat. Read only, so it can't list a folder: name every file by absolute path or point it at an index file |
 | `worker` agent | Opus 5.5 | high (build's Small-issue implementers start at medium; their fix rounds run at high) | Any other delegated task: checks, generation, a bounded edit |
@@ -19,10 +19,20 @@ Opus 5.5 is the default for everything. Fable 5.2 runs two kinds of agent: resea
 ## How the skills use it
 
 - Skills name roles, never models. "Spawn three critic agents", not "spawn Opus". The role definitions live in `agents/` at the repo root and are symlinked into `~/.claude/agents/`. A model change is an edit to the legend and the agent files; the skills don't move.
-- Every role pins the full model ID (`claude-fable-5-2`, `claude-opus-5-5`), never an alias. An alias moves on its own, so a new model would arrive unnoticed, and it can also lag: on launch day `fable` still resolved to 5.1 (Claude Code 2.1.319). After any pin change, spawn the role, or run `claude --model <id> -p "Reply with your exact model ID only."`, and check the answer. A pin that no sweep covers fails `skill-budget.py` (authoring-skills, When a model ships).
+- Every role file in `agents/` pins the full model ID (`claude-fable-5-2`, `claude-opus-5-5`), never an alias. The one alias use is global CLAUDE.md's fallback, a general-purpose agent when a role isn't registered in the session, and it checks the ID the agent reports. An alias moves on its own, so a new model would arrive unnoticed, and it can also lag: on launch day `fable` still resolved to 5.1 (Claude Code 2.1.319). After any pin change, spawn the role, or run `claude --model <id> -p "Reply with your exact model ID only."`, and check the answer. A pin that no sweep covers fails `skill-budget.py` (authoring-skills, When a model ships).
 - Every subagent pins a role. An unpinned subagent inherits the session model and effort, which is how a Fable session quietly spends Fable credits on critics.
 - The main chat model is set by the human in the chat's model picker, so a step that wants a different main model says so in a `Model:` line. Grep `Model:` across skills to find every routing instruction.
 - Tech planning is the one step that wants Fable doing the main work. The chat stays on Opus and the `planner` agent drafts the doc, which keeps the conversation in one place.
+
+## Fan-out budgets
+
+"Use Fable generously" means narrow lanes, sized to what they'll find. A fan-out of audit or check lanes (hifi-design's cross-surface pass) keeps each lane small and the set no wider than its yield. This is a calibration, not a cap: spend on doing the work well (gates, blind panels, verifiers on risky fixes) is fine, and wide waves of near-identical lanes aren't. One pass ran 31 Fable audit lanes for about 4.5M and got 17 fixes worth drawing.
+
+- **A small first wave, then widen on yield.** Run the lanes most likely to find something first, read their yield per lane, and add lanes only where that wave left a hole and its yield justifies more. A lane that only gives a first pass a second witness waits until the first pass found something.
+- **A scripted packet per lane.** Only its slice of the data and the spec sections its lens needs, no web research, findings returned to a file and a reply in counts. A lane never opens the whole dump or another lane's files.
+- **Budgets in counts, never tokens.** Cap stills, crops and tool calls. A lane told a token figure stops on its own estimate and leaves its packet unread; tokens are the lead's measure, read from each run's total.
+- **A pilot sets the figures.** Two or three lanes run first, and the lead resets the caps and per-lane figures from them before the rest launch. Measure fixed text by a real read, not characters over four: lanes ran about 1.2 times their packet estimates, and one spec read at 27k tokens against a 17.6k estimate.
+- **Log tokens and yield per lane.** The merge flags high-cost, low-yield lanes, and that flag decides whether the next wave runs, in this pass and the next. A lane at its cap returns its unread list to one continuation lane; a second overrun is split, never extended.
 
 ## Effort facts
 
@@ -63,3 +73,5 @@ From the launch post and a second-source check in November 2026:
 - Critic and worker pin `claude-opus-5-5` instead of the `opus` alias, so an Opus release is an edit too. `skill-budget.py` fails any pin missing from the "Sweep filed for" line.
 - Model notes retested against the Fable 5.2 guide in the model sweep. Dropped the three with no 5.2 source (the 11x effort dial, Claude Code defaulting Fable to medium, Fable overshooting limits); reworded the spawning note to the harness cause the guide gives; dated the arguing note as a watch item; dropped the Fable-window option for tech planning. The per-token price check dates from when a vendor's per-task chart (Opus at max effort) was read as Fable 5.2 being cheaper.
 - The design planner runs at direction rounds only, by Conor's preference. In six days, 60 design-planner runs cost $548 on Fable, 20 of them framing polish or feedback inside a picked direction.
+- Researcher widened to audit lanes in a fan-out, with workers applying fixes, and Fan-out budgets added. Conor: "Use fable generously for auditing", then "Make sure fable lanes are focused and dont eat up our entire token budget".
+- Fan-outs sized to yield, a small first wave widened on yield per lane (31 lanes, about 4.5M, 17 canvas fixes). Conor: don't spin up 30 Fable lanes again, then "you can do fan outs but not like that. This isn't a hard rule. Just a data point that what we did was ridiculously expensive for the return."

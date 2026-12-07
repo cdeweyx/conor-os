@@ -12,7 +12,7 @@ Decision this screen supports: <one sentence from the lo-fi review page>
 Product-doc goals it serves: <numbers>
 Locked (what lo-fi or the issue settled): <layout | reading order | element inventory | copy>. Do not change these.
 Open: <the axis the takes differ on>, then type, color, spacing, borders, chart styling, per DESIGN.md below.
-DESIGN.md overrides Paper's style guide. Tokens are on the canvas; reference them, never a raw value.
+DESIGN.md overrides Paper's style guide. Tokens are on the canvas; reference them, never a raw value (a derived mix excepted: `paper-loop.md`, Dialect).
 Ownership: touch only nodes you create this run. Artboard name: <Surface> - v<N> @ <date>.
 Converged wireframe: <path to the lo-fi HTML file and its screenshot; do not paste the HTML, rewrite it in Paper's dialect>
 Why it won: <two lines from converged directions>
@@ -21,7 +21,8 @@ Standing rulings: <the latest review's fixes for this surface, one line each; a 
 Metric hierarchy: <1st, 2nd, 3rd, footnote>
 States to render, each its own frame: ideal, empty, thin, loading, error, stale
 Copy (final, verbatim): <block, including empty and error messages>
-Data: <real rows attached; no invented numbers; "n/a" labeled where unknown>
+Data: <real rows, drawn blocks in full; no invented numbers; "n/a" labeled where unknown>
+Markup (an element already rendered): <the tags and text runs the HTML gives; draw no split it can't carry>
 Audience: <who this surface must perform for, one line from the reference pass>
 References: <the annotated technique list from mockups/hifi/references-<surface>.md, pasted as text; no screenshots, no mood words>
 Not this: <the anti-reference and the look it names>
@@ -73,7 +74,7 @@ Run before any round reaches the user, on the real 2x exports, and add each new 
 - Every decision in the ask still open? Check the tracker; re-asking a settled call costs trust.
 - On the 390 export, does one block (a filter, a heading) fill a third of the first screen or set every word in full ink? That reads as noise.
 - Stacked blocks share their left and right edges, or the label names why not? Count the distinct widths in one view.
-- A phone link lays out at its true width (no desktop scrollbar), and the prototype draws DESIGN.md's static rules there (a long name beside its chip)?
+- Every width's frame (a column, a field's width) matches Final's board at that width, not a plan's inference from another width?
 - The hand-off names the loop's step (direction round, polish, ready review) and the steps that ran (`rounds.md`, The review page), with critic scores only when critics ran.
 
 ## Revision lock (prefix every revision turn)

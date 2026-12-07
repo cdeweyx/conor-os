@@ -39,9 +39,10 @@ LOG = HERE / "copy.log"
 
 
 def body(text):
-    """Strip the file header JSON (and the old file's warning line) from a tool response."""
-    i = text.index("\n}\n") + 3
-    rest = text[i:]
+    """Strip the file header JSON (and the old file's warning line) from a tool response. The header is
+    decoded rather than matched, since Paper has sent it both pretty-printed and on one line."""
+    _, end = json.JSONDecoder().raw_decode(text)
+    rest = text[end:].lstrip("\n")
     if rest.startswith("Warning:"):
         rest = rest[rest.index("\n") + 1:]
     return rest
@@ -71,7 +72,7 @@ LINE = re.compile(r'^(\s*)(\w+) "(.*)" \(([A-Za-z0-9]+-\d+)\) ')
 
 def names_of(node_id, out):
     """Fill out[id] = layer name for the whole subtree, recursing where depth 10 truncates."""
-    s = jbody(call("get_tree_summary", {"fileId": OLD, "nodeId": node_id, "depth": 10}))["summary"]
+    s = jbody(call("get_tree_summary", {"fileId": OLD, "nodeIds": [node_id], "depth": 10}))["summaries"][0]["summary"]
     lines = s.split("\n")
     prev = None
     for ln in lines:
