@@ -1,6 +1,6 @@
 # Brief and review
 
-The brief and reference templates, the steer-yourself list, the revision templates, and what goes wrong, read at every surface's prep. The critic prompts are in `critics.md`, the done checklist in `checks.md`.
+Read at every surface's prep. The critic prompts are in `critics.md`, the done checklist in `checks.md`.
 
 Contents: Hi-fi brief · Reference report (and Mobbin) · Steer yourself before showing · Revision lock · Review batch · Things that go wrong
 
@@ -29,7 +29,7 @@ Not this: <the anti-reference and the look it names>
 Before building (the lead has already run it on the token plan; a designer agent reruns it on its own direction): run the collision test. Plan the palette, type, and layout for a similar brief (same job, another product); wherever it lands close to this plan or in one of the five AI-look clusters, change direction on that axis with a choice from this product's world and say why.
 World: <the place or material from the taste interview>. Signature: <the one detail, and where it appears>.
 Takes: <two or more, from the planner's plan>, differing dramatically in <the axis the planner named>, never in color alone. Same data, same tokens. Each carries one concrete aesthetic sentence and the assumption it tests; never "unique" or "clean".
-DESIGN.md: <paste>
+DESIGN.md: <path>
 ```
 
 ## Reference report (one per surface, `mockups/hifi/references-<surface>.md`)
@@ -52,30 +52,32 @@ Not this: <one anti-reference, the product or screen, and the look it names>
 
 Five to eight entries. Design-shaping's competitive look writes the flows entries; add only what's new for this surface.
 
-Searching: `search_screens` for the surface's job (a list of records, a dashboard, a settings form), `search_flows` for the named competitors, `search_sections` for marketing and front-door pieces. A surface that replaces a live page reads that page first: what works is a pick, what fails goes under Not this. Run the two or three references the surface will lean on hardest through explain-interface, along with the product named in the taste interview and anything the user drops in along the way, and put what it measures in their Technique lines. For the dark theme, the default, add two or three from Dark Mode Design for how layers separate on near-black. The audience line matters: an expert comparing options reads a card differently from a friend being shown one.
+Searching: `search_screens` for the surface's job (a list of records, a dashboard, a settings form), `search_flows` for the named competitors, `search_sections` for marketing and front-door pieces. A surface that replaces a live page reads that page first: what works is a pick, what fails goes under Not this. Run the two or three references the surface will lean on hardest through explain-interface, along with the product named in the taste interview and anything the user drops in along the way, and put what it measures in their Technique lines. For the dark theme, add two or three from Dark Mode Design for how layers separate on near-black. The audience line matters: an expert comparing options reads a card differently from a friend being shown one.
 
 Mobbin: OAuth, Pro plan, 60 calls a minute; install with `claude mcp add mobbin --scope user --transport http https://api.mobbin.com/mcp`, then `/mcp`. Without it, or when its results come back mostly off-domain, screenshot public screens with Playwright in one pass (galleries by job in design-sources), annotate them the same way, and say in the report which was primary.
 
 ## Steer yourself before showing
 
-Run before any round reaches the user, on the real 2x exports, and add each new steer he gives.
+Run before any round reaches the user, on the real 2x exports.
 
-- Compare exports with the closest locked page at the same width. Check rails, spacing, shared geometry, and close. Name any intentional departure.
-- At least one bold swing beside the safe set, from an outside reference (Mobbin, another tool)?
+- Compare exports with the closest locked page at the same width (rails, spacing, shared geometry) and name any intentional departure.
+- In a direction round, a bold swing beside the safe set, from an outside reference (Mobbin, another tool)?
 - Every element where its kind belongs: metadata with metadata, actions with their object, evidence with the claim it supports?
-- Any number or word said twice: sub-copy repeating the chart, a word the color already says, a label repeating a heading?
+- Any number, word or picture said twice: sub-copy repeating the chart, a word the color already says, a label repeating a heading, a popover repeating its tile's art (the tile sits beside it, and the art doubles its height over the next row)?
 - Every icon centered on its text, checked at 8x, every right edge flush?
+- At a ready review, the numbered state inventory linked, with every state in it drawn by Lock (`checks.md`, item 2)?
 - Every state board (hover, focus, pressed) draws the component's spec for that state from DESIGN.md or Final, never the brief's paraphrase?
-- A board that shows two versions of one thing captions each version on the board itself? The row's label gets read after the board, if at all.
+- A board showing two versions of one thing captions each on the board itself, since the row's label gets read last, if at all?
 - Every gap reads as intended at 1x, inside a card (object to its edge) and outside it?
 - The interaction matches an existing pattern (modal or inline, the save dialog), with an info popover where a field's purpose isn't obvious?
 - Each surface between too loud and invisible, checked on the pixel-checked export?
 - A critic pick contradicts one of his named likes? The like stays and the fix is softened.
-- Every decision in the ask still open? Check the tracker; re-asking a settled call costs trust.
+- Every decision in the ask still open? Check the tracker, the rulings file and the thread; re-asking a settled call costs trust.
 - On the 390 export, does one block (a filter, a heading) fill a third of the first screen or set every word in full ink? That reads as noise.
+- A phone hero over art: text optically centered in the art's calm band (its quietest stretch), not pinned to its top?
 - Stacked blocks share their left and right edges, or the label names why not? Count the distinct widths in one view.
-- Every width's frame (a column, a field's width) matches Final's board at that width, not a plan's inference from another width?
-- The hand-off names the loop's step (direction round, polish, ready review) and the steps that ran (`rounds.md`, The review page), with critic scores only when critics ran.
+- Every width's frame (a column, a field) matches Final's board at that width, never inferred from another width?
+- Would a decision's options still differ if every one used the same color? If not, they're one rule's values, not options (`rounds.md`).
 
 ## Revision lock (prefix every revision turn)
 
@@ -99,14 +101,14 @@ Comment scope during hi-fi, agreed once with the user: hierarchy, charts, copy, 
 
 ## Things that go wrong
 
-Read with the rest of this file before the first artboard. Each one has happened; the ones with a home elsewhere name it.
+Each one has happened; the ones with a home elsewhere name it.
 
 - Screenshots in the brief. The agent copies the pixels and drops the system; technique notes carry.
 - Paper's house taste leaking in: mood palettes, asymmetry, a warm human touch. The brief says DESIGN.md wins.
-- Fonts can silently substitute. Check availability before writing. Compare computed type on finished labels, metadata, and captions against locked nodes (`paper-loop.md`, font check).
+- Fonts silently substituted. Check availability before writing, then computed type against locked nodes (`paper-loop.md`, font check).
 - Icons as text glyphs. SVG or nothing.
 - Rewriting a whole artboard for a small change. Update the node.
-- Editing inside an SVG. SVG text isn't a Text node: `set_text_content` refuses it and `write_html replace` on one element never renders. Rewrite the whole SVG on the master and clone it into each instance (`paper-loop.md`).
-- Trusting undo. Nothing documents undo after an agent write; the duplicate you didn't touch is the history.
+- Editing inside an SVG, where text isn't a Text node. Rewrite the whole SVG on the master (`paper-loop.md`).
+- Trusting undo after an agent write. The untouched duplicate is the history.
 - A carry that stops at the base. When a decision changes a number or a word, sweep for the old one: `find_nodes` on the Final page (plus `get_jsx` on chart masters, since SVG text is invisible to search), grep the repo, and grep the fetched product doc.
 - Fake data drawn per surface. Generators that each invented rows contradicted each other across surfaces. Keep one fixture file every generator and artboard reads, check numbers across surfaces at each Final row, and pull real rows through the product's API before inventing one.

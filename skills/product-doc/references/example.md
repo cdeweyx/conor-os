@@ -4,7 +4,7 @@ A complete, focused doc for a small-to-medium initiative. Generic product (a bro
 
 ---
 
-# Help new users reach a first useful result without reading docs
+# Help new users reach a first useful result without docs
 
 # Why this? Why now?
 
@@ -22,9 +22,9 @@ A complete, focused doc for a small-to-medium initiative. Generic product (a bro
 
 # Non-goals
 
-- Not building a multi-step product tour. Things are shifting soon and a tour would be rebuilt within a quarter.
-- Not changing the experience for returning users. They've already found their path.
-- Not redesigning the assistant panel itself. This is about the entry, not the tool.
+- A multi-step product tour is out. Things are shifting soon and a tour would be rebuilt within a quarter.
+- Returning users keep the experience they have. They've already found their path.
+- The assistant panel itself stays as it is. This is about the entry, not the tool.
 
 # Success Metrics
 

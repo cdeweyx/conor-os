@@ -50,7 +50,7 @@ The add-on audits motion that already exists against the same scale. Its rules, 
 - "Keep the **total** stagger (offset × item count) under ~300ms so the last item doesn't feel late", and for long lists "cap the number of staggered items or shrink the offset."
 - "A delay is right when you want to *filter accidental triggers* or *sequence* two things", "not to pad a slow animation." "if motion feels late, prefer trimming the **duration** over adding delay."
 - "Never delay a close or a hover-out", because "dismissal must feel instant."
-- Hover: "In: quick and direct... Out: softer and springier". This is the one rule we don't take; the rulebook keeps hover-out at the same curve, and a bouncy return on a data table is noise.
+- Hover: "In: quick and direct... Out: softer and springier". This is the one rule we don't take: the rulebook bans overshoot (Tokens: no overshoot on opacity or color, damping near 1 for spatial moves) and keeps exits a shorter ease-out, and a bouncy return on a data table is noise.
 
 ## transitions review at the frame step
 

@@ -44,7 +44,7 @@ zero-to-one's Go live launch kit step, optional, after the landing page and the 
 
 ## Skill pause
 
-Run authoring-skills' Closing a skill update (the skill pause) at the end of every run. What goes where in this skill: a pick into `references/preferences.md`, a spec or tell into the reference that owns it, a process change into the steps. A rule that only exists because a renderer or a voice model is weak says so, and is re-tested and usually cut when the tool updates.
+Run authoring-skills' Closing a skill update (the skill pause) once, at the session's last stop. What goes where in this skill: a pick into `references/preferences.md`, a spec or tell into the reference that owns it, a process change into the steps. A rule that only exists because a renderer or a voice model is weak says so, and is re-tested and usually cut when the tool updates.
 
 ## Things that go wrong
 

@@ -110,6 +110,7 @@ python3 -I $REPO/skills/authoring-skills/scripts/vendor-sync.py
 - `global/CLAUDE.md` is the global rules file.
 - Run the sync script again after every pull. A pull that changes `vendor.json` changes the pins, and the script prints what moved.
 - Edits to a `SKILL.md` go live in open sessions once main is pulled.
+- Register two hooks in `~/.claude/settings.json` once per machine, both scripts in `skills/authoring-skills/scripts/`: `linear-issue-fields.py` as a PreToolUse hook on the Linear issue create, and `context-nudge.py` as a PostToolUse hook with no matcher.
 
 ## Credits
 

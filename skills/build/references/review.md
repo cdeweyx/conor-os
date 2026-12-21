@@ -12,4 +12,4 @@ Step 7 of the run, in full. The lead reads this when the user's notes arrive aft
 ## Nothing waits on his look
 
 - He looks when he wants. No issue, merge or milestone waits on it, and the lead never asks him to look sooner.
-- An issue filed from his notes goes to Done on merge like any other, and he sees it at his next look, never in a recheck of its own unless he asks for one.
+- An issue filed from his notes goes to Done once live like any other, and he sees it at his next look, never in a recheck of its own unless he asks for one.

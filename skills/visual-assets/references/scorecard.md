@@ -5,6 +5,7 @@
 Run these on every exported SVG first; a fail is a defect to fix, not a judgment (from jakubkrehel teardown's `verification.md`).
 - Parse it as XML. Fail on duplicate ids, a `url(#...)` that resolves to nothing, invalid numbers, and any external asset (a linked image, a remote font).
 - Crop the densest junction at 4x and look: faceting, doubled edges, lines running through solid faces, leaders ending in empty space.
+- Measure contrast and palette on the generator's renders, never on Paper's PNG exports, which shift colors by up to 24 summed RGB.
 - For an exploded explainer, a part that shows under half its own linework is hidden behind another; change its path or the camera.
 
 ## The score

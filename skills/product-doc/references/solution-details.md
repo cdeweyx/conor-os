@@ -4,8 +4,8 @@ Solution Details is the behavioral spec: what the product does in every state an
 
 ## The loop, per requirement
 
-1. **The PM's read first.** Ask what this should feel like when it works and what pieces they see, before offering your decomposition. Leading with your framing means shaping your guess, not their intent.
-2. **Verify before asserting.** Never claim what a screen does today without having seen it (code, analytics, live app). Propose specific checks as questions and wait for opt-in. Research nobody agreed to is worse than no research.
+1. **The user's read first.** Ask what this should feel like when it works and what pieces they see, before offering your decomposition. Leading with your framing means shaping your guess, not their intent.
+2. **Verify before asserting.** Never claim what a screen does today without having seen it (code, analytics, live app). Reading code, the live app or a screenshot needs no opt-in; research beyond that is proposed as specific checks and waits for a yes. Research nobody agreed to is worse than no research.
 3. **Research when the problem is solved elsewhere.** Scheduling, connector setup, error states: mature products already made these mistakes. Sweep the comparables for the table-stakes checklist, the divergences worth stealing, and the documented user complaints (the map of what not to build). Bring receipts, in short interim notes, then synthesize.
 4. **Shape in conversation.** For each genuinely contested call, bring two or three meaningfully different options with a recommendation you defend. For everything else, make the call and let them override. When the user decides, it's decided; stop presenting it as open. When they cut something, it goes to the future list, not into an argument.
 

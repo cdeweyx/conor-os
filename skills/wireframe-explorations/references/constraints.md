@@ -6,23 +6,24 @@ Paste the block into every generation prompt. The deny list only moves the media
 
 ```
 LO-FI WIREFRAME CONSTRAINTS
-Deny: any web font or second typeface; any gradient; any shadow; border-radius above 2px; icons or emoji
-  of any kind; eyebrow or overline labels; ALL-CAPS labels; lorem ipsum; "Image" boxes; invented numbers;
-  hero sections; three-card rows; bento grids; KPI tile rows without a comparison; sidebar plus topbar
-  shell unless the surfaces require it; fake browser chrome; status pills; hover or entrance animation.
-Require: the shared wireframe.css, black on white, grays from the stylesheet only, weight and size as the
-  only emphasis.
+Deny: any gradient; any shadow; art or illustration; emoji; eyebrow or overline labels; ALL-CAPS labels;
+  lorem ipsum; "Image" boxes; invented numbers; hero sections; three-card rows; bento grids; KPI tile rows
+  without a comparison; sidebar plus topbar shell unless the surfaces require it; fake browser chrome;
+  status pills; hover or entrance animation.
+Require (a product with a design system, the default): its faces and tokens from DESIGN.md; color only for
+  what it already means there (data series, signs, the primary action); weight and size for all other emphasis.
+Require (no system yet): the shared wireframe.css, black on white, grays from the stylesheet only, one face,
+  no icons, border-radius 2px at most.
 Require: real content from the product doc (real object names, records, sample sizes, prices).
 Require: tables as the primary surface; numbers right-aligned, tabular-nums; headers match column alignment.
 Require: every number sits next to its comparison (baseline, break-even, prior period).
 Require: section height follows content; vary density.
 Require: states rendered on the same page: empty, thin data, and any error the journey named.
 Require: one sentence at the top of each option stating the decision the screen supports.
-Before coding: a four-line plan (surfaces, primary table, the one highlighted thing, states), then ask
-  "would I produce this for any similar prompt?" and change what fails.
+Require: one primary table and one highlighted thing per option.
 ```
 
-## Grays and sizes (from wireframe.css)
+## Grays and sizes (from wireframe.css, for a product with no system yet)
 
 - Ink #111, secondary #555, tertiary #767676 (the 4.5:1 floor on white), hairline #d0d0d0, marks #949494.
 - Spacing 4, 8, 12, 16, 24, 32, 48. Type 12, 13, 14, 16, 20, 24, 32.
@@ -38,4 +39,4 @@ grep -n -i -E "font-family|@import|fonts.googleapis|gradient|box-shadow|text-sha
 perl -ne 'print "$ARGV:$.: emoji\n" if /[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/' "$@"
 ```
 
-`font-family` is allowed once, in wireframe.css. Anything else is a hit.
+On a system's round, a `font-family` naming the system's faces and a radius from its tokens pass. With no system, `font-family` is allowed once, in wireframe.css (on a Paper round, inline on every text node: SKILL, Output). An `<svg>` hit is allowed when it's a chart or a data mark, or an icon from the system's set. Anything else is a hit.

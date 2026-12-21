@@ -2,8 +2,8 @@
 name: writing-style
 description: >
   Applies Conor Dewey's writing voice to any written output: messages, docs,
-  specs, notes, summaries, Slack posts, emails, and essays. Use for every piece of prose written to or for Conor, including
-  chat replies, progress updates, and work produced by another skill. Covers the mechanics that apply everywhere (contractions, no em
+  specs, notes, summaries, Slack posts, emails, and essays. Use for every piece of prose written for Conor,
+  work produced by another skill included (chat replies follow global CLAUDE.md instead). Covers the mechanics that apply everywhere (contractions, no em
   dashes, rhythm, banned words) plus a register per format, with references
   for essays and Slack.
 ---
@@ -18,7 +18,7 @@ These make something read as Conor's regardless of what it is.
 
 - **Contractions, always.** "It's," "I've," "don't," "can't." "I have found" sounds wrong in his voice.
 - **No em dashes** in anything written to or for Conor: periods, colons, or parentheses instead, and a comma only where it doesn't splice two sentences. Quoted text and code keep theirs.
-- **Spaces around slashes** between options: "AI / code," "pros / cons," "users / week."
+- **Spaces around slashes** between options: "AI / code," "pros / cons." A rate in UI copy reads "275 /week" (`references/ui-copy.md`).
 - **Short hyperlinks.** Link 1 to 3 words, the specific claim or number, not the sentence. "[4 in 10 trials](link) end before day three" is right. Linking the whole clause is hard to scan.
 - **Short to medium sentences.** Rarely over 25 words. A medium setup sentence, then a short punch. When one runs long, the next one is short.
 - **Fragments are fine.** "At least it has been for me." "No more, no less." They're part of the rhythm.
@@ -81,7 +81,7 @@ What it's not: academic, performative, preachy ("this is what I've found to work
 Same mechanics, different dial on personality.
 
 - **Essays and posts.** Full voice. Personal thread, an honest line or two, a quick soft close. Load `references/essays.md` and `references/samples.md` (his own unedited passages, to match the rhythm, never the lines) before writing one.
-- **Docs and specs.** Declarative and specific. Lead with the punch, kill LLM tells. Personality shows in directness and plain words, not asides. No people in critical context ("existing broken flow," not "flow built by [name]"). In a recommendations doc, title each theme with a short, plain name a reader gets at a glance ("Data Completeness," "Shared IDs," "Data Infra"), and let the bullets carry the recommendations. A title that states an action works only when it's one short, plain step ("Leave some shoppers out"); long or compound instruction titles ("Run analysis on a nightly copy, and pull everything else into it") and abstract ones ("Fix the data the app runs on") read as a wall of text. Under each theme, write case bullets (bold label, the gap in a sentence, then a concrete recommendation when we know enough or a short line ending in a linked "open question" when we don't), not a "why it matters" / "what we recommend" split, and keep only the key cases, one concept per bullet. Justify each recommendation by what the business or the data needs, never by how the doc is built ("the other bullets point to it" is circular), and say so when the real reason is weak. An Open Questions list keeps only the big unknowns, each a plain question a founder gets on first read; assume and drop the details. A table or grid that frames a page has to read without an explanation: say the relationship in a plain sentence first ("the obvious use is our own campaigns, the ambitious one is another industry"), and give every row, column and heading a name that makes sense to someone who's read nothing else, so no coined terms ("demand shadow"), half-sentences ("how much a campaign sells") or abstract axes ("inside / outside"). Write out the steps when one thing turns into another.
+- **Docs and specs.** Declarative and specific. Lead with the punch, kill LLM tells. Personality shows in directness and plain words, not asides. No people in critical context ("existing broken flow," not "flow built by [name]"). A recommendations doc follows `references/recommendation-docs.md`, read when writing one. A table or grid that frames a page has to read without an explanation: say the relationship in a plain sentence first ("the obvious use is our own campaigns, the ambitious one is another industry"), and give every row, column and heading a name that makes sense to someone who's read nothing else, so no coined terms ("demand shadow"), half-sentences ("how much a campaign sells") or abstract axes ("inside / outside"). Write out the steps when one thing turns into another.
 - **Slack.** Short and scannable, no filler like "the team discussed." Load `references/slack.md` for the formatting rules that bite.
 - **Product UI copy.** Labels, errors, empty states, confirmations. Plain first, personality last. Load `references/ui-copy.md`.
 - **Notes and recaps.** Functional. Clarity over style. No "I" in notes: say "we should," or cut the personal follow-up. Extract the insight, don't narrate the conversation.

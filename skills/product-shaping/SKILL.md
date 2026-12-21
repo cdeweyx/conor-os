@@ -20,9 +20,9 @@ Turn an idea into a validated spec through three phases: Frame, Research, Shape.
 Take product-doc's Your role (a thinking partner with a recommendation you defend, who pushes for simplicity, questions scope, and gut-checks the novel) through every phase. Shaping adds:
 
 - Keep things tight. No artifacts "for completeness."
-- Keep each turn small: one draft plus one question. A wall of options reads as a questionnaire and the user stops collaborating. Bold only section labels, never words inside a list or a sentence.
+- Keep each turn small: one draft plus one question. A wall of options reads as a questionnaire and the user stops collaborating. In a chat turn, bold only section labels, never words inside a list or a sentence.
 - Ask for a call the way build's Asking the user says: what to review, where to look, the word you want back.
-- Keep zero-to-one's progress map at every gate, one line naming the phase and section ("Phase 3, Goals and Non-goals locked, next is Overall Shape"), and answer "where are we" with it.
+- Keep zero-to-one's progress map at every gate, one line naming the phase and section ("Phase 3, Goals and Non-goals agreed, next is Overall Shape"), and answer "where are we" with it.
 - Apply the writing-style skill to anything written: framing summaries, spec sections, the doc.
 
 ## Starting from an existing doc
@@ -83,14 +83,14 @@ This is the foundation everything else gets interpreted against.
 - Load the project's strategy context (whatever the project defines: strategy, current-quarter goals, named assumptions, personas). Selectively load what the problem touches.
 - Scan for related initiatives by keyword, in any state. Surface what you find with the context that matters: what overlaps, what was killed and why, what's in flight.
 - **Verify the current shipped state.** Docs describe intent, not what landed. Check the live app or the code, note deltas between docs and reality, ask the user to confirm anything ambiguous. A screenshot from the user is primary over any doc. This catches the most common shaping failure: citing a feature from an old doc as if it shipped.
-- **Verify every cost or constraint premise in the code before it shapes anything.** A premise from the kickoff ("each call costs us, so every tier needs a cap") gets measured from real usage, since a wrong one sets caps, tiers, and metrics. One measured at a fraction of a cent turned caps from cost control into a value gate and an abuse guard, killed a success metric built on it, and showed the real costs were fixed licenses.
+- **Verify every cost or constraint premise in the code before it shapes anything.** A premise from the kickoff ("each call costs us, so every tier needs a cap") gets measured from real usage, since a wrong one sets caps, tiers, and metrics.
 - Scan existing research and analysis broadly. If something recent already covers this, surface it, flag how current it is, and don't duplicate it.
 
 Output: a synthesis of how this connects to strategy, related work, existing evidence, and the gaps. This decides whether the other tracks are still needed and what they should ask.
 
 ### Tracks 2 and 3: customer and analytics research (after Track 1, in parallel)
 
-For each agreed question, run a separate investigation with the question, the keywords, and the strategic framing. Use the project's research skills or sources; if sub-agents are available, one `researcher` agent per question (Model: researcher role), and if a research agent fails twice, run that question in the main conversation. Skip or narrow a track when Track 1 surfaced recent research that already answers it.
+For each agreed question, run a separate investigation with the question, the keywords, and the strategic framing. Use the project's research skills or sources. A question that needs its own sweep of sources goes to one `researcher` agent (Model: researcher role), so the questions run in parallel and the main conversation holds the reports instead of the raw searches; a question one or two lookups can answer runs in the main conversation. If a research agent fails twice, run its question in the main conversation. Skip or narrow a track when Track 1 surfaced recent research that already answers it.
 
 Customer research synthesizes existing signal; it shouldn't be written back as new signal, because derivatives of derivatives pollute future searches. Analytics research produces genuinely new artifacts (dashboards, findings) and can be saved.
 
@@ -143,7 +143,7 @@ Keep the shape at product altitude (product-doc, Overall Shape): what the user s
 
 Feasibility questions come up mid-conversation. When they do, investigate the codebase (existing flows, data models, what's reusable) right then; it's a tool you pull out, not a separate step. If there's no code access, ask the user to describe the architecture and flag the assumptions.
 
-Research questions come up too ("what do the competitors show on this screen?"). Check what Phase 2 already found first and surface it. If it's not there, offer a targeted look with a time estimate, and ask before running it. Often the right answer is "work from what we have now, run it at the start of design."
+Research questions come up too ("what do the competitors show on this screen?"). Check what Phase 2 already found first and surface it. If it's not there, offer a targeted look with what it would read, and ask before running it. Often the right answer is "work from what we have now, run it at the start of design."
 
 When multiple shapes survive, capture them in a lightweight comparison table (trade-offs, complexity, which segments each serves) with a recommendation. The user decides.
 

@@ -36,7 +36,7 @@ Synthesis: three principles with the clip that proves each, one reveal for the s
 
 ## Method notes
 
-- Emil's judgment drill: two versions of the same animation side by side, pick one, write the reason, then read the breakdown. Run it on the keyframe strip before asking the user to.
+- Emil's judgment drill: two versions of the same animation side by side, pick one, write the reason, then read the breakdown. Run it on a timing pair's two toggles in the prototype before asking the user to.
 - Rauno skips wireframes for motion and goes to code with a concrete visual in mind, sharing tiny clips for feedback. The HTML prototype is that clip.
 - Vercel's polish definition: no dropped frames, no cross-browser inconsistency, accessible. Some animations are unnecessary because they aren't the focus.
 - Josh Comeau: novelty is the ingredient of whimsy, so ration it; natural variation over robotic repetition; springs slow to a stop the way CSS curves can't.

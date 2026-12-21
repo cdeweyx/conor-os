@@ -26,7 +26,7 @@ box-shadow: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0
 box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px -1px oklch(0 0 0 / 0.08), 0 2px 4px 0 oklch(0 0 0 / 0.06);            /* hover */
 ```
 
-On a warm ground, swap the black for the ink so the shadow takes the surface's tint: `0 0 0 1px color-mix(var(--color-ink) 6%, transparent)` and so on down the stack. Vercel's raised card is the same shape, `0 0 0 1px #00000014` plus `0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a` ([design-bites, Vercel DESIGN.md](https://github.com/educlopez/design-bites/blob/main/design-mds/vercel.com/DESIGN.md)). Earns its place on the selected or hovered card, or a bordered button. Don't: "Never apply this to dividers" (better-ui), and never on every card; a shadow under everything is on the deny list and stays there.
+On a warm ground, swap the black for the ink so the shadow takes the surface's tint: `0 0 0 1px color-mix(var(--color-ink) 6%, transparent)` and so on down the stack. Vercel's raised card is the same shape, `0 0 0 1px #00000014` plus `0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a` ([design-bites, Vercel DESIGN.md](https://github.com/educlopez/design-bites/blob/main/design-mds/vercel.com/DESIGN.md)). Earns its place on the selected or hovered card. Don't: "Never apply this to dividers" (better-ui), and never on every card; a shadow under everything is on the deny list and stays there.
 
 The layered stack is for the one thing that floats: a popover, a menu, a dialog. Comeau's rules are that every shadow on the page shares one ratio, the vertical offset is about twice the horizontal, offset grows with blur, and the shadow is tinted toward the surface ([Designing Shadows](https://www.joshwcomeau.com/css/designing-shadows/); Looijesteijn, "the color of the shadow should be based on the color of the surface on which it's rendered", [Shadows have colors](https://www.kooslooijesteijn.net/blog/shadows-have-colors)). When the ink token is warm, the tint comes free.
 
@@ -35,7 +35,7 @@ box-shadow: 0 1px 1px color-mix(var(--color-ink) 4%, transparent), 0 2px 2px col
             0 8px 8px color-mix(var(--color-ink) 4%, transparent), 0 0 0 1px color-mix(var(--color-ink) 8%, transparent);
 ```
 
-Earns its place on overlays only, which is DESIGN.md's elevation rule already; a hovered card takes the lighter stack above (`checks.md`, Shadows). Don't: black at 0.2 with a 20px blur (the 2019 Material card), or blur with no offset. Run Comeau's [Shadow Palette Generator](https://www.joshwcomeau.com/css/introducing-shadow-palette-generator/) once with the product's ground color and paste the three results into DESIGN.md's elevation section.
+Earns its place on overlays only, which is DESIGN.md's elevation rule already; a hovered card takes the lighter stack above (`checks.md`, After each revision). Don't: black at 0.2 with a 20px blur (the 2019 Material card), or blur with no offset. Run Comeau's [Shadow Palette Generator](https://www.joshwcomeau.com/css/introducing-shadow-palette-generator/) once with the product's ground color and paste the three results into DESIGN.md's elevation section.
 
 ## Inset top highlight and top-lit edge on filled controls
 

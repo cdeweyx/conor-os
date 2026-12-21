@@ -36,6 +36,7 @@ A move from another host compares more than status and certificate with today's 
 - **Headers and redirects:** HSTS, the apex/`www` canonical redirect, and http to https, each matched to today's host. On one launch day the Worker sent no HSTS and didn't redirect the apex to `www`, as Netlify had; both moved to zone settings (HSTS, Always Use HTTPS, a Single Redirect rule). The cutover issue names who sets each, since the epic's "HSTS intact" line had no owner.
 - **Every guard the plan credits** (rate limit, honeypot, origin check), with a real burst or request, not a dry run or unit tests: a rate-limit binding once deployed and never answered 429.
 - **The old site's head and root assets,** diffed against the new site: favicon and apple-touch-icon, robots, feeds, sitemap, slashless paths. A rebuild once went live without a favicon, since no issue owned it and no per-issue review could see it.
+- **The rollback once the old host retires.** The rollback doc names every automation that redeploys `main` (a scheduled sync, a CMS publish hook, a push deploy), since any of them undoes a host-level rollback. The rollback is then two steps: roll the host back, then revert on `main` before the next trigger fires. On one site, the hourly sync and a CMS publish both redeploy the head, so `wrangler rollback` alone lasted under an hour.
 - **A canonical link on every page,** with workers.dev turned off or pointing at it: a rebuilt site had none while workers.dev served every page, found only on launch day.
 
 ## Faster next time

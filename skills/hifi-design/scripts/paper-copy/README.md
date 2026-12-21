@@ -12,7 +12,7 @@ Scripted copies between Paper files over Paper Desktop's local MCP server (`pape
 
 A board restores from files alone: save its `get_jsx` plus meta (frame computed styles and height mode, size, position, the full tree summary) and answer `copy_boards.copy_one`'s live reads from them. Proven at 0 px, a photo aside (it resamples).
 
-Paper's response shapes drift: in December 2026 the file header went to one line and `get_tree_summary` and `get_node_info` moved to `nodeIds` arrays. When a call breaks, probe it with `python3 -I paper.py <tool> '<json args>'` on a file you only read, and fix the script here, never with a shim in the project, so the next product gets the fix too.
+Paper's response shapes drift: in December 2026 the file header went to one line and `get_tree_summary` and `get_node_info` moved to `nodeIds` arrays. When a call breaks, probe it with `python3 -I paper.py <tool> '<json args>'` on a file you only read, and fix the script here, never with a shim in the project, so the next product gets the fix too. Later that month node ids went from a prefix, a dash and a number to bare `a1ZYA`, so the id pattern matched nothing and every copied layer came out as a generic Frame or Text. `NID` in `copy_boards.py` now matches both, and `ids_to_layer_names` stops the copy when a board parses no layer names, so the next id change fails loudly instead of copying nameless layers. It keeps any id the markup points at (an SVG gradient's `url(#g1)`), since a bare id looks like a node id. Later still, `get_jsx` started rejecting `includeNodeIds` and printing ids by default, so both scripts dropped the flag.
 
 Env: `SRC_FILE`, `DST_FILE`, `SRC_PAGE`, `DST_PAGE`, and `PAPER_READONLY_FILE` for a source file whose size warning is expected.
 

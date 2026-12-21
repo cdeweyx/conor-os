@@ -7,7 +7,7 @@ Sources, for when a section needs more depth: Daniel Jackson's *The Essence of S
 ## Where it lives
 
 - **Notion (the product doc's design page):** posture, nouns, verbs. Text and tables, commented on like the rest of the doc.
-- **Paper (one "Grammar" artboard on the Explorations file):** the layer stack drawn as an exploded stack with its token table, and the beats as a strip of small gray-box frames, numbered, one caption each. Lo-fi rules hold: gray boxes, one font, no color.
+- **Paper (one "Grammar" artboard on the Explorations file, or the one file on a small product):** the layer stack drawn as an exploded stack with its token table, and the beats as a strip of small gray-box frames, numbered, one caption each. It's a diagram, not a screen: gray boxes, one font, no color (a wireframe round is medium-fi; wireframe-explorations).
 - **Not an interactive page.** The beats become the step list of the prototype at motion-design; that's where they move.
 
 ## The five sections

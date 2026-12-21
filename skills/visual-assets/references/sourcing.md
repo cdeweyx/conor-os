@@ -1,6 +1,6 @@
 # Sourcing: models, open sets, servers, licenses
 
-Facts rot; check the link before relying on a price or a plan. Ranked for a palette-locked, monochrome-plus-accent product.
+Facts rot: the model names, versions and prices below are as of December 2026 for raster (September 2026 for the rest), so check the link before relying on one. Ranked for a palette-locked, monochrome-plus-accent product.
 
 ## Vector, in order of preference
 
@@ -12,12 +12,12 @@ Facts rot; check the link before relying on a price or a plan. Ranked for a pale
 
 ## Raster, when approved
 
-- FLUX.2 (pro, flex, klein): documented hex binding and a JSON palette field, 4MP, open weights for klein. Best for palette-locked abstract heroes. Built into Paper. https://docs.bfl.ai/guides/prompting_guide_flux2
-- Nano Banana 2 and Pro (Gemini image models): best value, conversational edits, 4K, three style refs; no transparent output. Nano Banana Pro is built into Paper.
-- GPT Image 2.5: best editing and text, transparent output, obedient to strict prompts, glossy by default. Around $0.05 per medium image.
-- Ideogram 4.0: first-class palette parameter (16 hex), best typography; open weights are non-commercial.
-- Seedream 5.0 Pro: layered transparent PNG output for compositing.
-- Midjourney V8.2: still the aesthetic leader, style references lock a look; no API and automation is banned, so hand-run only.
+- FLUX 3.1 (GA Dec 3): 10 reference images, 4K. FLUX.2 (pro, flex, klein) is still supported and is the one with a hex prompting guide and a JSON palette field; the guide says to check output, so treat hex as a strong hint, not binding. Open weights for klein. Best for palette-locked abstract heroes. FLUX.2 is built into Paper. https://docs.bfl.ml/release-notes.md
+- Nano Banana 3 (Gemini, Dec 8): best value at about $0.034 per 1K image, conversational edits, up to 14 reference images, layered SVG output. Nano Banana Pro is built into Paper. https://aistudio.google.com/docs/image-generation
+- GPT Image 2.5 and 2.6: best editing and text, transparent output, obedient to strict prompts, glossy by default; 2.6 adds SVG and GIF output. $30 per 1M image output tokens. Leads the arena board, whose votes reward the polished look we avoid.
+- Ideogram 4.5 (edit-focused): best typography; 4.0 has a first-class palette parameter (16 hex), unverified on 4.5; open weights are non-commercial.
+- Seedream 5.5: layered transparent PNG output for compositing.
+- Midjourney V9 (Dec 9): still the practitioner pick for taste, style references and moodboards lock a look; no API and automation is banned, so hand-run only. Low `--stylize` and `--raw` cut the default polish.
 - Cheapest via API: FLUX.2 klein, then Recraft Utility, then Seedream Lite. Best license: Adobe Firefly (indemnified), then the OpenAI API.
 - Paper's built-in generation (Pro plan) covers Flux 2, Nano Banana Pro, OpenAI Image Edit, Seedream, Recraft V4.1, and Quiver; it counts against the user's usage, so it stays off until they say on.
 
@@ -33,7 +33,7 @@ Facts rot; check the link before relying on a price or a plan. Ranked for a pale
 - Open Peeps and Open Doodles: CC0, black-and-white hand-drawn, modular. Best style match for a monochrome product. https://www.openpeeps.com/ , https://www.opendoodles.com/about
 - Humaaans: CC0, flat two-tone layered figures. https://www.humaaans.com/
 - unDraw: free, recolor allowed, softer SaaS look; sparingly. https://undraw.co/license
-- Lucide (ISC) and Phosphor (MIT): icons at 96 to 240px for big iconography; Phosphor at one weight reads more chosen than Lucide.
+- Lucide (ISC): icons at 96 to 240px for big iconography, its strokes re-weighted to the piece. Phosphor (MIT) stays at 32px (above), where one weight reads more chosen than Lucide.
 - Skip Absurd Design and Streamline Free (attribution required on free tiers).
 
 ## Open-collection pictures (from taste-skill `references/imagery.md`)
@@ -47,7 +47,7 @@ When a visual needs a real picture the product doesn't have (its place, old maps
 
 ## MCP servers and skills worth having
 
-- Recraft remote MCP for vector spots; fal.ai MCP for everything else through one key (FLUX, Recraft, Ideogram, video, 3D). Skip Midjourney bridges (ToS), svgo and ImageMagick MCPs (Bash does it).
+- Recraft remote MCP for vector spots; fal.ai MCP for everything else (FLUX, Recraft, Ideogram, video, 3D), now OAuth: `claude mcp add --transport http --scope user fal https://mcp.fal.ai/mcp-relay`. BFL has its own MCP at https://mcp.bfl.ai. Skip Midjourney bridges (ToS), svgo and ImageMagick MCPs (Bash does it).
 - Prompting references: replicate/skills prompt-images (Apache 2.0) is the best general image-prompting doc; wuyoscar/GPT-Image2-Skill has 163 gallery prompts including data visualization and brand systems.
 - 3D only if a product needs it: Spline V2 with its MCP and pre-rendered WebP, blender-mcp as the free route. Not for a data tool.
 

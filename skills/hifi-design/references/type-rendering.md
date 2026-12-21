@@ -1,6 +1,6 @@
 # Type rendering
 
-How text actually renders in the browser, which a canvas can't show. DESIGN.md decides the faces, sizes, and tracking. This covers what happens to them in code. Read it before writing the `ui/` spec, and on every polish pass. From jakubkrehel/skills `better-typography` (MIT).
+How text actually renders in the browser, which a canvas can't show. DESIGN.md decides the faces, sizes, and tracking. This covers what happens to them in code. Read it before writing the `ui/` spec. From jakubkrehel/skills `better-typography` (MIT).
 
 ## Wrapping
 
@@ -35,13 +35,13 @@ A truncated value needs a way back to the full text (a tooltip, a detail view, a
 - **Buttons and badges:** `text-box: trim-both cap alphabetic` trims the space a font reserves above and below its letters, so text sits centered. It's a progressive enhancement.
 - **Underlines:** `text-underline-position: from-font` and `text-decoration-thickness: from-font`. A dotted underline hints at a defined term.
 - **Case:** store natural case and use `text-transform`, so copy and screen readers get the real words.
-- **Punctuation:** curly quotes, en dashes in ranges, the `…` character, and `&nbsp;` in values like `10 km`. Code keeps straight quotes.
+- **Punctuation:** curly quotes, en dashes in numeric ranges (a date range reads "Dec 7 to 13", writing-style's `ui-copy.md`), the `…` character, and `&nbsp;` in values like `10 km`. Code keeps straight quotes.
 - **Selection:** `user-select: none` only on drag or gesture surfaces.
 - **Decorative text:** CSS, not images, so it stays selectable.
 
 ## Inputs on iOS
 
-iOS zooms when input text is under 16px. Either size up on mobile (`text-base sm:text-sm`) or keep `font-size: 16px` and render smaller with a transform on a transparent input, with a wrapper drawing the field. Pick one per product.
+iOS zooms when input text is under 16px. Either size up on mobile (16px below the small breakpoint, the design's size above it) or keep `font-size: 16px` and render smaller with a transform on a transparent input, with a wrapper drawing the field. Pick one per product.
 
 ## Where our rules win
 

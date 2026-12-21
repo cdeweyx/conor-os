@@ -15,4 +15,6 @@ The taste critic scores a contact sheet and stills on each line, yes or no, then
 
 11. Serves the brief. For a signature moment, it delivers what the brief asks the viewer to feel (rich, wow, a thing worth watching twice). Restraint that loses the brief is a fail, not a pass.
 
+12. Reads. Motion whose job is to be seen (a scene's rows, a signature moment, a hero's idle life) reads at normal viewing: someone at the default width and speed can point to it without being told where to look. Built to spec but barely visible fails; in a build review that's a P1 when it's invisible and a P2 when it's weak. Linear's bar (most people don't notice) is for a UI change, not a scene that's meant to feel alive.
+
 Bonus, for a signature moment: it couldn't belong to another product, and a user would describe it to someone else.

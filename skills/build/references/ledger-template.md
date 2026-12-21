@@ -1,6 +1,6 @@
 # Ledger template
 
-One file per milestone, `docs/build/ledger-M<n>.md` (`docs/build/go-live/ledger-M<n>.md` for zero-to-one's Go live project, which numbers its milestones afresh), landed on `main` between merges or with the close issue (SKILL, Roles). It's the lead's memory across compaction, the source of the digest, and the skill's input at the pause. Its Squash sha column is what the close reviews.
+One file per milestone, `docs/build/ledger-M<n>.md` (`docs/build/go-live/ledger-M<n>.md` for zero-to-one's Go live project, which numbers its milestones afresh), landed on `main` between merges or with the close issue (SKILL, Roles). It's the lead's memory across compaction, the source of the digest, and the skill's input at each skill pause and the end-of-build sweep. Its Squash sha column is what the close reviews.
 
 ```markdown
 # Ledger: M<n> [name]
@@ -12,7 +12,7 @@ Started [date]. Demo script `docs/build/demo-M<n>.md`.
 | Keys | Title | Squash sha | Lines | Check time | Approach | Review rounds | Peak ctx | Notes |
 |---|---|---|---|---|---|---|---|---|
 
-Peak ctx is the largest context any implementer on the issue reached, across every round: the max of `input_tokens + cache_read_input_tokens + cache_creation_input_tokens` over its transcript's calls (`subagents/agent-<id>.jsonl`). It's how the pause sees whether issues are sized small enough; past 400k, say why in Notes.
+Peak ctx is the largest context any implementer on the issue reached, across every round: the max of `input_tokens + cache_read_input_tokens + cache_creation_input_tokens` over its transcript's calls (`subagents/agent-<id>.jsonl`). It's how the end-of-build sweep sees whether issues are sized small enough; past 400k, say why in Notes.
 
 ## Batch checks
 
@@ -49,10 +49,10 @@ One line per bug that merged past its issue's review, with every issue it traces
 **Per issue:** the check line that proves its done criteria.
 **Decisions made outside the briefs:** from the rulings.
 **Review:** findings rejected and why; findings parked; findings already gone on current `main`.
-**Drift:** the milestone-mode drift lens, in a few lines.
+**Drift:** the milestone-mode drift lens, in a few lines (a hardening close only).
 **Look here first:** the two or three things most likely to be wrong.
 
 ## For the skill
 
-What would make the next milestone run better: a dispatch prompt that needed changing, a hook or script fix, a check that ran slow and where its time went (the lock, the machine, a re-run), where the lead wasted context, what the user's notes caught that the agents missed.
+What would make the next milestone run better: a dispatch prompt that needed changing, a hook or script fix, a check over its budget and which tests to delete or move, where the lead wasted context, what the user's notes caught that the agents missed.
 ```

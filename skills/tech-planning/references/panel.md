@@ -13,6 +13,7 @@ Mechanical, fix what fails:
 - Every milestone has a done state, a check, an effort tag, and a risk driver.
 - Every product goal maps to a milestone; no milestone serves a non-goal.
 - Every "for tech planning" item (or, without that toggle, every gap from step 1) became a D-n, a constraint from an interview answer, or an open question with its disposition (resolved, parked, or named in a milestone).
+- Every sort the plan states is run over the real rows and diffed against Final's drawn order, every tie listed with the tie-break that settles it.
 - No file names in the body.
 - No open decision inside a milestone.
 - Body under 2,500 words.

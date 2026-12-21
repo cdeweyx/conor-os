@@ -27,10 +27,12 @@ The strings a newcomer meets first (the front door, the primary action, a pendin
 - **Errors say how to fix it, beside what broke:** "Enter a date as MM/DD/YYYY", not "Invalid date". No blame, no "oops", no exclamation marks. If the same error keeps firing, change the interaction.
 - **Undo beats confirmation** when the action is reversible and frequent: act at once, then "Project archived. Undo".
 - **Confirm first** when it can't be undone, affects other people, or destroys many things. The title names the action and object ("Delete 'Q3 report'?"), the body says what's lost with counts, and the buttons are verb plus object, never Yes and No.
-- **Empty states point forward:** say what goes here and offer one next action. A filtered empty state is generic and can be light ("No bookmarks match. Isn't it peaceful?"), with a way out; it doesn't echo the query. Don't park information there, since it disappears once content exists.
+- **Empty states point forward:** say what goes here and offer one next action. A filtered empty state is generic and can be light ("No bookmarks match. Isn't it peaceful?"), with a way out; it doesn't echo the query. Don't park information there, since it disappears once content exists. A filter that empties one group of a grouped list leaves that group blank under its label, with no "No runs in December yet" line.
 - **Placeholders show an example** in the accepted format, never an instruction.
 - **Status strings run parallel:** "Saving changes…" resolves to "Changes saved". A partial result gives both counts: "9 of 12 files uploaded. Retry 3 failed files".
 - **The category's slogans are jargon:** a word the niche's marketing leans on reads as a buzzword in the product, even when a voice round liked it. Say what the tool does in the reader's own words.
+- **A metric's subtitle says what the number was before,** as a value and a when ("52.6 in June 2024", "19h 12m the 4 weeks before (−2%)"), or names its parts ("Fitness 30.5, fatigue 12.5"). A benchmark ("Against the WHO's 150"), a definition ("Time in zone 1, the easiest") or a tautology tells the reader nothing about their number, and no subtitle opens with "Against".
+- **Rates, dates and units:** a rate's unit reads "/week" ("275 /week"), never "a week". Every date is month first ("Thu Dec 3", "Dec 7 to 13"), never day first ("Thu 3 Dec", "7 to 13 Dec"). Time reads "1:54 pm", and units are US (miles, pounds, °F).
 - **One capitalization per element type.** Sentence case unless the project says otherwise.
 - **Build strings whole:** no sentence assembled around a variable, and plurals through `Intl.PluralRules`, not `n === 1 ? "" : "s"`. "1 members" is the classic break.
 

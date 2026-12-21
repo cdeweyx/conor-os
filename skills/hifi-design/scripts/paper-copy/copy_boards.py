@@ -67,7 +67,27 @@ def save_state(st):
     STATE.write_text(json.dumps(st, indent=1, ensure_ascii=False))
 
 
-LINE = re.compile(r'^(\s*)(\w+) "(.*)" \(([A-Za-z0-9]+-\d+)\) ')
+# Node ids: a prefix, a dash and a number until December 2026, then bare ("a1ZYA"); match both.
+NID = r"[A-Za-z0-9]+(?:-\d+)?"
+LINE = re.compile(r'^(\s*)(\w+) "(.*)" \((' + NID + r')\) ')
+
+
+def ids_to_layer_names(jsx, names, src_id):
+    """Swap each node id for its layer name. Stop when no names parsed, since every
+    layer would copy as a generic Frame or Text. An id the markup points at (an SVG
+    gradient's url(#g1) or href="#g1") isn't a node id, so it stays."""
+    if not names:
+        raise RuntimeError(f"{src_id}: no layer names parsed; the tree-summary line or node id format drifted")
+
+    def rename(m):
+        nid = m.group(1)
+        if nid in names:
+            return f' layer-name="{htmlmod.escape(names[nid], quote=True)}"'
+        if re.search(r'(?:url\(#|href="#)' + re.escape(nid) + r'[)"]', jsx):
+            return m.group(0)
+        return ""
+
+    return re.sub(r' id="(' + NID + r')"', rename, jsx)
 
 
 def names_of(node_id, out):
@@ -171,16 +191,10 @@ SKIP = {"position", "left", "top", "right", "bottom", "height", "width"}
 def copy_one(src_id, info, dst_page, st):
     name = info["name"] + SUFFIX
     cs = jbody(call("get_computed_styles", {"fileId": OLD, "nodeIds": [src_id]}))["styles"][src_id]
-    jsx = body(call("get_jsx", {"fileId": OLD, "nodeId": src_id, "includeNodeIds": True})).strip()
+    jsx = body(call("get_jsx", {"fileId": OLD, "nodeId": src_id})).strip()  # ids print by default since December 2026; includeNodeIds is now rejected
     names = names_of(src_id, {})
 
-    def rename(m):
-        nid = m.group(1)
-        if nid in names:
-            return f' layer-name="{htmlmod.escape(names[nid], quote=True)}"'
-        return ""
-
-    jsx2 = re.sub(r' id="([A-Za-z0-9]+-\d+)"', rename, jsx)
+    jsx2 = ids_to_layer_names(jsx, names, src_id)
     with tempfile.TemporaryDirectory() as td:
         Path(td, "in.jsx").write_text(jsx2)
         subprocess.run([sys.executable, "-I", CONVERTER, f"{td}/in.jsx", f"{td}/out"], check=True,

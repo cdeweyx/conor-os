@@ -14,13 +14,15 @@ Rules an agent can apply, condensed from the design research. Numbers are starti
 8. What the premium sites actually ship
 9. Custom glyphs
 
+Pixel-art scenes is the last section, cited by name.
+
 Explainer diagrams, the SVG part contract, and the technical stroke preset are in `explainers.md`.
 
 ## 1. Generative fields (random walks, flow fields)
 
 - Generate, don't draw. Seeded numpy or plain-Python walks; the seed is part of the asset.
 - Simplify then smooth: Ramer-Douglas-Peucker at about 0.5 to 1.5px, then Catmull-Rom to cubic Bezier so every point stays on the line. One path per walk, coordinates rounded to integers or one decimal. Chaikin is the cheap alternative.
-- Three weights, no more: field 0.6px, envelope 0.8px, hero 2px. The hero at three times the field reads as intent; 1.5 times reads as noise. Round caps and joins.
+- Three weights, no more: field 1px, envelope 1.5px, hero 3px (nothing under 1px at 1x, by the scorecard). The hero at three times the field reads as intent; 1.5 times reads as noise. Round caps and joins.
 - Depth by pre-blended lightness at full opacity. Blend three grays against the ground (on #FBFAF7: #ECEAE4, #DEDBD3, #CFCBC1) and assign by rank. Stacked transparency makes false darker colors at every crossing.
 - Taper only the hero: a filled polygon from a width profile, or three stroked segments of rising width when a polygon is too heavy.
 - One terminal marker: a dot with a ground-colored ring on the hero tip, a hairline baseline, nothing on field lines.
@@ -41,7 +43,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 ## 3. Illustration
 
 - Primitives, not paths: circles, rects, ellipses, polygons, short paths. Dense coordinate data fails in every model. https://chat2svg.github.io/
-- Three named groups (background, midground, foreground), five hues max, opacity variants before new colors, one stroke width. https://0xdoublemoon.github.io/tools/2026/06/04/svg-skills.html
+- Three named groups (background, midground, foreground), five hues max, pre-blended lightness variants of a hue before new colors, one stroke width. https://0xdoublemoon.github.io/tools/2026/06/04/svg-skills.html
 - Palette as role slots: each part takes a role (main, highlight, tint, positive, alert, deep), never a hex, and the roles map to DESIGN.md tokens, so a brand swap repaints a whole set in one edit (from kelvinkn17 fun-isometric).
 - Render, look, critique, revise, with a stop. The agentic-pelican lesson: know when to stop adding detail.
 - People and hands: don't draw them. Open Peeps, Open Doodles, Humaaans (all CC0) recolored to ink and accent; unDraw sparingly (softer, SaaS-looking). Lucide at 96 to 240px for big iconography.
@@ -68,7 +70,7 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 ## 6. Raster pipeline (only when approved)
 
 - Style anchor: one fixed paragraph reused verbatim (FIXED: ground hex, accent hex, linework, one light source; FLUID: the subject). Models can't invent and remember at once.
-- Palette lock: FLUX.2 binds hex codes and takes a JSON palette field; Ideogram 4 has a first-class palette parameter; Recraft palettes enforce. Everything else: generate near-monochrome and recolor.
+- Palette lock: FLUX.2 takes hex codes and a JSON palette field (a strong hint, so check the output); Ideogram 4 has a first-class palette parameter; Recraft palettes enforce. Everything else: generate near-monochrome and recolor.
 - Recolor: `scripts/print-picture.py duotone` (it needs no ImageMagick; with ImageMagick, `magick in.png -colorspace gray +level-colors "#1C1B18","#FBFAF7" out.png` for a duotone onto paper; `magick in.png -remap palette.png out.png` for a hard snap).
 - Negative constraints: state the positive invariant ("flat matte surfaces") rather than naming what you don't want; naming it puts it in the image.
 - References: index them and say what each does ("style of image 1, object from image 2"); three to five refs, weighted.
@@ -87,8 +89,6 @@ Explainer diagrams, the SVG part contract, and the technical stroke preset are i
 ## 8. What the premium sites actually ship
 
 Stripe's hero is a WebGL shader over 150 inline SVGs. Vercel stacks six layers, vector first paint, shader last. Linear has 219 SVGs and no canvas; depth from a surface ladder and hairlines. Nobody ships a pure generative SVG hero. The premium feel is a small vector layer under CSS with strict weight and lightness discipline, one confident decorative move, and typography doing the heavy lifting. https://rauno.me/craft/vercel
-
-Explainer diagrams, the SVG part contract, and the technical stroke preset are in `explainers.md`.
 
 ## 9. Custom glyphs: construct, render, check
 
@@ -115,6 +115,8 @@ From a two-lane research pass on pixel-art city scenes. The main sources are [Sl
   - Each building has two faces 20 to 30 L* apart.
   - Glow is three stepped colors (core, mid, halo), never a blur.
   - A 1px rim light in the light's color replaces outlines.
+  - A fix never flattens a large mass to one tone to kill its noise. Remap it onto a short ramp, since a flat mass reads as a hole.
+  - A light the composition depends on sits inside the primary crop, not only in the wide master.
 - **Depth:** 5 planes about 10 L* and 10 to 15 degrees of hue apart. Far planes get 1 to 3 colors, low contrast, cool tones and no windows.
 - **Clusters and lines:**
   - Lines run at 0, 45 or 90 degrees, or in even runs.
@@ -131,5 +133,10 @@ From a two-lane research pass on pixel-art city scenes. The main sources are [Sl
   - Reflections are about half the source height. Ripples move 1 pixel at most.
 - **Route:** for themeable scenes, keep a script but paint into an indexed pixel buffer with hand-authored stamps, and export SVG per theme. Plain snapped vector shapes stay flat. Image models can't hold landmarks or matching themes.
 - **Extending a shipped scene** (a wider camera, flanks beside a strip whose middle must stay cell for cell): quiet ends come from fewer props and a roofline stepping down to the edges, never from one stamp repeated. Mix the kinds the way the shipped stretch does. A kind whose floors count up from the ground puts every window row and stoop on one beat across a run of it, and critics read that as tiling. Use a kind at most once per extension. On the two sides of a centered focal point, differ in kind at every position, since a phone shows both ends at once and a mirror reads as copy and paste. The generator checks the middle against the shipped generator cell for cell at every state, with a row that fails at a one-cell offset.
+  - **Widening a locked frame** (a crop shown to the user, now wider): paint the locked generator's own world through the same camera made wider, and assert 0 px changed in the locked area before anything else runs. Then hunt the locked generator for edge treatments (a cut, fade or trim at its old frame edge), since each one seams at the old edge once the frame runs past it; patch them at load, never in the reference's file.
+  - **Branch on a flag, not on width.** A crop rendered from a slightly wider scene (W + 2 for the edge trim) crosses a width threshold before the crop does, so set a flag on the scene when it's built and branch every theme and guard on that.
+  - **Relighting by color needs a place.** Two parts that share a hex (sky and glass) both move when one is relit, so bound each color rule to the rows and columns where it applies.
+  - **New things entering at the frame edge** take the values of the plane they sit in (a far tower gets the skyline's tones, not its near-face ones), and each theme's per-part passes (night panes, glints) get a guard so they don't land on it.
 - **A generator folder names its module type:** it carries its own `package.json` (`"type": "commonjs"` or `"module"`), since a repo that later goes ESM breaks a CommonJS generator in place. A read-only reference generator loads by compiling its source as CommonJS, never by editing it.
+- **Seasonal overlays** (snow, strung lights, wreaths on a shipped night): snow lies in lumps of 3 to 6 cells in three tones with bare cells between, so no cap reads as a ruled row, and never at quay or water level. Falling snow's value follows its depth: the near flakes (2 x 2) are one solid tone and the brightest, the mid flakes a step below, the far flakes (1 cell) within about 10 L* of the sky, or the far ones read as stars and the near ones as gray chips. A hanging string is a curve with a flat bottom run and steps that lengthen toward its pins, never a straight run of single-cell 45-degree steps, which reads as a truss, and never a straight bead row, which reads as a ruled line. Space bulbs at the scene's own lamp spacing or wider, so the subject's light still wins the squint. Decoration on a near cluster thins until each piece reads alone (a tree as a pine with its lights covered, a wreath clear of every window). The overlay adds cells as its direction; its polish rounds fix it by cutting or reshaping its own cells, never by adding a pattern (`hifi-design`'s remove-only rule for generated art).
 - **Leave room for motion:** keep the same shapes in both themes, one cell per light, and separable layers, so window twinkle, water shimmer and a theme-toggle sunrise can be added later.

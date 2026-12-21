@@ -1,6 +1,6 @@
 # Preferences
 
-The user's picks from past plans, so the next plan starts from them. Add at every checkpoint.
+The user's picks from past plans, so the next plan starts from them. Add at every skill pause.
 
 ## Across projects
 - Hosting: Cloudflare by default (Workers, Containers when a process needs a runtime Workers lack, R2, Cron Triggers, Access, Registrar). Not Netlify ("I don't love it"), and don't propose a host the user hasn't used without asking first. The lead runs the domain, Access, R2 and deploy setup by build's `references/hosting-setup.md`, and the user gives only credentials and the registrar step; the plan's hosting milestone cites it.

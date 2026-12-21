@@ -46,7 +46,7 @@ Full-detail notes, structured so someone who missed the meeting gets the whole p
 ```
 
 - **Organize by topic, not chronology.** Group related discussion even when it was spread across the meeting.
-- **3 to 6 sections.** Fewer is better. Headers name the topic, not its status or priority.
+- **3 to 6 sections** (a supplied agenda's sections win). Fewer is better. Headers name the topic, not its status or priority.
 - **Sub-bullets are for supporting material**, not for continuing the parent thought.
 - **Action items are always last before the appendix**, every item with a bolded owner. If the meeting produced no new assignments, skip the section rather than re-broadcasting what everyone already owns.
 - **The appendix always includes the source link** when there is one.

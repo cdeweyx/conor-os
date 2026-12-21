@@ -8,13 +8,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from paper import call
-from copy_boards import body, jbody, names_of, OLD, NEW, CONVERTER
+from copy_boards import body, jbody, names_of, ids_to_layer_names, OLD, NEW, CONVERTER
 
 src, dst = sys.argv[1], sys.argv[2]
-jsx = body(call("get_jsx", {"fileId": OLD, "nodeId": src, "includeNodeIds": True})).strip()
+jsx = body(call("get_jsx", {"fileId": OLD, "nodeId": src})).strip()  # ids print by default since December 2026; includeNodeIds is now rejected
 names = names_of(src, {})
-jsx2 = re.sub(r' id="([A-Za-z0-9]+-\d+)"',
-              lambda m: f' layer-name="{htmlmod.escape(names[m.group(1)], quote=True)}"' if m.group(1) in names else "", jsx)
+jsx2 = ids_to_layer_names(jsx, names, src)
 with tempfile.TemporaryDirectory() as td:
     Path(td, "in.jsx").write_text("<div>" + jsx2 + "</div>")
     subprocess.run([sys.executable, "-I", CONVERTER, f"{td}/in.jsx", f"{td}/out"], check=True, capture_output=True, text=True)

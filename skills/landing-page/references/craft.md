@@ -59,7 +59,7 @@ Values measured from the live CSS and markup of Linear, Vercel, Stripe, Raycast,
 ## Bento and feature sections
 
 - A bento earns its place when tile size encodes priority: one lead tile at twice the width holding a real crop, two to five supporting tiles, each with a miniature UI drawing in one stroke color (Attio), one glow behind the whole grid. Equal tiles of icon plus sentence is the generic version.
-- At least one feature section isn't a card grid: a numbered mono-eyebrow list with no icons (Lemon Squeezy), or hairline rows with a small image left and text right (Square).
+- At least one feature section isn't a card grid: a numbered list with no icons where the sequence is real (Lemon Squeezy), or hairline rows with a small image left and text right (Square).
 - Photography only for a physical product or a people-led brand, and then lit, not stock. Developer tools in the tier ship none.
 
 ## Video, logos, testimonials, OG

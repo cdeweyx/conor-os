@@ -15,7 +15,7 @@ A well-formed ramp has four properties ([palette-generation.md](https://raw.gith
 
 Both ends "stop short of pure black and white, which cannot carry hue at all." Never compute a ramp by eye; culori, colorjs.io, or chroma.js interpolate in a perceptual space and emit the project's notation. "Neutrals carry the most roles, so they need the most steps. Never generate fewer neutral steps than accent steps." ([palette-structure.md](https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-colors/palette-structure.md))
 
-Against DESIGN.md: agrees on OKLCH derivation and one job per step (paper, line, ink-3, ink-2, ink). It extends it in one place. DESIGN.md says "even lightness steps"; better-colors says the light end is denser, because that's where surfaces live. The three surface tones in `light-depth.md` (ground, raised, sunken) sit within a few percent of lightness while the text steps sit far apart, so the ramp is dense at the top and sparse below. Write it that way in the Ramps section rather than as one even scale.
+Against DESIGN.md: agrees on OKLCH derivation and one job per step (paper, line, ink-3, ink-2, ink). The template's ramp line takes one thing from it: the light end is denser, because that's where surfaces live. The three surface tones in `light-depth.md` (ground, raised, sunken) sit within a few percent of lightness while the text steps sit far apart, so the ramp is dense at the top and sparse below, never one even scale.
 
 ## Gradient interpolation
 
@@ -31,7 +31,7 @@ Against DESIGN.md: gradients are on the deny list, so this rule reaches only two
 
 "A pure gray ramp is a perfectly good default." Tinting it "is a stylistic option, not a correction. A trace of the accent, a few percent of its vividness, puts the grays in the same family as the accent rather than merely coexisting with it. Enough to measure, not enough to name." "Warm neutrals, hue toward orange, read approachable and editorial; cool ones, toward blue, read technical and precise. Whichever you pick, including none, hold it across the whole ramp. A warm gray border on a cool gray background is visible even when neither color is nameable alone." ([palette-structure.md](https://raw.githubusercontent.com/jakubkrehel/skills/main/skills/better-colors/palette-structure.md))
 
-Against DESIGN.md: DESIGN.md is stricter. Its grays sit at 3 to 6% saturation in one hue family, and "pure grays read unfinished" is a check in `checks.md`, so the tint isn't optional here. The one contradiction is the accent: better-colors tints toward the accent hue, while the taste interview picks warm or cool grays on their own, so warm grays can sit under a cool blue accent. That's a taste call already made; keep it, and keep the whole ramp in the same family. The exception both agree on is images: better-ui's outline is pure black at 0.1, never a tinted neutral.
+Against DESIGN.md: DESIGN.md is stricter. Its grays sit at 3 to 8% saturation in one hue family, and "pure grays read unfinished" is a check in `checks.md`, so the tint isn't optional here. The one contradiction is the accent: better-colors tints toward the accent hue, while the taste interview picks warm or cool grays on their own, so warm grays can sit under a cool blue accent. That's a taste call already made; keep it, and keep the whole ramp in the same family. The exception both agree on is images: better-ui's outline is pure black at 0.1, never a tinted neutral.
 
 ## Semantic color derivation
 

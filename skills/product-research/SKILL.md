@@ -25,7 +25,7 @@ Ask for, or pull from what the user brought:
 
 ## Propose lanes
 
-Four to seven lanes. Each one is a question the next step can't proceed without, and each runs on its own without waiting on another. For a new product the usual set is:
+Up to seven lanes. Each one is a question the next step can't proceed without, and each runs on its own without waiting on another. For a new product the usual set is:
 
 - Market: who does this today, what they charge, what they do badly, what nobody does. The evidence: the leaders' 3-star reviews for what's missing, proof people pay (sales rank, public revenue, paid tiers) rather than interest alone, a five-year trend line so a lasting problem isn't mistaken for a fad, and who entered in the last year or two: small, recent entrants winning fast means demand is open, while only big, old leaders means it's saturated.
 - Data or inputs: what exists, how far back, what it costs, what's verified live.
@@ -39,7 +39,7 @@ A fan-out that generates ideas for the user to pick from (opportunities, feature
 
 ## Run the lanes
 
-One `researcher` agent per lane, in parallel (Model: researcher role). Each lane gets the idea, the constraints, its question, its acceptance criteria, and the shape of the report it should return. Before a report goes into the synthesis, a fresh `critic` grades it against its lane's criteria and the report contract below, nothing else: each criterion met or not, with the line that shows it (Model: critic role). A missed criterion goes back to the lane once, by resuming it; still missing, the synthesis marks that claim unverified. If agents aren't available, run the lanes sequentially in the main conversation and say so.
+One `researcher` agent per lane, in parallel, spawned at effort high (Model: researcher role). Each lane gets the idea, the constraints, its question, its acceptance criteria, and the shape of the report it should return. Before a report goes into the synthesis, a fresh `critic` grades it against its lane's criteria and the report contract below, nothing else: each criterion met or not, with the line that shows it (Model: critic role). A missed criterion goes back to the lane once, by resuming it; still missing, the synthesis marks that claim unverified. If agents aren't available, run the lanes sequentially in the main conversation and say so.
 
 Every lane report carries:
 
