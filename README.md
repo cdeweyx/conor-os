@@ -12,10 +12,6 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
-</p>
-
-<p align="center">
   <img src="https://github.com/cdeweyx/conor-os/raw/main/assets/readme/hero-light.png#gh-light-mode-only" width="100%" alt="A 1-bit desktop booting ConorOS: a window loading brand-design over a row of step icons, research to growth">
   <img src="https://github.com/cdeweyx/conor-os/raw/main/assets/readme/hero-dark.png#gh-dark-mode-only" width="100%" alt="A 1-bit desktop booting ConorOS: a window loading brand-design over a row of step icons, research to growth">
 </p>
@@ -121,6 +117,4 @@ Installed or adapted under their licenses:
 - [caldoai/skills](https://github.com/caldoai/skills) and [LordGhostX/agents-skills](https://github.com/LordGhostX/agents-skills) (MIT): untangle.
 - marketingskills (MIT): growth-strategy's [teardown script](skills/growth-strategy/scripts/teardown.mjs).
 
-## License
-
-MIT, in [`LICENSE`](LICENSE). Third-party work keeps its own license, listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Third-party work keeps its own license, listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
